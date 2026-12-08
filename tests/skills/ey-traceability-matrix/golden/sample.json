@@ -1,0 +1,154 @@
+{
+  "tool": "ey-traceability-matrix",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "stories_total": 5,
+    "with_tests": 3,
+    "without_tests": 2,
+    "without_commits": 3,
+    "test_files_scanned": 4,
+    "commits_scanned": 3,
+    "git": true,
+    "since": null,
+    "unknown_test_refs": 1
+  },
+  "findings": [
+    {
+      "id": "EY-RTM-001:STORY-2",
+      "rule": "EY-RTM-001",
+      "severity": "medium",
+      "message": "Story STORY-2 has no linked tests",
+      "file": "docs/sdlc/requirements/orders.md",
+      "line": 13,
+      "end_line": 13,
+      "recommendation": "Tag the tests that cover it, e.g. @Tag(\"STORY-2\") or // STORY-2.",
+      "confidence": "high",
+      "story": "STORY-2"
+    },
+    {
+      "id": "EY-RTM-001:STORY-99",
+      "rule": "EY-RTM-001",
+      "severity": "medium",
+      "message": "Story STORY-99 has no linked tests",
+      "file": "docs/sdlc/requirements/storefront.md",
+      "line": 6,
+      "end_line": 6,
+      "recommendation": "Tag the tests that cover it, e.g. @Tag(\"STORY-99\") or // STORY-99.",
+      "confidence": "high",
+      "story": "STORY-99"
+    },
+    {
+      "id": "EY-RTM-003:STORY-2",
+      "rule": "EY-RTM-003",
+      "severity": "low",
+      "message": "Story STORY-2 has no commits mentioning it",
+      "file": "docs/sdlc/requirements/orders.md",
+      "line": 13,
+      "end_line": 13,
+      "recommendation": "Mention STORY-2 in the commit messages that implement it.",
+      "confidence": "medium",
+      "story": "STORY-2"
+    },
+    {
+      "id": "EY-RTM-003:STORY-7",
+      "rule": "EY-RTM-003",
+      "severity": "low",
+      "message": "Story STORY-7 has no commits mentioning it",
+      "file": "docs/sdlc/requirements/storefront.md",
+      "line": 4,
+      "end_line": 4,
+      "recommendation": "Mention STORY-7 in the commit messages that implement it.",
+      "confidence": "medium",
+      "story": "STORY-7"
+    },
+    {
+      "id": "EY-RTM-003:STORY-99",
+      "rule": "EY-RTM-003",
+      "severity": "low",
+      "message": "Story STORY-99 has no commits mentioning it",
+      "file": "docs/sdlc/requirements/storefront.md",
+      "line": 6,
+      "end_line": 6,
+      "recommendation": "Mention STORY-99 in the commit messages that implement it.",
+      "confidence": "medium",
+      "story": "STORY-99"
+    },
+    {
+      "id": "EY-RTM-002:ts-react/src/utils/orphan.spec.ts:1:STORY-404",
+      "rule": "EY-RTM-002",
+      "severity": "low",
+      "message": "Test references STORY-404, which is not a known story",
+      "file": "ts-react/src/utils/orphan.spec.ts",
+      "line": 1,
+      "end_line": 1,
+      "recommendation": "Fix the ID in the test, or add the story to the requirements.",
+      "confidence": "medium",
+      "story": "STORY-404"
+    }
+  ],
+  "artifacts": {
+    "matrix": [
+      {
+        "id": "STORY-1",
+        "title": "Credit-limit guard for order approval",
+        "source": "docs/sdlc/requirements/orders.md:9",
+        "status": "tested",
+        "tests": [
+          "java-spring/src/test/java/com/example/orders/OrderServiceTest.java"
+        ],
+        "commits": [
+          "1c72213e8d23"
+        ],
+        "files": [
+          "java-spring/src/main/java/com/example/orders/OrderService.java"
+        ]
+      },
+      {
+        "id": "STORY-2",
+        "title": "Expose order decisions over HTTP",
+        "source": "docs/sdlc/requirements/orders.md:13",
+        "status": "untested",
+        "tests": [],
+        "commits": [],
+        "files": []
+      },
+      {
+        "id": "STORY-7",
+        "title": "Accessible primary button",
+        "source": "docs/sdlc/requirements/storefront.md:4",
+        "status": "tested",
+        "tests": [
+          "ts-react/src/utils/format.test.ts"
+        ],
+        "commits": [],
+        "files": []
+      },
+      {
+        "id": "STORY-21",
+        "title": "Tier accounts by revenue",
+        "source": "docs/sdlc/requirements/storefront.md:5",
+        "status": "tested",
+        "tests": [
+          "salesforce-dx/force-app/main/default/classes/AccountServiceTest.cls"
+        ],
+        "commits": [
+          "1cd5ed1757f8"
+        ],
+        "files": [
+          "salesforce-dx/force-app/main/default/classes/AccountService.cls"
+        ]
+      },
+      {
+        "id": "STORY-99",
+        "title": "Export orders to CSV",
+        "source": "docs/sdlc/requirements/storefront.md:6",
+        "status": "untested",
+        "tests": [],
+        "commits": [],
+        "files": []
+      }
+    ]
+  }
+}

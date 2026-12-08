@@ -1,0 +1,135 @@
+{
+  "tool": "ey-release-notes",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "from": "v1.0.0",
+    "to": "HEAD",
+    "version": "1.1.0",
+    "date": "2024-03-01",
+    "commits": 6,
+    "conventional": 5,
+    "non_conventional": 1,
+    "breaking": 1,
+    "contributors": 3,
+    "issues": 3,
+    "by_section": {
+      "Breaking changes": 1,
+      "Features": 1,
+      "Fixes": 1,
+      "Performance": 1,
+      "Documentation": 1,
+      "Other changes": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "EY-RN-001:c2406ed",
+      "rule": "EY-RN-001",
+      "severity": "info",
+      "message": "Commit c2406ed is not a Conventional Commit: Update stuff",
+      "file": null,
+      "line": null,
+      "end_line": null,
+      "recommendation": "Listed under 'Other changes'. Use type(scope): subject, e.g. 'feat(api): add export', so it is grouped next time.",
+      "confidence": "high",
+      "commit": "c2406ed"
+    }
+  ],
+  "artifacts": {
+    "sections": {
+      "Breaking changes": [
+        {
+          "sha": "a25d0c0",
+          "author": "Carol",
+          "type": "feat",
+          "scope": null,
+          "subject": "drop v1 API",
+          "breaking": true,
+          "notes": [
+            "/v1 routes removed, use /v2 (PROJ-20)"
+          ],
+          "issues": [
+            "PROJ-20"
+          ]
+        }
+      ],
+      "Features": [
+        {
+          "sha": "093043b",
+          "author": "Alice",
+          "type": "feat",
+          "scope": "api",
+          "subject": "add export endpoint PROJ-12",
+          "breaking": false,
+          "notes": [],
+          "issues": [
+            "PROJ-12"
+          ]
+        }
+      ],
+      "Fixes": [
+        {
+          "sha": "2d9193a",
+          "author": "bob",
+          "type": "fix",
+          "scope": null,
+          "subject": "handle empty cart",
+          "breaking": false,
+          "notes": [],
+          "issues": [
+            "PROJ-15"
+          ]
+        }
+      ],
+      "Performance": [
+        {
+          "sha": "4eda35c",
+          "author": "Alice",
+          "type": "perf",
+          "scope": "db",
+          "subject": "index orders table",
+          "breaking": false,
+          "notes": [],
+          "issues": []
+        }
+      ],
+      "Documentation": [
+        {
+          "sha": "ddfeacf",
+          "author": "Alice",
+          "type": "docs",
+          "scope": null,
+          "subject": "update README",
+          "breaking": false,
+          "notes": [],
+          "issues": []
+        }
+      ],
+      "Other changes": [
+        {
+          "sha": "c2406ed",
+          "author": "bob",
+          "type": null,
+          "scope": null,
+          "subject": "Update stuff",
+          "breaking": false,
+          "notes": [],
+          "issues": []
+        }
+      ]
+    },
+    "contributors": [
+      "Alice",
+      "bob",
+      "Carol"
+    ],
+    "issues": [
+      "PROJ-12",
+      "PROJ-15",
+      "PROJ-20"
+    ],
+    "markdown": "## 1.1.0 (2024-03-01)\n\n### Breaking changes\n- drop v1 API \u2014 /v1 routes removed, use /v2 ([PROJ-20](https://jira.example.com/browse/PROJ-20)) (a25d0c0)\n\n### Features\n- **api:** add export endpoint [PROJ-12](https://jira.example.com/browse/PROJ-12) (093043b)\n\n### Fixes\n- handle empty cart ([PROJ-15](https://jira.example.com/browse/PROJ-15)) (2d9193a)\n\n### Performance\n- **db:** index orders table (4eda35c)\n\n### Documentation\n- update README (ddfeacf)\n\n### Other changes\n- Update stuff (c2406ed)\n\n### Contributors\n- Alice\n- bob\n- Carol\n"
+  }
+}

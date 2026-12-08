@@ -1,0 +1,29 @@
+skill: ey-traceability-matrix
+should_trigger:
+  - "build a requirements traceability matrix for this repo"
+  - "which of our stories have tests and which don't?"
+  - "I need RTM evidence for the audit, as CSV"
+  - "map story IDs to commits and test files since v1.2.0"
+  - "check our Jira export against the tests: which stories are untested?"
+  - "find tests that are tagged with story IDs that don't exist"
+should_not_trigger:
+  - "what's our line coverage and which files are least covered?"      # ey-coverage-gap-report
+  - "write release notes since the last tag"                           # ey-release-notes
+  - "write user stories with acceptance criteria for the checkout"     # ey-requirements-analyst
+  - "generate unit tests for OrderService"                             # ey-test-case-generation
+  - "is the release ready for go-live?"                                # ey-release-readiness
+  - "which tests are flaky in CI?"                                     # ey-flaky-test-detector
+scenarios:
+  - name: rtm-for-gate
+    repo: tests/sample-repos/java-spring
+    prompt: "Give me traceability evidence for the release gate."
+    checks:
+      - "Runs scripts/trace_matrix.py with --help first, then --format json and --save"
+      - "Reports stories total, with tests and without tests"
+      - "Says that a tag is a claim of coverage, not proof"
+  - name: jira-export
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Here is our Jira export (jira.csv). Which stories have no tests?"
+    checks:
+      - "Passes --stories-csv jira.csv and lists the EY-RTM-001 stories"
+      - "Proposes test tags or test-case generation without editing files unapproved"
