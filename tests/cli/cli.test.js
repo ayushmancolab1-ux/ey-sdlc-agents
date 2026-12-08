@@ -197,6 +197,9 @@ test('real source: ey-code-review installs into .github/skills for Copilot, and 
   assert.ok(!fs.existsSync(path.join(cwd2, '.github')));
 });
 
+// Symlinks need admin rights on Windows runners; the lock-path checks are covered by the other tests.
+const NO_SYMLINKS = process.platform === 'win32';
+
 test('a hostile lock.json cannot steer update/remove outside skill folders', () => {
   const e = env();
   const victim = path.join(e.cwd, 'victim');
@@ -215,12 +218,13 @@ test('a hostile lock.json cannot steer update/remove outside skill folders', () 
   assert.equal(run(['remove', 'ey-alpha', '--force'], e).code, 0);
   assert.equal(fs.readFileSync(path.join(victim, 'ey-alpha', 'keep.txt'), 'utf8'), 'keep');
   assert.equal(run(['remove', '../victim', '--force'], e).code, 2);
+  if (NO_SYMLINKS) return;
   fs.symlinkSync(path.join(victim, 'ey-alpha', 'keep.txt'), path.join(e.cwd, 'AGENTS.md'));
   assert.equal(run(['init', '--yes', '--markers'], e).code, 1);
   assert.equal(fs.readFileSync(path.join(victim, 'ey-alpha', 'keep.txt'), 'utf8'), 'keep');
 });
 
-test('project installs refuse to write or delete through a symlinked skills folder', () => {
+test('project installs refuse to write or delete through a symlinked skills folder', { skip: NO_SYMLINKS }, () => {
   const e = env();
   const elsewhere = tmp('ey-elsewhere-');
   fs.mkdirSync(path.join(elsewhere, 'ey-alpha'));

@@ -1,0 +1,26 @@
+name: Bug report
+description: A skill, script, the CLI or the site misbehaves
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Skill, script or component
+      description: e.g. ey-secrets-scan, ey-agents add, catalogue site
+    validations: { required: true }
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Coding agent
+      options: [Claude Code, GitHub Copilot, OpenAI Codex, Google Antigravity, Agentforce Vibes, Not applicable]
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce and what happened
+      description: Remove secrets, client names and personal data from logs before pasting.
+    validations: { required: true }
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python and Node versions, release tag

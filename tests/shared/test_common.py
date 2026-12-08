@@ -1,5 +1,6 @@
 import json
 import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -176,6 +177,7 @@ def test_reports_dir_stays_inside_repo(tmp_path):
             c.reports_dir(tmp_path, {"paths": {"reports": bad}})
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="symlinks need admin rights on Windows runners")
 def test_inside_repo_rejects_symlink_escape(tmp_path):
     repo, outside = tmp_path / "repo", tmp_path / "outside"
     repo.mkdir()

@@ -1,0 +1,31 @@
+name: New skill proposal
+description: Propose a new Launchpad agent or toolkit skill
+labels: [new-skill]
+body:
+  - type: dropdown
+    id: catalog
+    attributes:
+      label: Catalogue
+      options: [Launchpad agent (instructions), Toolkit skill (scripts)]
+    validations: { required: true }
+  - type: input
+    id: name
+    attributes:
+      label: Proposed name
+      description: "ey- prefix, lowercase and hyphens, e.g. ey-accessibility-review"
+    validations: { required: true }
+  - type: textarea
+    id: job
+    attributes:
+      label: What job does it do, and when should it trigger?
+      description: Include example prompts that should and should not trigger it.
+    validations: { required: true }
+  - type: textarea
+    id: overlap
+    attributes:
+      label: Which existing skills is it close to, and how is it different?
+    validations: { required: true }
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Outputs, human gates and guardrails

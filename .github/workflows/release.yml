@@ -1,0 +1,42 @@
+name: release
+
+# Runs when a maintainer pushes a tag such as v2026.12.1 (vYYYY.MM.N).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - run: uv pip install --system -r pyproject.toml --extra dev
+      - run: npm ci
+      - name: Tag matches catalog release
+        run: |
+          want="v$(python -c "import json;print(json.load(open('cli/catalog.json'))['release'])")"
+          test "$want" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != catalog release $want"; exit 1; }
+      - run: npm run build -- --no-site
+      - name: Package release assets
+        run: |
+          mkdir -p release
+          cp dist/registry.json release/
+          cp dist/downloads/ey-sdlc-all-*.zip release/
+          (cd dist/downloads && zip -qr ../../release/ey-sdlc-skill-zips.zip skill bundle)
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" release/* --title "${GITHUB_REF_NAME}" --notes-file CHANGELOG.md --verify-tag
