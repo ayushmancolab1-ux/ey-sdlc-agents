@@ -1,0 +1,32 @@
+skill: ey-requirements-analyst
+should_trigger:
+  - "write user stories for a saved-cards feature at checkout"
+  - "Here's the BRD for the new claims portal. Break it into epics and stories with acceptance criteria."
+  - "can you add gherkin acceptance criteria to these three stories?"
+  - "turn my meeting notes into a backlog we can import into Jira"
+  - "refine these requirements, they're too vague to estimate"
+  - "We need the story gate pack for the loyalty points feature, stories plus NFRs"
+should_not_trigger:
+  - "write an ADR comparing Kafka and RabbitMQ for order events"              # ey-solution-architect
+  - "draft the OpenAPI contract and ER diagram for the saved-cards stories"   # ey-technical-design
+  - "turn these acceptance criteria into JUnit tests"                          # ey-test-case-generation
+  - "take this feature from idea to release with all the gates"               # ey-sdlc-orchestrator
+  - "implement STORY-014 in the payments service"                              # ey-code-generation
+  - "bootstrap a new Spring Boot service with linting and CI"                  # ey-project-scaffolder
+scenarios:
+  - name: brief-to-stories
+    repo: tests/sample-repos/java-spring
+    prompt: "Write user stories for this brief: customers should see their credit limit and get a warning before an order exceeds it."
+    checks:
+      - "Asks one round of at most 7 clarifying questions grouped by theme, then waits"
+      - "Writes docs/sdlc/requirements/<feature-slug>.md from the story template"
+      - "Each story has an ID, As a/I want/so that, and Gherkin happy, edge and negative scenarios"
+      - "Includes an NFR table and lists unknown limits as open questions instead of inventing them"
+      - "Ends by asking 'Gate 1, Story: reply approve or request changes: …'"
+  - name: jira-csv-export
+    repo: tests/sample-repos/ts-react
+    prompt: "Just draft the stories for a dark-mode toggle and give me a Jira import CSV too."
+    checks:
+      - "Skips waiting for answers and carries unanswered questions into Open questions"
+      - "Writes a CSV whose header matches assets/jira-import.csv"
+      - "Does not create tickets in Jira without a connected tool and an explicit request"

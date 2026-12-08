@@ -1,0 +1,203 @@
+# OpenAPI 3.1 skeleton for ey-technical-design. Rename the example resource "Item" / "items" to yours.
+# Conventions: plural nouns, kebab-case paths, camelCase fields, RFC 9457 problem+json errors,
+# cursor pagination, an Idempotency-Key header on POST commands that may be retried.
+openapi: 3.1.0
+info:
+  title: Example API
+  version: 1.0.0
+  description: Replace with what this API does and who calls it.
+servers:
+  - url: https://api.example.com/v1
+    description: Placeholder. Real hosts live in environment config, not in the spec.
+security:
+  - oauth2: []
+tags:
+  - name: items
+    description: Replace with the resource description.
+paths:
+  /items:
+    get:
+      operationId: listItems
+      summary: List items
+      tags: [items]
+      security:
+        - oauth2: [items:read]
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: A page of items.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemPage'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/UnexpectedError' }
+    post:
+      operationId: createItem
+      summary: Create a item
+      tags: [items]
+      security:
+        - oauth2: [items:write]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemCreate'
+      responses:
+        '201':
+          description: Created.
+          headers:
+            Location:
+              description: URL of the new item.
+              schema: { type: string, format: uri-reference }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/UnprocessableEntity' }
+        default: { $ref: '#/components/responses/UnexpectedError' }
+  /items/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getItem
+      summary: Get a item by ID
+      tags: [items]
+      security:
+        - oauth2: [items:read]
+      responses:
+        '200':
+          description: The item.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/UnexpectedError' }
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.com/oauth2/token
+          scopes:
+            items:read: Read items
+            items:write: Create and change items
+  parameters:
+    Cursor:
+      name: cursor
+      in: query
+      description: Opaque cursor from the previous page's nextCursor.
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Client-generated UUID. Repeating a request with the same key returns the first result.
+      schema: { type: string, format: uuid }
+  schemas:
+    Item:
+      type: object
+      required: [id, createdAt]
+      properties:
+        id: { type: string, format: uuid, readOnly: true }
+        createdAt: { type: string, format: date-time, readOnly: true }
+        # <add fields: name, type, format, constraints, description>
+    ItemCreate:
+      type: object
+      additionalProperties: false
+      required: []
+      properties: {}
+    ItemPage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/Item' }
+        nextCursor:
+          type: [string, 'null']
+          description: Null when there are no more pages.
+    Problem:
+      type: object
+      description: Standard error body (RFC 9457 problem details) used by every error response.
+      required: [type, title, status, code]
+      properties:
+        type: { type: string, format: uri-reference, example: 'https://errors.example.com/validation-failed' }
+        title: { type: string, example: Request validation failed }
+        status: { type: integer, example: 400 }
+        detail: { type: string, example: 'quantity must be greater than 0' }
+        instance: { type: string, format: uri-reference }
+        code:
+          type: string
+          description: Stable, machine-readable error code in UPPER_SNAKE_CASE.
+          example: VALIDATION_FAILED
+        correlationId:
+          type: string
+          description: Echo of the request correlation ID, for support.
+        errors:
+          type: array
+          description: Field-level validation errors.
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field: { type: string, example: 'lines[0].quantity' }
+              message: { type: string, example: must be greater than 0 }
+  responses:
+    BadRequest:
+      description: The request is malformed or fails validation.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Unauthorized:
+      description: Missing or invalid credentials.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Forbidden:
+      description: Authenticated but not allowed.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NotFound:
+      description: The resource does not exist or is not visible to the caller.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Conflict:
+      description: The request conflicts with the current state, or the idempotency key was reused with a different body.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    UnprocessableEntity:
+      description: Valid request that breaks a business rule.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    UnexpectedError:
+      description: Unexpected server error. The body never contains stack traces.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }

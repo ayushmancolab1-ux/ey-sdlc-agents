@@ -1,0 +1,33 @@
+skill: ey-technical-design
+should_trigger:
+  - "write the low-level design for the credit-limit stories"
+  - "Draft an OpenAPI 3.1 contract for the create-order and get-order endpoints"
+  - "design the data model for saved cards, ER diagram plus migration notes please"
+  - "can you do a sequence diagram for checkout including the payment failure path"
+  - "get STORY-014 ready to build, I need a technical spec"
+  - "We need the technical design doc for Gate 2 on the claims intake feature"
+should_not_trigger:
+  - "should we go with microservices or a modular monolith? write an ADR"       # ey-solution-architect
+  - "implement the create-order endpoint from this OpenAPI spec"                 # ey-api-development
+  - "write the OrderService class from the design doc"                           # ey-code-generation
+  - "break this BRD into user stories with acceptance criteria"                  # ey-requirements-analyst
+  - "compare v1 and v2 of our OpenAPI spec for breaking changes"                 # ey-openapi-diff
+  - "build the checkout form component from this Figma mockup"                   # ey-ui-development
+scenarios:
+  - name: api-feature-design
+    repo: tests/sample-repos/java-spring
+    prompt: "Write the technical design for the approved credit-limit stories."
+    checks:
+      - "Writes docs/sdlc/design/<feature-slug>.md from the design template"
+      - "Writes docs/sdlc/design/<feature-slug>.openapi.yaml as OpenAPI 3.1 using the standard Problem error schema"
+      - "Includes a Mermaid erDiagram with migration notes and at least one failure-flow sequence diagram"
+      - "Lists conflicts with accepted ADRs instead of overriding them"
+      - "Asks 'Gate 2, Design: reply approve or request changes: …' without approving itself"
+  - name: salesforce-object-design
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Design the data model and Apex service for tracking quote approvals."
+    checks:
+      - "Describes objects, fields, sharing and FLS instead of SQL tables"
+      - "Security controls mention with sharing, CRUD/FLS enforcement and bind variables"
+      - "Test strategy outline includes bulk tests with 200 records"
+      - "Does not write production Apex code"

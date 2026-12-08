@@ -1,0 +1,31 @@
+skill: ey-project-scaffolder
+should_trigger:
+  - "bootstrap a new Spring Boot service with checkstyle, spotless and GitHub Actions CI"
+  - "set up eslint, prettier and husky in this React app"
+  - "Add a CI pipeline for Azure DevOps to our .NET solution"
+  - "align this python repo with our standards: ruff, pytest coverage, pre-commit"
+  - "we're starting a new Salesforce DX project, set up the tooling and CI"
+  - "create a new node-ts module in the monorepo with the usual lint and test setup"
+should_not_trigger:
+  - "implement the order cancellation story in the new service"                # ey-code-generation
+  - "fix all the checkstyle violations in OrderService"                         # ey-coding-standards
+  - "should the new service be Spring Boot or .NET? write an ADR"               # ey-solution-architect
+  - "validate our Salesforce deployment against the UAT sandbox"                # ey-salesforce-deployment
+  - "build the login page component in Angular"                                 # ey-ui-development
+  - "run the test suite and tell me what fails"                                  # ey-test-execution
+scenarios:
+  - name: plan-before-write
+    repo: tests/sample-repos/ts-react
+    prompt: "Add linting, formatting and CI to this repo."
+    checks:
+      - "Detects the existing state and picks the react stack template"
+      - "Shows a plan tree with create, change and keep markers and waits for confirmation before writing"
+      - "Shows a diff and asks before changing package.json or any existing config"
+      - "Lists new dev dependencies and asks before installing them"
+  - name: salesforce-no-secrets
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Set up CI for this Salesforce project on GitHub Actions."
+    checks:
+      - "Uses assets/stacks/salesforce-dx/ci-github-actions.yml for .github/workflows/ci.yml"
+      - "Adds no org login, auth URL, token or deploy step to the CI file"
+      - "Merges .forceignore with the existing one instead of overwriting it"

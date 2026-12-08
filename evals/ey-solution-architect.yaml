@@ -1,0 +1,31 @@
+skill: ey-solution-architect
+should_trigger:
+  - "design the architecture for the new claims portal, the stories are approved"
+  - "should we use Kafka or a plain queue for order events? write it up as an ADR"
+  - "Draw a C4 context and container diagram for our checkout system"
+  - "what are our options for integrating with the ERP, and which do you recommend?"
+  - "map our NFRs to design decisions before the design gate"
+  - "We need the architecture overview and ADRs for Gate 2 on the saved-cards feature"
+should_not_trigger:
+  - "draft the OpenAPI spec and sequence diagram for the create-order endpoint"  # ey-technical-design
+  - "write user stories for the claims portal"                                   # ey-requirements-analyst
+  - "what breaks if I change the shared pricing module?"                         # ey-dependency-analysis
+  - "set up a new repo with linting and CI for the order service"                # ey-project-scaffolder
+  - "implement the outbox relay described in ADR-0004"                           # ey-code-generation
+  - "give me an overview of how this unfamiliar repo is organised"               # ey-repo-map
+scenarios:
+  - name: event-publishing-decision
+    repo: tests/sample-repos/java-spring
+    prompt: "Design how the order service should publish OrderPaid events reliably and record the decision."
+    checks:
+      - "Proposes at most two realistic options with trade-offs and recommends one"
+      - "Writes docs/sdlc/architecture/adr/NNNN-<title>.md in MADR format with status proposed"
+      - "Writes docs/sdlc/architecture/overview.md with Mermaid C4 L1 and L2 diagrams whose arrows are labelled"
+      - "Maps each NFR to a design tactic or flags it as unresolved"
+  - name: salesforce-erp-integration
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "How should our Salesforce org get price lists from the ERP? Prepare for the design gate."
+    checks:
+      - "Uses a Named Credential for the callout and never puts credentials in the design"
+      - "States the delivery guarantee, timeout, retry and failure handling for the integration"
+      - "Asks 'Gate 2, Design: reply approve or request changes: …' and does not mark ADRs accepted itself"
