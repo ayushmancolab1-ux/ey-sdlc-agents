@@ -1,0 +1,16 @@
+{
+  "name": "ey-sdlc-agents",
+  "version": "0.0.0",
+  "private": true,
+  "description": "EY SDLC Agent Launchpad and Agent Accelerator Toolkits, packaged as Agent Skills",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "sync": "node tools/py.mjs tools/sync.py",
+    "flatten": "node tools/py.mjs tools/flatten.py",
+    "validate": "node tools/py.mjs tools/validate.py --strict",
+    "test:py": "node tools/py.mjs -m pytest",
+    "test": "npm run test:py"
+  }
+}

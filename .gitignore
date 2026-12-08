@@ -1,0 +1,29 @@
+# secrets — never commit
+.ghenv
+.env
+.env.*
+
+# generated, not committed (published by CI)
+dist/
+site/dist/
+site/.astro/
+site/public/downloads/
+site/public/skills/
+site/public/brand/
+site/src/data/
+
+# toolchains
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+
+# consumer-side outputs if tools are run on this repo
+.ey-agents/reports/
+
+.DS_Store

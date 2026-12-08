@@ -1,0 +1,18 @@
+# .ey-agents/profile.yaml: project profile read by every EY SDLC agent.
+# Commit this file. Field reference: docs/project-profile.md in the ey-sdlc-agents repo.
+project: { name: "", domain: "" }
+stack:
+  languages: []            # e.g. [java, typescript]; drives pack selection, test frameworks, linters
+  frameworks: []           # e.g. [spring-boot, angular]
+  datastores: []           # e.g. [postgresql]
+  platform: []             # e.g. [azure], [salesforce], [aws], [gcp]
+  salesforce: { api_version: "62.0", default_org_alias: "" }   # only used when platform includes salesforce
+standards:
+  packs: [hcl-general, security-owasp]
+  overrides: .ey-agents/standards/project-rules.md
+testing: { unit: "", frontend: "", e2e: "", coverage_threshold: 80 }
+gates:
+  enabled: [story, design, code, release]
+  approvers: []            # names or roles shown in gate prompts
+paths: { src: src, tests: tests, docs: docs/sdlc, reports: .ey-agents/reports }
+integrations: { issue_key_pattern: "[A-Z]+-\\d+" }

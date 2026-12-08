@@ -1,0 +1,3 @@
+Drop HCL's official coding guideline documents here (PDF, DOCX, MD - any format).
+Claude Code will distil them into standards packs with rule IDs.
+Until then the packs ship with industry defaults marked "REPLACE WITH HCL OFFICIAL".

@@ -1,0 +1,114 @@
+# catalog.yaml: SINGLE SOURCE for display and grouping metadata.
+# tools/validate.py checks that `skills` matches agents/<phase>/* and toolkits/<kit>/* 1:1.
+# Written in the YAML subset parsed by shared/python/_ey_common.py (no anchors, tags or aliases).
+
+prefix: ey-
+brand:
+  org_name: "EY"
+  product: "SDLC Agent Launchpad"
+  toolkits_name: "Agent Accelerator Toolkits"
+  logo: ey-logo.png            # file in planning/reference/brand/ (official asset, copied as-is)
+repo:
+  github: "YOUR-ORG/ey-sdlc-agents"   # placeholder until the GitHub org is confirmed
+  default_branch: main
+license: "Proprietary. See LICENSE in the source repository."
+
+tools:   # drives the site picker, CLI targets and zip layouts
+  - { id: claude-code,      label: "Claude Code",        icon: claude-code.svg,      invoke: "/{name}" }
+  - { id: github-copilot,   label: "GitHub Copilot",     icon: github-copilot.svg,   invoke: "/{name}" }
+  - { id: codex,            label: "OpenAI Codex",       icon: codex.svg,            invoke: "${name}" }
+  - { id: antigravity,      label: "Google Antigravity", icon: antigravity.svg,      invoke: "" }
+  - { id: agentforce-vibes, label: "Agentforce Vibes",   icon: agentforce-vibes.svg, invoke: "" }
+
+phases:
+  - id: "00-orchestration"
+    title: "Orchestration"
+    short: "ORCHESTRATION"
+    outcome: "Predictable delivery with a human approval at every gate"
+  - id: "01-discovery-design"
+    title: "Discovery & Design"
+    short: "DISCOVERY & DESIGN"
+    outcome: "Clear, testable requirements and approved designs before build starts"
+  - id: "02-code-development"
+    title: "Code Development"
+    short: "CODE DEVELOPMENT"
+    outcome: "Faster, consistent builds with reusable UI, APIs and standards-aligned code"
+  - id: "03-review-optimization"
+    title: "Code Review & Optimization"
+    short: "CODE REVIEW"
+    outcome: "Higher code quality requiring less rework, improved performance and maintainability"
+  - id: "04-testing-security"
+    title: "Testing & Security"
+    short: "TESTING & SECURITY"
+    outcome: "Faster, safer releases with earlier defect detection and reduced manual testing"
+  - id: "05-release"
+    title: "Release"
+    short: "RELEASE"
+    outcome: "Confident, reversible releases backed by complete gate evidence"
+
+kits:
+  - { id: code-quality,        title: "Code Quality",          icon: scan-search,   explainer: "Deterministic metrics for complexity, duplication and dead code." }
+  - { id: security-compliance, title: "Security & Compliance", icon: shield-check,  explainer: "Secrets, vulnerable dependencies and SBOMs, with SARIF output." }
+  - { id: test-intelligence,   title: "Test Intelligence",     icon: flask-conical, explainer: "Coverage gaps, test impact selection and flaky test detection." }
+  - { id: architecture-api,    title: "Architecture & API",    icon: network,       explainer: "Repository maps and OpenAPI lint and breaking-change diffs." }
+  - { id: salesforce,          title: "Salesforce",            icon: cloud,         explainer: "Apex and LWC scanning, metadata inventory and check-only validation." }
+  - { id: delivery-governance, title: "Delivery & Governance", icon: scroll-text,   explainer: "Release notes and requirements traceability for gate evidence." }
+
+skills:
+  # ---- SDLC Agent Launchpad (agents/<phase>/<name>/) ----
+  - { name: ey-sdlc-orchestrator,        display: "SDLC Orchestrator",              phase: "00-orchestration",       order: 1, icon: route,            card: "Runs the end-to-end delivery journey with a human approval at every gate." }
+  - { name: ey-requirements-analyst,     display: "Requirements & Story Agent",     phase: "01-discovery-design",    order: 1, icon: clipboard-list,   card: "Turns briefs and BRDs into clear epics, user stories and acceptance criteria." }
+  - { name: ey-solution-architect,       display: "Solution Architecture Agent",    phase: "01-discovery-design",    order: 2, icon: blocks,           card: "Shapes the target architecture, records decisions and maps non-functional needs." }
+  - { name: ey-technical-design,         display: "Technical Design Agent",         phase: "01-discovery-design",    order: 3, icon: drafting-compass, card: "Details components, data models and API contracts ready for build." }
+  - { name: ey-project-scaffolder,       display: "Project Scaffolding Agent",      phase: "01-discovery-design",    order: 4, icon: folder-tree,      card: "Sets up a new repo or module with the approved structure, tooling and CI." }
+  - { name: ey-code-generation,          display: "Code Generation Agent",          phase: "02-code-development",    order: 1, icon: code,             card: "Generates application code from specifications and approved patterns." }
+  - { name: ey-ui-development,           display: "UI Development Agent",           phase: "02-code-development",    order: 2, icon: layers,           card: "Builds reusable UI components, screens and frontend logic." }
+  - { name: ey-api-development,          display: "API Development Agent",          phase: "02-code-development",    order: 3, icon: refresh-cw,       card: "Generates APIs, backend services and integration logic." }
+  - { name: ey-coding-standards,         display: "Coding Standards Agent",         phase: "02-code-development",    order: 4, icon: list-checks,      card: "Applies HCL conventions, templates and reusable components." }
+  - { name: ey-code-review,              display: "Code Review Agent",              phase: "03-review-optimization", order: 1, icon: search,           card: "Flags defects, inconsistencies and standards violations." }
+  - { name: ey-code-optimization,        display: "Code Optimization Agent",        phase: "03-review-optimization", order: 2, icon: wand,             card: "Refactors duplication and improves code maintainability." }
+  - { name: ey-performance-optimization, display: "Performance Optimization Agent", phase: "03-review-optimization", order: 3, icon: gauge,            card: "Identifies bottlenecks in logic, queries and resource use." }
+  - { name: ey-dependency-analysis,      display: "Dependency Analysis Agent",      phase: "03-review-optimization", order: 4, icon: share-2,          card: "Maps dependencies and assesses change impact." }
+  - { name: ey-test-case-generation,     display: "Test Case Generation Agent",     phase: "04-testing-security",    order: 1, icon: clipboard-check,  card: "Creates unit, integration and functional test cases." }
+  - { name: ey-test-execution,           display: "Test Execution Agent",           phase: "04-testing-security",    order: 2, icon: play,             card: "Runs automated tests and reports failures." }
+  - { name: ey-defect-resolution,        display: "Defect Resolution Agent",        phase: "04-testing-security",    order: 3, icon: bug-off,          card: "Diagnoses failures and proposes corrective code changes." }
+  - { name: ey-security-testing,         display: "Security Testing Agent",         phase: "04-testing-security",    order: 4, icon: shield,           card: "Detects vulnerabilities and recommends secure fixes." }
+  - { name: ey-release-readiness,        display: "Release Readiness Agent",        phase: "05-release",             order: 1, icon: rocket,           card: "Checks release gates, compiles release notes and the rollback plan." }
+  - { name: ey-salesforce-deployment,    display: "Salesforce Deployment Agent",    phase: "05-release",             order: 2, icon: cloud-upload,     card: "Validates and prepares Salesforce deployments safely across orgs." }
+
+  # ---- Agent Accelerator Toolkits (toolkits/<kit>/<name>/) ----
+  - { name: ey-code-health-scan,      display: "Code Health Scanner",                 kit: code-quality,        order: 1, icon: activity,       card: "Measures complexity, size and duplication, then ranks maintainability hotspots." }
+  - { name: ey-dead-code-finder,      display: "Dead Code Finder",                    kit: code-quality,        order: 2, icon: trash-2,        card: "Finds unused functions, exports, files and imports with a confidence level." }
+  - { name: ey-secrets-scan,          display: "Secrets Scanner",                     kit: security-compliance, order: 1, icon: key-round,      card: "Finds hardcoded keys, tokens and passwords, with redacted output and SARIF." }
+  - { name: ey-dependency-audit,      display: "Dependency Vulnerability Audit",      kit: security-compliance, order: 2, icon: package-search, card: "Checks third-party libraries against OSV.dev for known vulnerabilities." }
+  - { name: ey-sbom-generate,         display: "SBOM Generator",                      kit: security-compliance, order: 3, icon: boxes,          card: "Produces a CycloneDX 1.5 bill of materials with versions and licences." }
+  - { name: ey-coverage-gap-report,   display: "Coverage Gap Report",                 kit: test-intelligence,   order: 1, icon: percent,        card: "Finds code below the coverage threshold, including diff coverage." }
+  - { name: ey-test-impact-select,    display: "Test Impact Selector",                kit: test-intelligence,   order: 2, icon: crosshair,      card: "Selects the tests affected by a change and prints ready-to-run commands." }
+  - { name: ey-flaky-test-detector,   display: "Flaky Test Detector",                 kit: test-intelligence,   order: 3, icon: shuffle,        card: "Spots tests that flip between pass and fail across runs." }
+  - { name: ey-repo-map,              display: "Repository Map",                      kit: architecture-api,    order: 1, icon: map,            card: "Maps structure, entry points and module dependencies for onboarding." }
+  - { name: ey-openapi-diff,          display: "OpenAPI Lint & Breaking-Change Diff", kit: architecture-api,    order: 2, icon: git-compare,    card: "Lints OpenAPI specs and flags breaking changes between versions." }
+  - { name: ey-apex-static-scan,      display: "Apex & LWC Static Scan",              kit: salesforce,          order: 1, icon: scan-line,      card: "Flags governor-limit, sharing and injection risks in Apex and LWC." }
+  - { name: ey-sf-metadata-inventory, display: "Salesforce Metadata Inventory",       kit: salesforce,          order: 2, icon: list-tree,      card: "Inventories DX metadata and generates package.xml manifests." }
+  - { name: ey-sf-deploy-validate,    display: "Salesforce Deploy Validator",         kit: salesforce,          order: 3, icon: cloud-cog,      card: "Runs check-only deploys to a sandbox and summarises errors and coverage." }
+  - { name: ey-release-notes,         display: "Release Notes Generator",             kit: delivery-governance, order: 1, icon: scroll-text,    card: "Turns conventional commits into grouped release notes and changelogs." }
+  - { name: ey-traceability-matrix,   display: "Requirements Traceability Matrix",    kit: delivery-governance, order: 2, icon: link,           card: "Links stories to commits and tests as audit and gate evidence." }
+
+# Bundles: `select` picks by catalog/phase/kit; `skills` adds explicit names.
+# Each bundle becomes a Claude plugin, a site bundle and a zip per tool.
+bundles:
+  - { id: sdlc-full-journey,        title: "Full SDLC Journey",          description: "All 19 Launchpad agents, from discovery to release, with gated orchestration.", select: { catalog: launchpad } }
+  - { id: sdlc-discovery-design,    title: "Discovery & Design",         description: "Requirements, architecture, technical design and scaffolding agents.", select: { phase: "01-discovery-design" }, suggests: [architecture-api] }
+  - { id: sdlc-code-development,    title: "Code Development",           description: "Code, UI, API and coding-standards agents.", select: { phase: "02-code-development" }, suggests: [architecture-api] }
+  - { id: sdlc-review-optimization, title: "Code Review & Optimization", description: "Review, refactoring, performance and dependency-impact agents.", select: { phase: "03-review-optimization" }, suggests: [code-quality, architecture-api] }
+  - { id: sdlc-testing-security,    title: "Testing & Security",         description: "Test generation, execution, defect resolution and security testing agents.", select: { phase: "04-testing-security" }, suggests: [security-compliance, test-intelligence] }
+  - { id: sdlc-release,             title: "Release",                    description: "Release readiness and Salesforce deployment agents.", select: { phase: "05-release" }, suggests: [delivery-governance] }
+  - id: salesforce-delivery-pack
+    title: "Salesforce Delivery Pack"
+    description: "Salesforce deployment, scanning, inventory and validation, plus security and test generation."
+    skills: [ey-salesforce-deployment, ey-apex-static-scan, ey-sf-metadata-inventory, ey-sf-deploy-validate, ey-security-testing, ey-test-case-generation]
+  - { id: toolkit-code-quality,        title: "Code Quality Toolkit",          description: "Code health scan and dead code finder.", select: { kit: code-quality } }
+  - { id: toolkit-security-compliance, title: "Security & Compliance Toolkit", description: "Secrets scan, dependency audit and SBOM generator.", select: { kit: security-compliance } }
+  - { id: toolkit-test-intelligence,   title: "Test Intelligence Toolkit",     description: "Coverage gaps, test impact selection and flaky test detection.", select: { kit: test-intelligence } }
+  - { id: toolkit-architecture-api,    title: "Architecture & API Toolkit",    description: "Repository map and OpenAPI lint and diff.", select: { kit: architecture-api } }
+  - { id: toolkit-salesforce,          title: "Salesforce Toolkit",            description: "Apex static scan, metadata inventory and deploy validation.", select: { kit: salesforce } }
+  - { id: toolkit-delivery-governance, title: "Delivery & Governance Toolkit", description: "Release notes and traceability matrix.", select: { kit: delivery-governance } }
