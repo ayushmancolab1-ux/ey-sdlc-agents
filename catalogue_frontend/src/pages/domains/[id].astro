@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import AgentCard from '../../components/AgentCard.astro';
+import BackLink from '../../components/BackLink.astro';
+import Icon from '../../components/Icon.astro';
+import { R, u } from '../../lib/data';
+import { agentDomains, type Domain } from '../../lib/groups';
+export function getStaticPaths() {
+  return agentDomains.map((domain) => ({ params: { id: domain.id }, props: { domain } }));
+}
+const { domain: d } = Astro.props as { domain: Domain };
+---
+<Base title={d.title} description={d.sub}>
+  <div class="wrap">
+    <BackLink />
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={u('#launchpad-h')}>{R.brand.product}</a> / <span aria-current="page">{d.title}</span></nav>
+    <div class="detail-head">
+      <div>
+        <h1><span class="ico"><Icon name={d.icon} size={22} /></span>{d.num && `${d.num} `}{d.title}</h1>
+        <p>{d.sub}</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:24px">{d.skills.map((s, i) => <AgentCard skill={s} index={i + 1} />)}</div>
+  </div>
+</Base>

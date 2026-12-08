@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { u } from '../lib/data';
+import type { Domain } from '../lib/groups';
+interface Props { domain: Domain; noun: string }
+const { domain: d, noun } = Astro.props;
+---
+<article class="card domain-card">
+  <div class="card-top">
+    <span class="num">{d.num ?? ''}</span>
+    <span class="tag">{d.skills.length} {noun}{d.skills.length === 1 ? '' : 's'}</span>
+  </div>
+  <h3><span class="ico"><Icon name={d.icon} /></span><a href={u(d.href)}>{d.title}</a></h3>
+  <p class="desc">{d.sub}</p>
+  <ul class="domain-list">{d.skills.map((s) => <li><Icon name={s.icon} size={16} />{s.display}</li>)}</ul>
+  <span class="domain-open">View {noun}s <Icon name="arrow-right" size={16} /></span>
+</article>

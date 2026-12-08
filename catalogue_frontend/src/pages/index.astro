@@ -1,49 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import AgentCard from '../components/AgentCard.astro';
-import Pager from '../components/Pager.astro';
-import { R, byName, launchpad, toolkit, u, type Skill } from '../lib/data';
-const byOrder = (a: any, b: any) => a.order - b.order;
-const phase = (id: string) => R.phases.find((p) => p.id === id)!;
-const inPhase = (id: string) => launchpad.filter((s) => s.phase === id).sort(byOrder);
-// Agents nest under domains: the delivery journey (phases 00, 01, 05), then phases 02 to 04.
-const agentGroups: { id: string; num?: string; title: string; sub?: string; skills: Skill[] }[] = [
-  { id: 'journey', title: 'Delivery Journey', sub: phase('00-orchestration').outcome,
-    skills: ['ey-sdlc-orchestrator', 'ey-requirements-analyst', 'ey-technical-design', 'ey-solution-architect', 'ey-project-scaffolder', 'ey-release-readiness']
-      .filter((n) => byName.has(n)).map((n) => byName.get(n)!) },
-  ...['02-code-development', '03-review-optimization', '04-testing-security'].map(phase)
-    .map((p) => ({ id: p.id, num: p.id.slice(0, 2), title: p.title, sub: p.outcome, skills: inPhase(p.id) })),
-];
-const kitGroups = R.kits.map((k) => ({ id: `kit-${k.id}`, title: k.title, sub: k.explainer, skills: toolkit.filter((s) => s.kit === k.id).sort(byOrder) }))
-  .filter((g) => g.skills.length);
+import DomainCard from '../components/DomainCard.astro';
+import { R, launchpad, toolkit, u } from '../lib/data';
+import { agentDomains, kitDomains } from '../lib/groups';
 ---
 <Base>
   <div class="wrap">
     <h1 class="sr-only">{R.brand.product}: agents and toolkits</h1>
     <section class="block" aria-labelledby="launchpad-h">
       <h2 class="section-title" id="launchpad-h">{R.brand.product}</h2>
-      <p class="section-sub">{launchpad.length} SDLC agents. Pick a coding agent icon on a card to get its download, install command and a ready-to-paste install instruction.</p>
-      {agentGroups.map((g) => (
-        <div class="group" id={g.id}>
-          <h3 class="group-title">{g.num && <span class="group-num">{g.num}</span>}{g.title}</h3>
-          {g.sub && <p class="group-sub">{g.sub}</p>}
-          <div class="grid">{g.skills.map((s, i) => <AgentCard skill={s} index={i + 1} />)}</div>
-          <Pager count={g.skills.length} label={g.title} />
-        </div>
-      ))}
+      <p class="section-sub">{launchpad.length} SDLC agents in {agentDomains.length} domains. Open a domain to see its agents and install them for your coding agent.</p>
+      <div class="grid domain-grid">{agentDomains.map((d) => <DomainCard domain={d} noun="agent" />)}</div>
     </section>
-
     <section class="block" aria-labelledby="toolkits-h">
       <h2 class="section-title" id="toolkits-h">{R.brand.toolkits_name}</h2>
-      <p class="section-sub">{toolkit.length} skills that ship Python 3.10+ scripts for deterministic scans, audits and reports. <a href={u('install')}>Install guide</a></p>
-      {kitGroups.map((g) => (
-        <div class="group" id={g.id}>
-          <h3 class="group-title">{g.title}</h3>
-          <p class="group-sub">{g.sub}</p>
-          <div class="grid">{g.skills.map((s, i) => <AgentCard skill={s} index={i + 1} />)}</div>
-          <Pager count={g.skills.length} label={g.title} />
-        </div>
-      ))}
+      <p class="section-sub">{toolkit.length} skills that ship Python 3.10+ scripts for deterministic scans, audits and reports, in {kitDomains.length} kits. <a href={u('install')}>Install guide</a></p>
+      <div class="grid">{kitDomains.map((d) => <DomainCard domain={d} noun="skill" />)}</div>
     </section>
   </div>
 </Base>
