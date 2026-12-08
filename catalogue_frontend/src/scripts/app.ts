@@ -33,3 +33,30 @@ document.addEventListener('click', (e) => {
     history.back();
   }
 });
+
+// Carousel paging: show `per` cards of the preceding grid at a time.
+document.querySelectorAll<HTMLElement>('[data-pager]').forEach((nav) => {
+  const grid = nav.previousElementSibling as HTMLElement;
+  const cards = [...grid.children] as HTMLElement[];
+  const per = Number(nav.dataset.pager);
+  const pages = Math.ceil(cards.length / per);
+  const dots = [...nav.querySelectorAll<HTMLButtonElement>('[data-page]')];
+  const [prev, next] = [...nav.querySelectorAll<HTMLButtonElement>('[data-page-step]')];
+  let page = 0;
+  const show = (p: number, scroll = false) => {
+    page = Math.max(0, Math.min(pages - 1, p));
+    cards.forEach((c, i) => { c.hidden = Math.floor(i / per) !== page; });
+    dots.forEach((d, i) => d.setAttribute('aria-current', String(i === page)));
+    prev.disabled = page === 0;
+    next.disabled = page === pages - 1;
+    grid.classList.remove('page-in'); void grid.offsetWidth; grid.classList.add('page-in');
+    if (scroll && grid.getBoundingClientRect().top < 0) grid.scrollIntoView({ block: 'start' });
+  };
+  nav.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    show(b.dataset.page !== undefined ? Number(b.dataset.page) : page + Number(b.dataset.pageStep), true);
+  });
+  nav.hidden = false;
+  show(0);
+});

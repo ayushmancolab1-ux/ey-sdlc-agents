@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AgentCard from '../components/AgentCard.astro';
+import Pager from '../components/Pager.astro';
 import { R, launchpad, toolkit, u } from '../lib/data';
 const byOrder = (a: any, b: any) => a.order - b.order;
 const agents = R.phases.flatMap((p) => launchpad.filter((s) => s.phase === p.id).sort(byOrder));
@@ -13,11 +14,13 @@ const kits = R.kits.flatMap((k) => toolkit.filter((s) => s.kit === k.id).sort(by
       <h2 class="section-title" id="launchpad-h">{R.brand.product}</h2>
       <p class="section-sub">{agents.length} SDLC agents. Pick a coding agent icon on a card to get its download, install command and a ready-to-paste install instruction.</p>
       <div class="grid">{agents.map((s, i) => <AgentCard skill={s} index={i + 1} />)}</div>
+      <Pager count={agents.length} label="Agents" />
     </section>
     <section class="block" aria-labelledby="toolkits-h">
       <h2 class="section-title" id="toolkits-h">{R.brand.toolkits_name}</h2>
       <p class="section-sub">{kits.length} skills that ship Python 3.10+ scripts for deterministic scans, audits and reports. <a href={u('install')}>Install guide</a></p>
       <div class="grid">{kits.map((s, i) => <AgentCard skill={s} index={i + 1} />)}</div>
+      <Pager count={kits.length} label="Toolkits" />
     </section>
   </div>
 </Base>

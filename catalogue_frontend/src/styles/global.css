@@ -132,3 +132,13 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 .back { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; padding: 6px 12px 6px 8px; border: 1px solid var(--ey-grey-200); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .92rem; }
 .back:hover { border-color: var(--ey-charcoal); background: var(--ey-grey-50); }
 .back + .crumbs { margin-top: 12px; }
+
+/* Carousel pager */
+.pager { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 22px; }
+.pager button { display: grid; place-items: center; min-width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--ey-grey-200); background: var(--ey-white); color: var(--ey-charcoal); font: inherit; font-weight: 600; cursor: pointer; }
+.pager button:hover:not(:disabled) { border-color: var(--ey-charcoal); }
+.pager button[aria-current=true] { background: var(--ey-charcoal); border-color: var(--ey-charcoal); color: var(--ey-white); }
+.pager button:disabled { opacity: .4; cursor: default; }
+.grid.page-in > :not([hidden]) { animation: page-in .25s ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateX(12px); } }
+@media (prefers-reduced-motion: reduce) { .grid.page-in > * { animation: none; } }

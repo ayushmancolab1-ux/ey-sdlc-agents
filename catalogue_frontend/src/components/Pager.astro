@@ -1,0 +1,16 @@
+---
+// Carousel controls for the grid just before it. Hidden until app.ts runs; without JS every card shows.
+import Icon from './Icon.astro';
+interface Props { count: number; per?: number; label: string }
+const { count, per = 6, label } = Astro.props;
+const pages = Math.ceil(count / per);
+---
+{pages > 1 && (
+  <nav class="pager" aria-label={`${label} pages`} data-pager={per} hidden>
+    <button type="button" class="pager-arrow" data-page-step="-1" aria-label="Previous page"><Icon name="arrow-left" size={18} /></button>
+    {Array.from({ length: pages }, (_, i) => (
+      <button type="button" class="pager-dot" data-page={i} aria-label={`Page ${i + 1} of ${pages}`}>{i + 1}</button>
+    ))}
+    <button type="button" class="pager-arrow" data-page-step="1" aria-label="Next page"><Icon name="arrow-right" size={18} /></button>
+  </nav>
+)}
