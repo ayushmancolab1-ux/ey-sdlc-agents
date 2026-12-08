@@ -32,7 +32,7 @@ def _repo(tmp_path):
             "## Works with\nx", "## Works with\nUse ey-t."
         )
     )
-    (tmp_path / "agents/01-p/ey-a/ref.md").write_text("> REPLACE WITH HCL OFFICIAL\n")
+    (tmp_path / "agents/01-p/ey-a/ref.md").write_text("> REPLACE WITH EY OFFICIAL\n")
     t = tmp_path / "toolkits/k/ey-t"
     (t / "SKILL.md").write_text(
         skill_md("ey-t", "k", catalog="toolkit", scripts=True, desc="Scans z. Not for w (use ey-a).")

@@ -20,7 +20,7 @@ This repo distributes the **SDLC Agent Launchpad** (18 instruction skills) and t
 - `description`: at most 1024 characters. Start with a third-person verb, then trigger phrases, then file types and frameworks, then end with a "Not for … (use ey-x)" boundary. It must have < 0.8 similarity to every other description.
 - Body headings in this order: `# Display name` → `## When to use` → `## When not to use` → `## Before you start` → `## Workflow` → `## Scripts` (toolkits only) → `## Output` → `## Human gate` (optional) → `## Guardrails` → `## Works with`.
 - `SKILL.md` stays at or under 300 lines. Each reference file stays at or under 400 lines. Relative links must resolve. Put detail in `references/` and `assets/`.
-- Placeholder standards content carries the banner `REPLACE WITH HCL OFFICIAL`.
+- Placeholder standards content carries the banner `REPLACE WITH EY OFFICIAL`.
 - Never commit secrets, client names or personal data. Tests build secret-like fixtures at runtime from fragments.
 
 ## Toolkit scripts (planning/03 §A)

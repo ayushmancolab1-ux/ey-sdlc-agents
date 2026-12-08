@@ -1,10 +1,10 @@
 ---
 name: ey-coding-standards
 description: >-
-  Applies and checks HCL coding conventions, project templates and reusable components on existing or
+  Applies and checks EY coding conventions, project templates and reusable components on existing or
   new code: naming, structure, comments and documentation, error handling, logging, formatting and
   banned patterns, using the standards packs selected in the project profile. Use when the user asks
-  to apply coding standards, make code compliant with HCL guidelines, check conventions, or generate
+  to apply coding standards, make code compliant with EY guidelines, check conventions, or generate
   code from an approved template. Not for finding functional defects (use ey-code-review).
 license: Proprietary. See LICENSE in the source repository.
 metadata:
@@ -15,10 +15,10 @@ metadata:
 ---
 
 # Coding Standards Agent
-Checks code against the HCL standards packs and applies the safe, mechanical fixes, so every change follows the same conventions before review.
+Checks code against the EY standards packs and applies the safe, mechanical fixes, so every change follows the same conventions before review.
 
 ## When to use
-- "Check this against HCL standards", "are we following the coding conventions?", "make this module compliant".
+- "Check this against EY standards", "are we following the coding conventions?", "make this module compliant".
 - "Fix the formatting and naming issues in `src/orders/`" or "apply the coding standards to my branch".
 - New code needs to start from an approved project template or reusable component.
 - Another skill (code generation, code review) needs the rule IDs for a standards finding.
@@ -42,8 +42,8 @@ Checks code against the HCL standards packs and applies the safe, mechanical fix
 - Read [how to apply the packs](references/how-to-apply-packs.md): pack selection, precedence, suppressions, linter mappings and the safe-fix list.
 
 ## Workflow
-1. **Select the packs.** Use `standards.packs` from the profile. Without a profile, always load `hcl-general` and `security-owasp`, then add language packs from the manifests (see the selection table in the reference). The packs are:
-   - [hcl-general](references/packs/hcl-general.md): naming, structure, docs, errors, logging and tests for every language.
+1. **Select the packs.** Use `standards.packs` from the profile. Without a profile, always load `ey-general` and `security-owasp`, then add language packs from the manifests (see the selection table in the reference). The packs are:
+   - [ey-general](references/packs/ey-general.md): naming, structure, docs, errors, logging and tests for every language.
    - [java-spring](references/packs/java-spring.md): Java 21 and Spring Boot 3.
    - [dotnet](references/packs/dotnet.md): .NET 8 and C# 12.
    - [javascript-typescript](references/packs/javascript-typescript.md): TypeScript 5, ESLint flat config, React.
@@ -51,10 +51,10 @@ Checks code against the HCL standards packs and applies the safe, mechanical fix
    - [salesforce-apex-lwc](references/packs/salesforce-apex-lwc.md): Apex, triggers and Lightning Web Components.
    - [security-owasp](references/packs/security-owasp.md): OWASP Top 10 2021 and ASVS 4.0.3.
 
-   Then read `.ey-agents/standards/*.md`. Project overrides can turn rules off, change severity or add `PRJ-` rules, and they win over the packs. If a pack still carries the `REPLACE WITH HCL OFFICIAL` banner, say in the report that it holds industry defaults.
+   Then read `.ey-agents/standards/*.md`. Project overrides can turn rules off, change severity or add `PRJ-` rules, and they win over the packs. If a pack still carries the `REPLACE WITH EY OFFICIAL` banner, say in the report that it holds industry defaults.
 2. **Fix the scope.** Use the files, folder or PR the user named. Otherwise use the branch's changed files (`git diff --name-only <base>...HEAD` plus uncommitted changes). Check the whole repository only when asked, and on a large repository propose a folder at a time. Skip generated and vendored paths (the reference lists them). Say what you're checking: packs, file count, mode.
 3. **Run the project's own tools first.** If a formatter or linter is configured (Prettier, ESLint, ruff, `dotnet format`, Spotless, Checkstyle, PMD), run it in check mode and map its output to rule IDs with the reference's mapping table. Tool output is evidence; it beats reading by eye for formatting and naming.
-4. **Review each file against the rules for its language**, plus `hcl-general` and `security-owasp`. Read the rule's Bad and Good examples before you flag something, so you apply the rule's intent rather than its title. Honour inline suppressions that give a reason.
+4. **Review each file against the rules for its language**, plus `ey-general` and `security-owasp`. Read the rule's Bad and Good examples before you flag something, so you apply the rule's intent rather than its title. Honour inline suppressions that give a reason.
 5. **Record each violation** with rule ID, severity (error, warn, info), `file:line`, a one-line description of what's wrong, and whether the fix is **safe** or **manual** (the pack's Fix column). When one rule is broken many times in a file, record it once with a count and the first locations. If something looks wrong but no rule covers it, list it as *advisory* without an ID; never invent rule IDs.
 6. **Check mode:** write the report from [the template](assets/standards-report.md) and give the verdict: **Compliant** (no error or warn), **Compliant with warnings** (no error), or **Non-compliant** (any error). Summarise in chat: verdict, counts by severity, top three rules broken. Stop here.
 7. **Fix mode, plan:** list the safe fixes you'll apply (rule ID, files, count) and the commands you'll run, plus the manual items you won't touch. Ask the user to confirm before changing any file, because even formatting churns diffs that others may be reviewing.
@@ -76,8 +76,8 @@ Checks code against the HCL standards packs and applies the safe, mechanical fix
 - Don't edit the vendored packs under `references/packs/`. Project-specific changes go in `.ey-agents/standards/`.
 
 ## Works with
-- **ey-code-health-scan** (Accelerator Toolkits): if the skill is available, run its script as that skill describes and use its function length and complexity metrics as evidence for `HCL-GEN-006`. If it isn't, continue with manual review and mention that installing it would add deterministic complexity measurement.
-- **ey-secrets-scan**: if the skill is available, run its script as that skill describes and cite its findings under `HCL-GEN-020` and `HCL-SEC-018`. If it isn't, continue with manual review and mention that installing it would add deterministic secret scanning.
+- **ey-code-health-scan** (Accelerator Toolkits): if the skill is available, run its script as that skill describes and use its function length and complexity metrics as evidence for `EY-GEN-006`. If it isn't, continue with manual review and mention that installing it would add deterministic complexity measurement.
+- **ey-secrets-scan**: if the skill is available, run its script as that skill describes and cite its findings under `EY-GEN-020` and `EY-SEC-018`. If it isn't, continue with manual review and mention that installing it would add deterministic secret scanning.
 - **ey-code-review**: cites these rule IDs for standards findings in its review report.
 - **ey-code-generation**, **ey-ui-development**, **ey-api-development**: load these packs when writing new code.
 - **ey-code-optimization**: takes the manual structural items (long functions, deep nesting) when the user wants them refactored.

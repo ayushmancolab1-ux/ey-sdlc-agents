@@ -9,7 +9,7 @@ should_trigger:
 should_not_trigger:
   - "build a React form for editing customer details with validation messages"        # ey-ui-development
   - "create a POST /orders endpoint from this OpenAPI contract"                         # ey-api-development
-  - "make this module follow HCL naming and formatting conventions"                    # ey-coding-standards
+  - "make this module follow EY naming and formatting conventions"                    # ey-coding-standards
   - "refactor the PricingService to remove duplicated discount code"                  # ey-code-optimization
   - "this NullPointerException in InvoiceService is breaking prod, fix it"            # ey-defect-resolution
   - "write the low-level design and data model for the voucher feature"               # ey-technical-design

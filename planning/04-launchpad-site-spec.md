@@ -32,7 +32,7 @@ Reference visuals: `reference/03-skill-library-page.png` (structure and density)
 Top to bottom, mirroring the reference layout:
 
 1. **Header band** (charcoal): EY logo (left) · product name "SDLC Agent Launchpad" · right side: links "Install guide", "GitHub", and later "Sign in".
-2. **Hero:** H1 "SDLC Agent Launchpad". Subline: "**{N} agents** and **{M} accelerator toolkits**, configurable to HCL coding guidelines, your project's tech stack and industry best practice. Pick your coding agent, choose agents, install." Counts come from the registry.
+2. **Hero:** H1 "SDLC Agent Launchpad". Subline: "**{N} agents** and **{M} accelerator toolkits**, configurable to EY coding guidelines, your project's tech stack and industry best practice. Pick your coding agent, choose agents, install." Counts come from the registry.
 3. **"How to install"** collapsible (same affordance as the reference page): 3 steps, with tabs per tool showing the CLI command and the manual unzip path.
 4. **Choose your coding agent** (sticky on scroll, under the header): a segmented picker of 5 icon chips (Claude Code, GitHub Copilot, Codex, Antigravity, Agentforce Vibes) using the user's icons. The selection is saved in `localStorage` (wrapped in try/catch) and in the URL `?tool=`. It changes every download button, every command and the zip layout.
 5. **Search** ("Search all {N+M} agents and toolkits"): client-side fuzzy match over name, display name, description and phase/kit. Results filter the grids in place.

@@ -8,7 +8,7 @@ stack:
   platform: []             # e.g. [azure], [salesforce], [aws], [gcp]
   salesforce: { api_version: "62.0", default_org_alias: "" }   # only used when platform includes salesforce
 standards:
-  packs: [hcl-general, security-owasp]
+  packs: [ey-general, security-owasp]
   overrides: .ey-agents/standards/project-rules.md
 testing: { unit: "", frontend: "", e2e: "", coverage_threshold: 80 }
 gates:

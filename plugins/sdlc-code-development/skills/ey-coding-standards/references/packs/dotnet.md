@@ -1,44 +1,44 @@
-> **REPLACE WITH HCL OFFICIAL**: industry-default content until HCL's official guidelines are supplied.
+> **REPLACE WITH EY OFFICIAL**: industry-default content until EY's official guidelines are supplied.
 
 # .NET and C# Standards Pack (`dotnet`)
 
-Rules for .NET 8 (LTS) and C# 12: ASP.NET Core, EF Core 8 and class libraries. Apply together with `hcl-general` and `security-owasp`. Tooling defaults: `.editorconfig` with `dotnet format`, the built-in .NET analyzers (`<AnalysisLevel>latest-recommended</AnalysisLevel>`), `<Nullable>enable</Nullable>` and xUnit for tests.
+Rules for .NET 8 (LTS) and C# 12: ASP.NET Core, EF Core 8 and class libraries. Apply together with `ey-general` and `security-owasp`. Tooling defaults: `.editorconfig` with `dotnet format`, the built-in .NET analyzers (`<AnalysisLevel>latest-recommended</AnalysisLevel>`), `<Nullable>enable</Nullable>` and xUnit for tests.
 
-Cite rules by ID (for example `HCL-NET-006`). **Fix** says whether `fix` mode may apply the rule mechanically (`safe`) or must list it for a human (`manual`).
+Cite rules by ID (for example `EY-NET-006`). **Fix** says whether `fix` mode may apply the rule mechanically (`safe`) or must list it for a human (`manual`).
 
 ## Rule index
 
 | ID | Rule | Severity | Category | Fix |
 |---|---|---|---|---|
-| HCL-NET-001 | .NET naming conventions | error | naming | manual |
-| HCL-NET-002 | Async methods end in `Async` | warn | naming | manual |
-| HCL-NET-003 | Enable nullable reference types | error | structure | manual |
-| HCL-NET-004 | Use file-scoped namespaces | info | formatting | safe |
-| HCL-NET-005 | Enforce style with `.editorconfig` and `dotnet format` | warn | formatting | safe |
-| HCL-NET-006 | Async all the way: never block on tasks | error | banned-pattern | manual |
-| HCL-NET-007 | No `async void` except event handlers | error | banned-pattern | manual |
-| HCL-NET-008 | Accept and pass `CancellationToken` | warn | performance | manual |
-| HCL-NET-009 | Rethrow with `throw;` | error | error-handling | safe |
-| HCL-NET-010 | Handle exceptions globally as ProblemDetails | warn | error-handling | manual |
-| HCL-NET-011 | Dispose with `using` declarations | error | error-handling | manual |
-| HCL-NET-012 | Log with message templates, not interpolation | warn | logging | safe |
-| HCL-NET-013 | Use `[LoggerMessage]` on hot paths | info | logging | manual |
-| HCL-NET-014 | Options pattern with validation on start | warn | structure | manual |
-| HCL-NET-015 | Create `HttpClient` through `IHttpClientFactory` | error | performance | manual |
-| HCL-NET-016 | No captive dependencies | error | structure | manual |
-| HCL-NET-017 | Records with `required`/`init` for DTOs | info | structure | manual |
-| HCL-NET-018 | EF Core reads use `AsNoTracking` and projections | warn | performance | manual |
-| HCL-NET-019 | Never build raw SQL by concatenation | error | security | manual |
-| HCL-NET-020 | Use `TimeProvider` and UTC | warn | banned-pattern | manual |
-| HCL-NET-021 | `ConfigureAwait(false)` in library code | info | performance | manual |
-| HCL-NET-022 | Seal classes not designed for inheritance | info | structure | manual |
-| HCL-NET-023 | xUnit tests named `Method_Scenario_Expected` | warn | testing | manual |
-| HCL-NET-024 | Integration-test APIs with `WebApplicationFactory` | info | testing | manual |
-| HCL-NET-025 | XML doc comments on public API | warn | docs | manual |
+| EY-NET-001 | .NET naming conventions | error | naming | manual |
+| EY-NET-002 | Async methods end in `Async` | warn | naming | manual |
+| EY-NET-003 | Enable nullable reference types | error | structure | manual |
+| EY-NET-004 | Use file-scoped namespaces | info | formatting | safe |
+| EY-NET-005 | Enforce style with `.editorconfig` and `dotnet format` | warn | formatting | safe |
+| EY-NET-006 | Async all the way: never block on tasks | error | banned-pattern | manual |
+| EY-NET-007 | No `async void` except event handlers | error | banned-pattern | manual |
+| EY-NET-008 | Accept and pass `CancellationToken` | warn | performance | manual |
+| EY-NET-009 | Rethrow with `throw;` | error | error-handling | safe |
+| EY-NET-010 | Handle exceptions globally as ProblemDetails | warn | error-handling | manual |
+| EY-NET-011 | Dispose with `using` declarations | error | error-handling | manual |
+| EY-NET-012 | Log with message templates, not interpolation | warn | logging | safe |
+| EY-NET-013 | Use `[LoggerMessage]` on hot paths | info | logging | manual |
+| EY-NET-014 | Options pattern with validation on start | warn | structure | manual |
+| EY-NET-015 | Create `HttpClient` through `IHttpClientFactory` | error | performance | manual |
+| EY-NET-016 | No captive dependencies | error | structure | manual |
+| EY-NET-017 | Records with `required`/`init` for DTOs | info | structure | manual |
+| EY-NET-018 | EF Core reads use `AsNoTracking` and projections | warn | performance | manual |
+| EY-NET-019 | Never build raw SQL by concatenation | error | security | manual |
+| EY-NET-020 | Use `TimeProvider` and UTC | warn | banned-pattern | manual |
+| EY-NET-021 | `ConfigureAwait(false)` in library code | info | performance | manual |
+| EY-NET-022 | Seal classes not designed for inheritance | info | structure | manual |
+| EY-NET-023 | xUnit tests named `Method_Scenario_Expected` | warn | testing | manual |
+| EY-NET-024 | Integration-test APIs with `WebApplicationFactory` | info | testing | manual |
+| EY-NET-025 | XML doc comments on public API | warn | docs | manual |
 
 ## Rules
 
-### HCL-NET-001: .NET naming conventions
+### EY-NET-001: .NET naming conventions
 - **Severity:** error · **Category:** naming
 - **Rationale:** PascalCase types and members, camelCase locals and parameters, `_camelCase` private fields, `I` prefix on interfaces.
 
@@ -51,7 +51,7 @@ interface orderRepo { } class orderService { private int Count; public void get_
 interface IOrderRepository { } class OrderService { private int _count; public void GetTotal(int orderId) { } }
 ```
 
-### HCL-NET-002: Async methods end in `Async`
+### EY-NET-002: Async methods end in `Async`
 - **Severity:** warn · **Category:** naming
 - **Rationale:** The suffix tells callers to await; omit it only on ASP.NET Core controller actions.
 
@@ -64,7 +64,7 @@ public Task<Order> GetOrder(int id);
 public Task<Order> GetOrderAsync(int id, CancellationToken ct);
 ```
 
-### HCL-NET-003: Enable nullable reference types
+### EY-NET-003: Enable nullable reference types
 - **Severity:** error · **Category:** structure
 - **Rationale:** The compiler then finds null-reference bugs before runtime.
 
@@ -77,21 +77,21 @@ public Task<Order> GetOrderAsync(int id, CancellationToken ct);
 <Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 ```
 
-### HCL-NET-004: Use file-scoped namespaces
+### EY-NET-004: Use file-scoped namespaces
 - **Severity:** info · **Category:** formatting
 - **Rationale:** Removes one indentation level from every file (IDE0161).
 
 **Bad**
 ```csharp
-namespace Hcl.Orders { public class Order { } }
+namespace Ey.Orders { public class Order { } }
 ```
 **Good**
 ```csharp
-namespace Hcl.Orders;
+namespace Ey.Orders;
 public class Order { }
 ```
 
-### HCL-NET-005: Enforce style with `.editorconfig` and `dotnet format`
+### EY-NET-005: Enforce style with `.editorconfig` and `dotnet format`
 - **Severity:** warn · **Category:** formatting
 - **Rationale:** Analyzer severities in `.editorconfig` make the build itself enforce style.
 
@@ -106,7 +106,7 @@ dotnet_diagnostic.IDE0161.severity = warning
 # CI: dotnet format --verify-no-changes
 ```
 
-### HCL-NET-006: Async all the way: never block on tasks
+### EY-NET-006: Async all the way: never block on tasks
 - **Severity:** error · **Category:** banned-pattern
 - **Rationale:** `.Result`, `.Wait()` and `GetAwaiter().GetResult()` cause thread-pool starvation and deadlocks.
 
@@ -119,7 +119,7 @@ var order = _repo.GetOrderAsync(id).Result;
 var order = await _repo.GetOrderAsync(id, ct);
 ```
 
-### HCL-NET-007: No `async void` except event handlers
+### EY-NET-007: No `async void` except event handlers
 - **Severity:** error · **Category:** banned-pattern
 - **Rationale:** Exceptions from `async void` crash the process and cannot be awaited.
 
@@ -132,7 +132,7 @@ public async void SendReceipt(Order o) { await _mail.SendAsync(o); }
 public async Task SendReceiptAsync(Order o, CancellationToken ct) { await _mail.SendAsync(o, ct); }
 ```
 
-### HCL-NET-008: Accept and pass `CancellationToken`
+### EY-NET-008: Accept and pass `CancellationToken`
 - **Severity:** warn · **Category:** performance
 - **Rationale:** Cancelled requests should stop database and HTTP work instead of finishing it for nobody.
 
@@ -145,7 +145,7 @@ public async Task<IResult> Get(int id) => Results.Ok(await _db.Orders.FindAsync(
 public async Task<IResult> Get(int id, CancellationToken ct) => Results.Ok(await _db.Orders.FindAsync([id], ct));
 ```
 
-### HCL-NET-009: Rethrow with `throw;`
+### EY-NET-009: Rethrow with `throw;`
 - **Severity:** error · **Category:** error-handling
 - **Rationale:** `throw ex;` resets the stack trace (CA2200).
 
@@ -158,7 +158,7 @@ catch (DbUpdateException ex) { _log.LogError(ex, "Save failed"); throw ex; }
 catch (DbUpdateException ex) { _log.LogError(ex, "Save failed"); throw; }
 ```
 
-### HCL-NET-010: Handle exceptions globally as ProblemDetails
+### EY-NET-010: Handle exceptions globally as ProblemDetails
 - **Severity:** warn · **Category:** error-handling
 - **Rationale:** One `IExceptionHandler` gives consistent RFC 9457 bodies and hides stack traces.
 
@@ -172,7 +172,7 @@ builder.Services.AddProblemDetails().AddExceptionHandler<DomainExceptionHandler>
 app.UseExceptionHandler();
 ```
 
-### HCL-NET-011: Dispose with `using` declarations
+### EY-NET-011: Dispose with `using` declarations
 - **Severity:** error · **Category:** error-handling
 - **Rationale:** Undisposed streams, connections and timers leak handles under load.
 
@@ -186,7 +186,7 @@ using var stream = File.OpenRead(path);
 Parse(stream);
 ```
 
-### HCL-NET-012: Log with message templates, not interpolation
+### EY-NET-012: Log with message templates, not interpolation
 - **Severity:** warn · **Category:** logging
 - **Rationale:** Templates keep named properties for structured search and skip formatting when disabled (CA2254).
 
@@ -199,7 +199,7 @@ _logger.LogInformation($"Order {order.Id} shipped to {order.Country}");
 _logger.LogInformation("Order {OrderId} shipped to {Country}", order.Id, order.Country);
 ```
 
-### HCL-NET-013: Use `[LoggerMessage]` on hot paths
+### EY-NET-013: Use `[LoggerMessage]` on hot paths
 - **Severity:** info · **Category:** logging
 - **Rationale:** The source generator avoids boxing and parsing on every call.
 
@@ -213,7 +213,7 @@ _logger.LogDebug("Cache hit {Key}", key); // called thousands of times a second
 static partial void LogCacheHit(ILogger logger, string key);
 ```
 
-### HCL-NET-014: Options pattern with validation on start
+### EY-NET-014: Options pattern with validation on start
 - **Severity:** warn · **Category:** structure
 - **Rationale:** Bad config fails at startup, not on the first request that reads it.
 
@@ -227,7 +227,7 @@ builder.Services.AddOptions<PaymentOptions>().BindConfiguration("Payments")
     .ValidateDataAnnotations().ValidateOnStart();
 ```
 
-### HCL-NET-015: Create `HttpClient` through `IHttpClientFactory`
+### EY-NET-015: Create `HttpClient` through `IHttpClientFactory`
 - **Severity:** error · **Category:** performance
 - **Rationale:** `new HttpClient()` per call exhausts sockets; a static one ignores DNS changes.
 
@@ -240,7 +240,7 @@ using var client = new HttpClient(); var rate = await client.GetStringAsync(url)
 builder.Services.AddHttpClient<RatesClient>(c => { c.BaseAddress = new(opts.BaseUrl); c.Timeout = TimeSpan.FromSeconds(5); });
 ```
 
-### HCL-NET-016: No captive dependencies
+### EY-NET-016: No captive dependencies
 - **Severity:** error · **Category:** structure
 - **Rationale:** A singleton holding a scoped `DbContext` shares it across requests and threads.
 
@@ -253,7 +253,7 @@ builder.Services.AddSingleton<PricingCache>(); // ctor takes AppDbContext (scope
 builder.Services.AddSingleton<PricingCache>(); // ctor takes IServiceScopeFactory, creates a scope per refresh
 ```
 
-### HCL-NET-017: Records with `required`/`init` for DTOs
+### EY-NET-017: Records with `required`/`init` for DTOs
 - **Severity:** info · **Category:** structure
 - **Rationale:** Immutable DTOs with required members cannot be half-initialised.
 
@@ -266,7 +266,7 @@ public class OrderDto { public string Sku { get; set; } public int Quantity { ge
 public sealed record OrderDto { public required string Sku { get; init; } public required int Quantity { get; init; } }
 ```
 
-### HCL-NET-018: EF Core reads use `AsNoTracking` and projections
+### EY-NET-018: EF Core reads use `AsNoTracking` and projections
 - **Severity:** warn · **Category:** performance
 - **Rationale:** Tracking and loading whole entities for read-only queries wastes memory and CPU.
 
@@ -279,7 +279,7 @@ var names = (await _db.Customers.ToListAsync(ct)).Select(c => c.Name);
 var names = await _db.Customers.AsNoTracking().Select(c => c.Name).ToListAsync(ct);
 ```
 
-### HCL-NET-019: Never build raw SQL by concatenation
+### EY-NET-019: Never build raw SQL by concatenation
 - **Severity:** error · **Category:** security
 - **Rationale:** Concatenated SQL is injectable; `FromSql` with an interpolated string parameterises it.
 
@@ -292,7 +292,7 @@ _db.Orders.FromSqlRaw("SELECT * FROM Orders WHERE Status = '" + status + "'");
 _db.Orders.FromSql($"SELECT * FROM Orders WHERE Status = {status}");
 ```
 
-### HCL-NET-020: Use `TimeProvider` and UTC
+### EY-NET-020: Use `TimeProvider` and UTC
 - **Severity:** warn · **Category:** banned-pattern
 - **Rationale:** `DateTime.Now` is local and untestable; .NET 8 `TimeProvider` can be faked in tests.
 
@@ -305,7 +305,7 @@ if (DateTime.Now > token.Expiry) { ... }
 if (_time.GetUtcNow() > token.ExpiresAt) { ... } // TimeProvider injected; FakeTimeProvider in tests
 ```
 
-### HCL-NET-021: `ConfigureAwait(false)` in library code
+### EY-NET-021: `ConfigureAwait(false)` in library code
 - **Severity:** info · **Category:** performance
 - **Rationale:** Libraries should not resume on a caller's synchronization context; app code in ASP.NET Core needn't bother.
 
@@ -318,7 +318,7 @@ var json = await stream.ReadToEndAsync(ct); // shared NuGet library
 var json = await stream.ReadToEndAsync(ct).ConfigureAwait(false);
 ```
 
-### HCL-NET-022: Seal classes not designed for inheritance
+### EY-NET-022: Seal classes not designed for inheritance
 - **Severity:** info · **Category:** structure
 - **Rationale:** Sealing states intent and enables devirtualisation (CA1852).
 
@@ -331,7 +331,7 @@ public class InvoiceNumberGenerator { }
 public sealed class InvoiceNumberGenerator { }
 ```
 
-### HCL-NET-023: xUnit tests named `Method_Scenario_Expected`
+### EY-NET-023: xUnit tests named `Method_Scenario_Expected`
 - **Severity:** warn · **Category:** testing
 - **Rationale:** The name states the behaviour under test; Arrange-Act-Assert keeps the body readable.
 
@@ -344,7 +344,7 @@ public sealed class InvoiceNumberGenerator { }
 [Fact] public void Price_CartAboveThreshold_AppliesTenPercentDiscount() { Assert.Equal(90m, _svc.Price(cart)); }
 ```
 
-### HCL-NET-024: Integration-test APIs with `WebApplicationFactory`
+### EY-NET-024: Integration-test APIs with `WebApplicationFactory`
 - **Severity:** info · **Category:** testing
 - **Rationale:** Exercises routing, filters, model binding and DI exactly as in production.
 
@@ -358,7 +358,7 @@ public class OrdersApiTests(WebApplicationFactory<Program> f) : IClassFixture<We
 { [Fact] public async Task Get_Unknown_Returns404() => Assert.Equal(HttpStatusCode.NotFound, (await f.CreateClient().GetAsync("/orders/0")).StatusCode); }
 ```
 
-### HCL-NET-025: XML doc comments on public API
+### EY-NET-025: XML doc comments on public API
 - **Severity:** warn · **Category:** docs
 - **Rationale:** Docs feed IntelliSense and OpenAPI; `GenerateDocumentationFile` makes missing ones warnings (CS1591).
 

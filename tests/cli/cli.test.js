@@ -154,7 +154,7 @@ test('init --yes detects the stack and writes the profile; --markers is idempote
   const profile = fs.readFileSync(path.join(e.cwd, '.ey-agents/profile.yaml'), 'utf8');
   assert.match(profile, /languages: \[javascript, apex\]/);
   assert.match(profile, /platform: \[salesforce\]/);
-  assert.match(profile, /packs: \[hcl-general, javascript-typescript, salesforce-apex-lwc, security-owasp\]/);
+  assert.match(profile, /packs: \[ey-general, javascript-typescript, salesforce-apex-lwc, security-owasp\]/);
   assert.equal(fs.readFileSync(path.join(e.cwd, '.ey-agents/.gitignore'), 'utf8'), 'reports/\n');
   const agents = fs.readFileSync(path.join(e.cwd, 'AGENTS.md'), 'utf8');
   run(['init', '--yes', '--markers'], e);

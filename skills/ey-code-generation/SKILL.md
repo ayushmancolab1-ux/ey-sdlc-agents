@@ -26,7 +26,7 @@ Turns an approved story or design into working, tested application code that loo
 ## When not to use
 - Screens, pages, forms or UI components: use **ey-ui-development**.
 - REST or GraphQL endpoints, API contracts, callouts and integrations: use **ey-api-development**.
-- Making existing code compliant with HCL conventions: use **ey-coding-standards**.
+- Making existing code compliant with EY conventions: use **ey-coding-standards**.
 - Restructuring working code without changing behaviour: use **ey-code-optimization**.
 - Fixing a reported bug or failing test: use **ey-defect-resolution**.
 - Writing tests for code that already exists: use **ey-test-case-generation**.

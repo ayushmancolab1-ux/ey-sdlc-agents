@@ -26,7 +26,7 @@ Where the planning docs and your defaults disagree, the planning docs win. If so
 - Toolkit scripts: Python 3.10+, **stdlib only** (optional extras detected at runtime and declared via PEP 723), the common flags, JSON envelope, SARIF and exit codes from `03 §A`, read-only on source, no network except `ey-dependency-audit` with `--offline` support. Each has pytest suites with positive and negative fixtures, ≥ 85% coverage.
 - CLI: plain ESM JavaScript, Node ≥ 18, **zero runtime dependencies, no build step**, runnable as `npx github:<org>/ey-sdlc-agents …`. It implements the target path map **and the dedupe rule** in `01 §7.1`.
 - Site: Astro static, EY tokens from `04 §2`, light theme, layout per the sketch. **Do not draw, trace or approximate the EY logo or any vendor logo.** Use only the files in `planning/reference/brand/` (`ey-logo.svg`, `agent-icons/*.svg`). If a file is missing, use a labelled placeholder or text chip and print a build warning.
-- HCL standards packs: if `planning/reference/hcl-guidelines/` contains documents, distil them into the packs with rule IDs. If it doesn't, write industry-default packs and put the banner `REPLACE WITH HCL OFFICIAL` at the top of each one.
+- EY standards packs: if `planning/reference/ey-guidelines/` contains documents, distil them into the packs with rule IDs. If it doesn't, write industry-default packs and put the banner `REPLACE WITH EY OFFICIAL` at the top of each one.
 - No secrets, client names or personal data anywhere. No telemetry.
 
 ## Plan first

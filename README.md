@@ -1,6 +1,6 @@
 # ey-sdlc-agents
 
-**EY SDLC Agent Launchpad** and **Agent Accelerator Toolkits**: reusable SDLC agents packaged as portable [Agent Skills](https://agentskills.io) (`SKILL.md`). Install them into the coding agent you already use. You can configure them for HCL coding guidelines, your project's tech stack and industry best practice.
+**EY SDLC Agent Launchpad** and **Agent Accelerator Toolkits**: reusable SDLC agents packaged as portable [Agent Skills](https://agentskills.io) (`SKILL.md`). Install them into the coding agent you already use. You can configure them for EY coding guidelines, your project's tech stack and industry best practice.
 
 | Catalogue | What ships | Count |
 |---|---|---|

@@ -10,7 +10,7 @@ should_not_trigger:
   - "the checkout API takes 4 seconds, find the bottleneck"                       # ey-performance-optimization
   - "this test fails with a NullPointerException, fix it"                         # ey-defect-resolution
   - "review my PR before I merge it"                                              # ey-code-review
-  - "make the code follow HCL naming and formatting rules"                        # ey-coding-standards
+  - "make the code follow EY naming and formatting rules"                        # ey-coding-standards
   - "what else breaks if I change the shared Money class?"                        # ey-dependency-analysis
   - "write unit tests for the pricing module"                                     # ey-test-case-generation
 scenarios:

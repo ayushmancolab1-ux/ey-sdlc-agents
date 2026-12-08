@@ -6,7 +6,7 @@ This folder is the complete plan for building, publishing and distributing a cat
 
 | # | Deliverable | What it is |
 |---|---|---|
-| 1 | **SDLC Agent Launchpad** (19 agents) | Instruction-based skills covering the full SDLC: orchestration with human gates, discovery and design, code development, code review and optimization, testing and security, release. They are configurable to HCL coding guidelines, the project's tech stack and industry best practice. |
+| 1 | **SDLC Agent Launchpad** (19 agents) | Instruction-based skills covering the full SDLC: orchestration with human gates, discovery and design, code development, code review and optimization, testing and security, release. They are configurable to EY coding guidelines, the project's tech stack and industry best practice. |
 | 2 | **Agent Accelerator Toolkits** (6 kits, 15 skills) | Skills that bundle **executable Python scripts** for deterministic work such as scanning, auditing, parsing reports and generating manifests. The agent runs the script, reads the structured output and acts on it. |
 | 3 | **Launchpad website** | An EY-branded catalogue page (the layout from `reference/04-target-layout-sketch.png`). Users pick their coding agent, select agents or toolkits, then download a bundle or copy a one-line install command. |
 | 4 | **`ey-agents` CLI** | A zero-dependency Node CLI run with `npx` that installs selected skills into `.claude/`, `.github/`, `.agents/` or `.vibes/` and sets up the project profile. |
@@ -44,7 +44,7 @@ All five tools read the same `SKILL.md` format (the open Agent Skills specificat
 
 1. Put the **official EY logo** file (SVG preferred) at `planning/reference/brand/ey-logo.svg`. Claude Code is instructed not to draw or approximate it.
 2. Put your **coding-agent icons** in `planning/reference/brand/agent-icons/`, named exactly `claude-code.svg`, `github-copilot.svg`, `codex.svg`, `antigravity.svg` and `agentforce-vibes.svg` (SVG preferred; PNG at least 128×128 is acceptable). The site uses them on the "Choose your coding agent" picker, on each card's download button and in the bundle tray. Until they exist, Claude Code shows text-label chips and does not draw the vendor logos itself.
-3. Put HCL's **official coding guideline documents** in `planning/reference/hcl-guidelines/`, in any format. Until then, the standards packs ship with industry-default content clearly marked `REPLACE WITH HCL OFFICIAL`.
+3. Put EY's **official coding guideline documents** in `planning/reference/ey-guidelines/`, in any format. Until then, the standards packs ship with industry-default content clearly marked `REPLACE WITH EY OFFICIAL`.
 4. Open this folder (`SDLC/`) in Claude Code, start in **plan mode**, and paste the contents of `CLAUDE_CODE_PROMPT.md`.
 5. Approve the plan Claude Code shows you. It then builds phase by phase, commits after each phase, and stops before pushing to GitHub.
 

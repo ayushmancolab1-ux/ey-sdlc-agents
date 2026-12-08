@@ -5,7 +5,7 @@
 | Date | YYYY-MM-DD |
 | Mode | check / fix |
 | Scope | <files, folder, or `git diff --name-only <base>...HEAD`>: N files |
-| Standards packs | <hcl-general, security-owasp, …> (<"industry defaults: REPLACE WITH HCL OFFICIAL" if any pack still carries the banner>) |
+| Standards packs | <ey-general, security-owasp, …> (<"industry defaults: REPLACE WITH EY OFFICIAL" if any pack still carries the banner>) |
 | Project rules | <`.ey-agents/standards/project-rules.md`: overrides applied, or "none"> |
 | Tools run | <prettier, eslint, ruff, dotnet format, spotless, checkstyle, PMD, ey-code-health-scan, … or "none configured (reviewed by reading)"> |
 | **Verdict** | **Compliant / Compliant with warnings / Non-compliant** |
@@ -20,11 +20,11 @@
 ### By rule
 | Rule | Title | Severity | Occurrences | Files | Fix |
 |---|---|---|---|---|---|
-| HCL-XXX-NNN | <rule title from the pack> | error | 0 | 0 | safe / manual |
+| EY-XXX-NNN | <rule title from the pack> | error | 0 | 0 | safe / manual |
 
 ## Violations
 
-### HCL-XXX-NNN: <rule title>
+### EY-XXX-NNN: <rule title>
 - **Severity / category:** error / naming
 - **Fix:** safe / manual
 - **Locations:** `path/to/File.ext:42`, `path/to/File.ext:88` (and N more)
@@ -43,7 +43,7 @@
 ## Fixes applied (fix mode only)
 | Rule | Files changed | Change | Command or method |
 |---|---|---|---|
-| HCL-XXX-NNN | 0 | <e.g. removed unused imports> | <e.g. `ruff check --fix src/orders`> |
+| EY-XXX-NNN | 0 | <e.g. removed unused imports> | <e.g. `ruff check --fix src/orders`> |
 
 - Confirmed by: <user message summary and time>
 - Build and tests after fixes: <command and result, or "no command known">
@@ -52,7 +52,7 @@
 ## Manual items left
 | Rule | Location | Why it isn't mechanical | Suggested owner skill |
 |---|---|---|---|
-| HCL-XXX-NNN | `path:line` | <e.g. renames a public method used by other modules> | <ey-code-optimization / developer> |
+| EY-XXX-NNN | `path:line` | <e.g. renames a public method used by other modules> | <ey-code-optimization / developer> |
 
 ## Notes
 <suppressions without a reason, unknown override IDs, skipped paths, tools not installed and what installing them would add.>

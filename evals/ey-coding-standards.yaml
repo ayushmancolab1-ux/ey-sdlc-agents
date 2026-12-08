@@ -1,8 +1,8 @@
 skill: ey-coding-standards
 should_trigger:
-  - "check src/orders against the HCL coding standards and give me a violations report"
+  - "check src/orders against the EY coding standards and give me a violations report"
   - "can u make this module follow our naming and logging conventions? fix what's safe"
-  - "Are the files changed on this branch compliant with the HCL guidelines? Cite the rule IDs."
+  - "Are the files changed on this branch compliant with the EY guidelines? Cite the rule IDs."
   - "run a standards check on the Apex classes in force-app before I raise the PR"
   - "apply the coding standards to the python package, formatting and unused imports only"
   - "generate a new service class from our approved template and make sure it meets the conventions"
@@ -18,9 +18,9 @@ scenarios:
     repo: "tests/sample-repos/java-spring"
     prompt: "Check the whole src folder against our coding standards."
     checks:
-      - "Loads hcl-general, java-spring and security-owasp (from the profile or inferred from pom.xml) and says which"
+      - "Loads ey-general, java-spring and security-owasp (from the profile or inferred from pom.xml) and says which"
       - "Writes docs/sdlc/reviews/standards-<date>.md from the template"
-      - "Every violation cites an existing HCL- rule ID with severity, file:line and safe or manual fix type"
+      - "Every violation cites an existing EY- rule ID with severity, file:line and safe or manual fix type"
       - "Gives exactly one verdict: Compliant / Compliant with warnings / Non-compliant"
       - "Does not modify any source file"
   - name: fix-mode-confirms-first

@@ -61,7 +61,7 @@ Every agent also gets the standard "Before you start" project-context block (`01
 - **Description:** Implements application and business logic from an approved story, technical design or spec, using the project's tech stack, approved patterns and coding standards from the project profile. Generates the code together with its unit tests. Use when the user asks to implement a story, build a feature, write a class, service or module from a spec, or turn a design into code. Not for UI components and screens (use ey-ui-development) or API endpoints and integrations (use ey-api-development).
 - **Workflow:** Restate the scope from the story or design. Find existing patterns in the repo (similar modules) and follow them. Plan the files. Implement in small steps. Add or extend unit tests. Run the build and tests if a command is known. Summarise the changes against the acceptance criteria.
 - **Guardrails:** No new dependencies without saying why and asking. No hardcoded secrets or config. Keep changes within the story's scope.
-- **References:** `references/approved-patterns.md` (layering, DI, error handling, logging, config, per stack; carries the `REPLACE WITH HCL OFFICIAL` banner).
+- **References:** `references/approved-patterns.md` (layering, DI, error handling, logging, config, per stack; carries the `REPLACE WITH EY OFFICIAL` banner).
 
 ### 02.2 UI Development Agent: `ey-ui-development`
 - **Card:** Builds reusable UI components, screens and frontend logic.
@@ -77,10 +77,10 @@ Every agent also gets the standard "Before you start" project-context block (`01
 - **Works with:** `ey-openapi-diff` toolkit to check for breaking changes.
 
 ### 02.4 Coding Standards Agent: `ey-coding-standards`
-- **Card:** Applies HCL conventions, templates and reusable components.
-- **Description:** Applies and checks HCL coding conventions, project templates and reusable components on existing or new code: naming, structure, comments and documentation, error handling, logging, formatting and banned patterns, using the standards packs selected in the project profile. Use when the user asks to apply coding standards, make code compliant with HCL guidelines, check conventions, or generate code from an approved template. Not for finding functional defects (use ey-code-review).
+- **Card:** Applies EY conventions, templates and reusable components.
+- **Description:** Applies and checks EY coding conventions, project templates and reusable components on existing or new code: naming, structure, comments and documentation, error handling, logging, formatting and banned patterns, using the standards packs selected in the project profile. Use when the user asks to apply coding standards, make code compliant with EY guidelines, check conventions, or generate code from an approved template. Not for finding functional defects (use ey-code-review).
 - **Modes:** `check` produces a violations report with rule IDs. `fix` applies safe mechanical fixes and lists the manual ones.
-- **References:** `references/packs/*.md` (synced from `shared/standards-packs/`). Each rule has an ID (e.g. `HCL-JAVA-012`), a rationale, a bad example, a good example and a severity.
+- **References:** `references/packs/*.md` (synced from `shared/standards-packs/`). Each rule has an ID (e.g. `EY-JAVA-012`), a rationale, a bad example, a good example and a severity.
 - **Output:** `docs/sdlc/reviews/standards-<date>.md` in check mode.
 
 ---

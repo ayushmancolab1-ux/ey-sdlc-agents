@@ -17,7 +17,7 @@ Agents never approve gates or deploy. The orchestrator records only explicit app
 - Deprecate a skill by adding `deprecated: "<reason and replacement>"` under `metadata` in its SKILL.md for at least one release before removing it; the CLI warns on update and the site shows it.
 
 ## Standards content
-Packs bannered `REPLACE WITH HCL OFFICIAL` are placeholders. Replacing them with the official HCL guidelines is tracked as a release blocker for any client-facing use.
+Packs bannered `REPLACE WITH EY OFFICIAL` are placeholders. Replacing them with the official EY guidelines is tracked as a release blocker for any client-facing use.
 
 ## Data and privacy
 No secrets, client names or personal data in the repository; the validator scans for secret patterns. No telemetry in the CLI, scripts or site. The site loads no third-party scripts, fonts or trackers.

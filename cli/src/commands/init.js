@@ -19,7 +19,7 @@ export function detectStack(cwd) {
   const pkg = read(path.join(cwd, 'package.json'));
   const pom = read(path.join(cwd, 'pom.xml')) + read(path.join(cwd, 'build.gradle')) + read(path.join(cwd, 'build.gradle.kts'));
   const py = read(path.join(cwd, 'pyproject.toml')) + read(path.join(cwd, 'requirements.txt'));
-  const s = { languages: [], frameworks: [], platform: [], packs: ['hcl-general'], unit: '', frontend: '', e2e: '' };
+  const s = { languages: [], frameworks: [], platform: [], packs: ['ey-general'], unit: '', frontend: '', e2e: '' };
   const add = (k, v) => !s[k].includes(v) && s[k].push(v);
   if (pkg) {
     add('languages', files.has('tsconfig.json') || /"typescript"/.test(pkg) ? 'typescript' : 'javascript');

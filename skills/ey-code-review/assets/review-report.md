@@ -27,7 +27,7 @@
   ```
   <snippet>
   ```
-- **Rule:** <HCL-XXX-NNN or checklist item>
+- **Rule:** <EY-XXX-NNN or checklist item>
 
 <!-- repeat per finding: B#, M#, m#, I# -->
 

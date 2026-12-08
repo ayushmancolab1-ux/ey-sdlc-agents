@@ -9,7 +9,7 @@ should_trigger:
 should_not_trigger:
   - "refactor OrderService to remove the duplicated validation code"          # ey-code-optimization
   - "this test is failing with NullPointerException, fix it"                   # ey-defect-resolution
-  - "make this module follow HCL naming and formatting conventions"            # ey-coding-standards
+  - "make this module follow EY naming and formatting conventions"            # ey-coding-standards
   - "run a full OWASP security review of the repo before release"              # ey-security-testing
   - "the checkout API is slow, find the bottleneck"                            # ey-performance-optimization
   - "write unit tests for the pricing module"                                  # ey-test-case-generation

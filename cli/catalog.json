@@ -459,8 +459,8 @@
         "references/approved-patterns.md",
         "references/implementation-checklist.md"
       ],
-      "size": 22703,
-      "sha256": "56d75705d12aab1b6cb7cba09187625e9c1c001247e0e131499805ecaecccda9",
+      "size": 22700,
+      "sha256": "1745f7b55aa3cbf125eb5a1858cf63151d1bd9e9d0f5e4533ec8d0f2ae960501",
       "source": "agents/02-code-development/ey-code-generation"
     },
     {
@@ -511,13 +511,13 @@
     {
       "name": "ey-coding-standards",
       "display": "Coding Standards Agent",
-      "card": "Applies HCL conventions, templates and reusable components.",
+      "card": "Applies EY conventions, templates and reusable components.",
       "catalog": "launchpad",
       "phase": "02-code-development",
       "order": 4,
       "icon": "list-checks",
       "version": "1.0.0",
-      "description": "Applies and checks HCL coding conventions, project templates and reusable components on existing or new code: naming, structure, comments and documentation, error handling, logging, formatting and banned patterns, using the standards packs selected in the project profile. Use when the user asks to apply coding standards, make code compliant with HCL guidelines, check conventions, or generate code from an approved template. Not for finding functional defects (use ey-code-review).",
+      "description": "Applies and checks EY coding conventions, project templates and reusable components on existing or new code: naming, structure, comments and documentation, error handling, logging, formatting and banned patterns, using the standards packs selected in the project profile. Use when the user asks to apply coding standards, make code compliant with EY guidelines, check conventions, or generate code from an approved template. Not for finding functional defects (use ey-code-review).",
       "requires": "",
       "deprecated": "",
       "files": [
@@ -525,15 +525,15 @@
         "assets/standards-report.md",
         "references/how-to-apply-packs.md",
         "references/packs/dotnet.md",
-        "references/packs/hcl-general.md",
+        "references/packs/ey-general.md",
         "references/packs/java-spring.md",
         "references/packs/javascript-typescript.md",
         "references/packs/python.md",
         "references/packs/salesforce-apex-lwc.md",
         "references/packs/security-owasp.md"
       ],
-      "size": 113936,
-      "sha256": "52f910b9acf4bb87772eb2fb349f76b31cd618f2400e7d9d7bb4dd8bc2cdfc9a",
+      "size": 113470,
+      "sha256": "8b56ed6789d1a726db38ea9e8f1176100387264ee39580427148b76d07ec1657",
       "source": "agents/02-code-development/ey-coding-standards"
     },
     {
@@ -554,8 +554,8 @@
         "references/review-checklist.md",
         "references/severity-guide.md"
       ],
-      "size": 10175,
-      "sha256": "b10bc5ea0602107adbcd3a563d8eddca530bcc29976bc23618d63ab622963ae0",
+      "size": 10173,
+      "sha256": "b73b54e2a9613c9758467f8c6c20939941e0f58985bd26c6de4fe4589ab1f287",
       "source": "agents/03-review-optimization/ey-code-review"
     },
     {
@@ -1009,7 +1009,7 @@
     }
   ],
   "templates": {
-    "profile": "# .ey-agents/profile.yaml: project profile read by every EY SDLC agent.\n# Commit this file. Field reference: docs/project-profile.md in the ey-sdlc-agents repo.\nproject: { name: \"\", domain: \"\" }\nstack:\n  languages: []            # e.g. [java, typescript]; drives pack selection, test frameworks, linters\n  frameworks: []           # e.g. [spring-boot, angular]\n  datastores: []           # e.g. [postgresql]\n  platform: []             # e.g. [azure], [salesforce], [aws], [gcp]\n  salesforce: { api_version: \"62.0\", default_org_alias: \"\" }   # only used when platform includes salesforce\nstandards:\n  packs: [hcl-general, security-owasp]\n  overrides: .ey-agents/standards/project-rules.md\ntesting: { unit: \"\", frontend: \"\", e2e: \"\", coverage_threshold: 80 }\ngates:\n  enabled: [story, design, code, release]\n  approvers: []            # names or roles shown in gate prompts\npaths: { src: src, tests: tests, docs: docs/sdlc, reports: .ey-agents/reports }\nintegrations: { issue_key_pattern: \"[A-Z]+-\\\\d+\" }\n",
+    "profile": "# .ey-agents/profile.yaml: project profile read by every EY SDLC agent.\n# Commit this file. Field reference: docs/project-profile.md in the ey-sdlc-agents repo.\nproject: { name: \"\", domain: \"\" }\nstack:\n  languages: []            # e.g. [java, typescript]; drives pack selection, test frameworks, linters\n  frameworks: []           # e.g. [spring-boot, angular]\n  datastores: []           # e.g. [postgresql]\n  platform: []             # e.g. [azure], [salesforce], [aws], [gcp]\n  salesforce: { api_version: \"62.0\", default_org_alias: \"\" }   # only used when platform includes salesforce\nstandards:\n  packs: [ey-general, security-owasp]\n  overrides: .ey-agents/standards/project-rules.md\ntesting: { unit: \"\", frontend: \"\", e2e: \"\", coverage_threshold: 80 }\ngates:\n  enabled: [story, design, code, release]\n  approvers: []            # names or roles shown in gate prompts\npaths: { src: src, tests: tests, docs: docs/sdlc, reports: .ey-agents/reports }\nintegrations: { issue_key_pattern: \"[A-Z]+-\\\\d+\" }\n",
     "bundle_readme": "EY SDLC Agent Launchpad: skill bundle for {{tool_label}}\n=========================================================\n\nUnzip this file at the ROOT of your repository. It contains:\n\n  {{dir}}/<skill>/       one folder per skill (SKILL.md + references/assets/scripts)\n  .ey-agents/profile.template.yaml\n                         project profile template. If you do not already have\n                         .ey-agents/profile.yaml, rename this file to profile.yaml and fill it in.\n                         (It is shipped as a template so unzipping never overwrites your profile.)\n\nSkills included ({{count}}):\n{{skills}}\n\nHow to use\n  {{invoke_help}}\n  Toolkit skills (scripts/ folder) need Python 3.10+ on PATH (python3, or py -3 on Windows).\n\nHow to update or remove\n  npx github:{{repo}} update            # compares with .ey-agents/lock.json, asks before overwriting\n  npx github:{{repo}} remove <skill> --tool {{tool_id}}\n  Or download a fresh bundle from the Launchpad site and unzip it again.\n\nInternal use only. See LICENSE in the source repository.\n"
   }
 }

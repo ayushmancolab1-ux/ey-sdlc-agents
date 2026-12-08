@@ -1,4 +1,4 @@
-> **REPLACE WITH HCL OFFICIAL**: industry-default content until HCL's official guidelines are supplied.
+> **REPLACE WITH EY OFFICIAL**: industry-default content until EY's official guidelines are supplied.
 
 # Approved implementation patterns
 

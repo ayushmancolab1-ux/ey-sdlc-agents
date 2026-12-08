@@ -1,43 +1,43 @@
-> **REPLACE WITH HCL OFFICIAL**: industry-default content until HCL's official guidelines are supplied.
+> **REPLACE WITH EY OFFICIAL**: industry-default content until EY's official guidelines are supplied.
 
 # Salesforce Apex and LWC Standards Pack (`salesforce-apex-lwc`)
 
-Rules for Apex classes, triggers and Lightning Web Components in Salesforce DX projects (API version 60.0 or later). Apply together with `hcl-general` and `security-owasp`. Tooling defaults: Prettier with `prettier-plugin-apex`, Salesforce Code Analyzer (PMD rules for Apex, ESLint with `@salesforce/eslint-config-lwc` for LWC) and `@salesforce/sfdx-lwc-jest` for component tests.
+Rules for Apex classes, triggers and Lightning Web Components in Salesforce DX projects (API version 60.0 or later). Apply together with `ey-general` and `security-owasp`. Tooling defaults: Prettier with `prettier-plugin-apex`, Salesforce Code Analyzer (PMD rules for Apex, ESLint with `@salesforce/eslint-config-lwc` for LWC) and `@salesforce/sfdx-lwc-jest` for component tests.
 
-Cite rules by ID (for example `HCL-SF-006`). **Fix** says whether `fix` mode may apply the rule mechanically (`safe`) or must list it for a human (`manual`).
+Cite rules by ID (for example `EY-SF-006`). **Fix** says whether `fix` mode may apply the rule mechanically (`safe`) or must list it for a human (`manual`).
 
 ## Rule index
 
 | ID | Rule | Severity | Category | Fix |
 |---|---|---|---|---|
-| HCL-SF-001 | Declare sharing on every Apex class | error | security | manual |
-| HCL-SF-002 | Run SOQL and DML in user mode | error | security | manual |
-| HCL-SF-003 | Strip inaccessible fields from untrusted records | warn | security | manual |
-| HCL-SF-004 | Bind variables in dynamic SOQL | error | security | manual |
-| HCL-SF-005 | Call out through Named Credentials | error | security | manual |
-| HCL-SF-006 | No SOQL or DML inside loops | error | performance | manual |
-| HCL-SF-007 | Bulkify for 200 records | error | performance | manual |
-| HCL-SF-008 | Write selective, bounded queries | warn | performance | manual |
-| HCL-SF-009 | One trigger per object, logic in a handler | error | structure | manual |
-| HCL-SF-010 | No hardcoded IDs | error | banned-pattern | manual |
-| HCL-SF-011 | Apex naming conventions | error | naming | manual |
-| HCL-SF-012 | No empty catch; custom exceptions end in `Exception` | error | error-handling | manual |
-| HCL-SF-013 | Return user-safe errors to LWC with `AuraHandledException` | warn | error-handling | manual |
-| HCL-SF-014 | No `System.debug` in production code | warn | logging | manual |
-| HCL-SF-015 | ApexDoc on public and global methods | info | docs | manual |
-| HCL-SF-016 | Tests never use `SeeAllData=true` | error | testing | manual |
-| HCL-SF-017 | Tests assert outcomes in bulk | error | testing | manual |
-| HCL-SF-018 | Test as a restricted user with `System.runAs` | warn | testing | manual |
-| HCL-SF-019 | Prefer Lightning Data Service and base components | warn | structure | manual |
-| HCL-SF-020 | Never mutate `@api` properties | error | structure | manual |
-| HCL-SF-021 | Query only your own template | error | banned-pattern | manual |
-| HCL-SF-022 | No `innerHTML` with untrusted data | error | security | manual |
-| HCL-SF-023 | LWC naming for folders and events | warn | naming | manual |
-| HCL-SF-024 | Jest tests for every LWC with logic | warn | testing | manual |
+| EY-SF-001 | Declare sharing on every Apex class | error | security | manual |
+| EY-SF-002 | Run SOQL and DML in user mode | error | security | manual |
+| EY-SF-003 | Strip inaccessible fields from untrusted records | warn | security | manual |
+| EY-SF-004 | Bind variables in dynamic SOQL | error | security | manual |
+| EY-SF-005 | Call out through Named Credentials | error | security | manual |
+| EY-SF-006 | No SOQL or DML inside loops | error | performance | manual |
+| EY-SF-007 | Bulkify for 200 records | error | performance | manual |
+| EY-SF-008 | Write selective, bounded queries | warn | performance | manual |
+| EY-SF-009 | One trigger per object, logic in a handler | error | structure | manual |
+| EY-SF-010 | No hardcoded IDs | error | banned-pattern | manual |
+| EY-SF-011 | Apex naming conventions | error | naming | manual |
+| EY-SF-012 | No empty catch; custom exceptions end in `Exception` | error | error-handling | manual |
+| EY-SF-013 | Return user-safe errors to LWC with `AuraHandledException` | warn | error-handling | manual |
+| EY-SF-014 | No `System.debug` in production code | warn | logging | manual |
+| EY-SF-015 | ApexDoc on public and global methods | info | docs | manual |
+| EY-SF-016 | Tests never use `SeeAllData=true` | error | testing | manual |
+| EY-SF-017 | Tests assert outcomes in bulk | error | testing | manual |
+| EY-SF-018 | Test as a restricted user with `System.runAs` | warn | testing | manual |
+| EY-SF-019 | Prefer Lightning Data Service and base components | warn | structure | manual |
+| EY-SF-020 | Never mutate `@api` properties | error | structure | manual |
+| EY-SF-021 | Query only your own template | error | banned-pattern | manual |
+| EY-SF-022 | No `innerHTML` with untrusted data | error | security | manual |
+| EY-SF-023 | LWC naming for folders and events | warn | naming | manual |
+| EY-SF-024 | Jest tests for every LWC with logic | warn | testing | manual |
 
 ## Rules
 
-### HCL-SF-001: Declare sharing on every Apex class
+### EY-SF-001: Declare sharing on every Apex class
 - **Severity:** error · **Category:** security
 - **Rationale:** Omitted sharing runs in system context depending on the caller; be explicit and justify `without sharing`.
 
@@ -51,7 +51,7 @@ public with sharing class InvoiceService { }
 public inherited sharing class QueryUtil { }  // utility: takes the caller's sharing
 ```
 
-### HCL-SF-002: Run SOQL and DML in user mode
+### EY-SF-002: Run SOQL and DML in user mode
 - **Severity:** error · **Category:** security
 - **Rationale:** User mode enforces object permissions, field-level security and sharing; system mode skips CRUD/FLS.
 
@@ -66,7 +66,7 @@ List<Contact> cs = [SELECT Id, Email FROM Contact WHERE AccountId = :accId WITH 
 insert as user newCases;  // or Database.insert(newCases, AccessLevel.USER_MODE)
 ```
 
-### HCL-SF-003: Strip inaccessible fields from untrusted records
+### EY-SF-003: Strip inaccessible fields from untrusted records
 - **Severity:** warn · **Category:** security
 - **Rationale:** Records built from client input may carry fields the user cannot edit; strip them instead of failing.
 
@@ -81,7 +81,7 @@ insert as user newCases;  // or Database.insert(newCases, AccessLevel.USER_MODE)
 }
 ```
 
-### HCL-SF-004: Bind variables in dynamic SOQL
+### EY-SF-004: Bind variables in dynamic SOQL
 - **Severity:** error · **Category:** security
 - **Rationale:** Concatenated input enables SOQL injection; `queryWithBinds` keeps it as data.
 
@@ -95,7 +95,7 @@ Database.queryWithBinds('SELECT Id FROM Account WHERE Name = :name',
   new Map<String, Object>{ 'name' => name }, AccessLevel.USER_MODE);
 ```
 
-### HCL-SF-005: Call out through Named Credentials
+### EY-SF-005: Call out through Named Credentials
 - **Severity:** error · **Category:** security
 - **Rationale:** Named Credentials keep endpoints and secrets out of code and per-org configurable.
 
@@ -109,7 +109,7 @@ req.setHeader('Authorization', 'Bearer ' + apiKey);      // key read from a cust
 req.setEndpoint('callout:Payments_API/v1/charges');  // auth handled by the Named Credential
 ```
 
-### HCL-SF-006: No SOQL or DML inside loops
+### EY-SF-006: No SOQL or DML inside loops
 - **Severity:** error · **Category:** performance
 - **Rationale:** Governor limits (100 SOQL, 150 DML per sync transaction) break on bulk loads.
 
@@ -123,7 +123,7 @@ Map<Id, Account> accs = new Map<Id, Account>([SELECT Id FROM Account WHERE Id IN
 update as user accs.values();
 ```
 
-### HCL-SF-007: Bulkify for 200 records
+### EY-SF-007: Bulkify for 200 records
 - **Severity:** error · **Category:** performance
 - **Rationale:** Triggers receive up to 200 records per chunk; code that reads `Trigger.new[0]` ignores the rest.
 
@@ -136,7 +136,7 @@ Case c = Trigger.new[0]; c.Priority = 'High';
 for (Case c : (List<Case>) Trigger.new) { if (c.IsEscalated) c.Priority = 'High'; }
 ```
 
-### HCL-SF-008: Write selective, bounded queries
+### EY-SF-008: Write selective, bounded queries
 - **Severity:** warn · **Category:** performance
 - **Rationale:** Non-selective queries on large objects time out; filter on indexed fields and limit rows.
 
@@ -149,7 +149,7 @@ for (Case c : (List<Case>) Trigger.new) { if (c.IsEscalated) c.Priority = 'High'
 [SELECT Id, Name FROM Lead WHERE OwnerId = :userId AND CreatedDate = LAST_N_DAYS:30 WITH USER_MODE LIMIT 200]
 ```
 
-### HCL-SF-009: One trigger per object, logic in a handler
+### EY-SF-009: One trigger per object, logic in a handler
 - **Severity:** error · **Category:** structure
 - **Rationale:** Several triggers on one object run in no guaranteed order; handlers are testable.
 
@@ -164,7 +164,7 @@ trigger AccountTrigger on Account (before insert, before update, after insert, a
 }
 ```
 
-### HCL-SF-010: No hardcoded IDs
+### EY-SF-010: No hardcoded IDs
 - **Severity:** error · **Category:** banned-pattern
 - **Rationale:** Record and record-type IDs differ between orgs and break on deployment.
 
@@ -177,7 +177,7 @@ acc.RecordTypeId = '012000000000AbC';
 acc.RecordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('Partner').getRecordTypeId();
 ```
 
-### HCL-SF-011: Apex naming conventions
+### EY-SF-011: Apex naming conventions
 - **Severity:** error · **Category:** naming
 - **Rationale:** PascalCase classes with a role suffix (`Service`, `Selector`, `TriggerHandler`, `Test`), camelCase methods and variables, UPPER_SNAKE constants.
 
@@ -190,7 +190,7 @@ public with sharing class account_helper { static final Integer maxRetry = 3; pu
 public with sharing class AccountService { static final Integer MAX_RETRY = 3; public void mergeDuplicates() { } }
 ```
 
-### HCL-SF-012: No empty catch; custom exceptions end in `Exception`
+### EY-SF-012: No empty catch; custom exceptions end in `Exception`
 - **Severity:** error · **Category:** error-handling
 - **Rationale:** Swallowed DML errors leave data half-saved; named exceptions make intent clear.
 
@@ -204,7 +204,7 @@ public class BillingException extends Exception { }
 try { update as user accs; } catch (DmlException e) { throw new BillingException('Billing update failed', e); }
 ```
 
-### HCL-SF-013: Return user-safe errors to LWC with `AuraHandledException`
+### EY-SF-013: Return user-safe errors to LWC with `AuraHandledException`
 - **Severity:** warn · **Category:** error-handling
 - **Rationale:** Other exceptions reach the client as a generic message or leak internals.
 
@@ -219,7 +219,7 @@ try { update as user accs; } catch (DmlException e) { throw new BillingException
 }
 ```
 
-### HCL-SF-014: No `System.debug` in production code
+### EY-SF-014: No `System.debug` in production code
 - **Severity:** warn · **Category:** logging
 - **Rationale:** Debug statements cost CPU, can leak data into logs and are not monitored; use the project's logging framework.
 
@@ -232,7 +232,7 @@ System.debug('Account payload: ' + JSON.serialize(acc));
 Logger.info('Account merged', acc.Id);  // project logging framework (Platform Event or custom object backed)
 ```
 
-### HCL-SF-015: ApexDoc on public and global methods
+### EY-SF-015: ApexDoc on public and global methods
 - **Severity:** info · **Category:** docs
 - **Rationale:** Callers in other teams and packages need the contract and the exceptions thrown.
 
@@ -247,7 +247,7 @@ public static Decimal convert(Decimal amount, String isoCode) { ... }
 public static Decimal convert(Decimal amount, String isoCode) { ... }
 ```
 
-### HCL-SF-016: Tests never use `SeeAllData=true`
+### EY-SF-016: Tests never use `SeeAllData=true`
 - **Severity:** error · **Category:** testing
 - **Rationale:** Tests that depend on org data pass in one org and fail in another; build data in `@TestSetup`.
 
@@ -260,7 +260,7 @@ public static Decimal convert(Decimal amount, String isoCode) { ... }
 @IsTest private class InvoiceServiceTest { @TestSetup static void setup() { TestDataFactory.createAccounts(200); } }
 ```
 
-### HCL-SF-017: Tests assert outcomes in bulk
+### EY-SF-017: Tests assert outcomes in bulk
 - **Severity:** error · **Category:** testing
 - **Rationale:** Coverage without assertions proves nothing; 200 records prove bulk safety.
 
@@ -276,7 +276,7 @@ public static Decimal convert(Decimal amount, String isoCode) { ... }
 }
 ```
 
-### HCL-SF-018: Test as a restricted user with `System.runAs`
+### EY-SF-018: Test as a restricted user with `System.runAs`
 - **Severity:** warn · **Category:** testing
 - **Rationale:** Tests run as an admin hide sharing and FLS failures that real users hit.
 
@@ -291,7 +291,7 @@ System.runAs(TestDataFactory.userWithPermissionSet('Support_Agent')) {
 }
 ```
 
-### HCL-SF-019: Prefer Lightning Data Service and base components
+### EY-SF-019: Prefer Lightning Data Service and base components
 - **Severity:** warn · **Category:** structure
 - **Rationale:** LDS caches, enforces FLS and needs no Apex; base components bring SLDS and accessibility.
 
@@ -305,7 +305,7 @@ import { getRecord } from 'lightning/uiRecordApi';
 @wire(getRecord, { recordId: '$recordId', fields: [NAME_FIELD] }) account;
 ```
 
-### HCL-SF-020: Never mutate `@api` properties
+### EY-SF-020: Never mutate `@api` properties
 - **Severity:** error · **Category:** structure
 - **Rationale:** Public properties belong to the parent; mutate a copy and notify the parent with an event.
 
@@ -321,7 +321,7 @@ handleRemove(e) {
 }
 ```
 
-### HCL-SF-021: Query only your own template
+### EY-SF-021: Query only your own template
 - **Severity:** error · **Category:** banned-pattern
 - **Rationale:** Lightning Web Security isolates components; `document` queries break encapsulation and fail.
 
@@ -334,7 +334,7 @@ document.querySelector('.amount-input').focus();
 this.refs.amountInput.focus();  // <lightning-input lwc:ref="amountInput"> or this.template.querySelector
 ```
 
-### HCL-SF-022: No `innerHTML` with untrusted data
+### EY-SF-022: No `innerHTML` with untrusted data
 - **Severity:** error · **Category:** security
 - **Rationale:** Injecting HTML bypasses template escaping and enables XSS.
 
@@ -347,7 +347,7 @@ this.template.querySelector('.note').innerHTML = this.record.Description__c;
 <lightning-formatted-rich-text value={description}></lightning-formatted-rich-text>
 ```
 
-### HCL-SF-023: LWC naming for folders and events
+### EY-SF-023: LWC naming for folders and events
 - **Severity:** warn · **Category:** naming
 - **Rationale:** Folders are camelCase (`orderSummary` becomes `<c-order-summary>`); event names are lowercase with no hyphens and no `on` prefix.
 
@@ -360,7 +360,7 @@ this.dispatchEvent(new CustomEvent('onItem-Selected'));  // folder: Order_Summar
 this.dispatchEvent(new CustomEvent('itemselected', { detail: { id } }));  // folder: orderSummary
 ```
 
-### HCL-SF-024: Jest tests for every LWC with logic
+### EY-SF-024: Jest tests for every LWC with logic
 - **Severity:** warn · **Category:** testing
 - **Rationale:** sfdx-lwc-jest runs locally in seconds, without an org, and mocks wire adapters.
 

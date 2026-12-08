@@ -8,7 +8,7 @@ Every agent and toolkit script reads this file from the repository root. Create 
 | `stack.languages`, `stack.frameworks`, `stack.datastores` | The tech stack | Pack selection, code generation, scaffolder, test frameworks |
 | `stack.platform` | e.g. `[azure]`, `[salesforce]` | Orchestrator adds Salesforce steps; deployment agents |
 | `stack.salesforce.api_version`, `default_org_alias` | Salesforce defaults | Salesforce agents and toolkits |
-| `standards.packs` | Standards packs to load from `ey-coding-standards/references/packs/` (`hcl-general`, `java-spring`, `dotnet`, `javascript-typescript`, `python`, `salesforce-apex-lwc`, `security-owasp`) | All build and review agents |
+| `standards.packs` | Standards packs to load from `ey-coding-standards/references/packs/` (`ey-general`, `java-spring`, `dotnet`, `javascript-typescript`, `python`, `salesforce-apex-lwc`, `security-owasp`) | All build and review agents |
 | `standards.overrides` | Project rules file; it wins over the packs | All build and review agents |
 | `testing.unit`, `frontend`, `e2e`, `coverage_threshold` | Test frameworks and the coverage bar | Test generation and execution, coverage-gap report |
 | `gates.enabled` | Any of `story`, `design`, `code`, `release` | Orchestrator; a disabled gate is logged, never silently skipped |

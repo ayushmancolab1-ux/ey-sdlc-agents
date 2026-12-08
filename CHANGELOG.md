@@ -10,7 +10,7 @@ All notable changes to this repository. Releases are tagged `vYYYY.MM.N`; each s
 ### Added
 - SDLC Agent Launchpad: 18 instruction skills across phases 00–05 (orchestration with four human gates, discovery and design, code development, review and optimization, testing and security, release).
 - Agent Accelerator Toolkits: 12 script skills in 5 kits (code quality, security and compliance, test intelligence, architecture and API, delivery governance), Python 3.10+ standard library, JSON/Markdown/SARIF output.
-- Standards packs (industry defaults, marked `REPLACE WITH HCL OFFICIAL`): general, Java/Spring, .NET, JavaScript/TypeScript, Python, Salesforce Apex/LWC, security/OWASP.
+- Standards packs (industry defaults, marked `REPLACE WITH EY OFFICIAL`): general, Java/Spring, .NET, JavaScript/TypeScript, Python, Salesforce Apex/LWC, security/OWASP.
 - Build pipeline: sync, flatten, strict validation, registry, deterministic zips per skill, bundle and tool, Claude plugin marketplace, drift check.
 - `ey-agents` CLI (Node 18+, no dependencies): init, list, add, remove, update, doctor, bundle, with tool-folder dedupe and a sha256 lock file.
 - Catalogue site (`catalogue_frontend/`): agent cards with a circle per coding agent, per-agent install pages (zip download, CLI command, instructions to paste into the coding agent), toolkit pages and an install guide.

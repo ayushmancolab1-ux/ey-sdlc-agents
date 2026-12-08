@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib import ROOT, bundle_members, load_catalog, skill_files, source_skills, split_frontmatter  # noqa: E402
 
 SCHEMA_VERSION = 1
-BANNER = "REPLACE WITH HCL OFFICIAL"
+BANNER = "REPLACE WITH EY OFFICIAL"
 CTX_BLOCK = re.compile(r"<!-- ey:project-context:start -->.*?<!-- ey:project-context:end -->\n?", re.S)
 
 

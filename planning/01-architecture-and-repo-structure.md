@@ -5,7 +5,7 @@
 1. **One source, many coding agents.** Every agent is a standard Agent Skill (`SKILL.md` plus optional `scripts/`, `references/` and `assets/`). We never maintain a separate copy per tool. Installing a skill only changes which folder it lands in.
 2. **Portable first.** Frontmatter uses only fields from the open spec (`name`, `description`, `license`, `metadata`, plus `compatibility` where needed). Tool-specific extras such as Claude's `disable-model-invocation` or `allowed-tools` are **not used in v1**, because they behave differently across tools.
 3. **Progressive disclosure.** `SKILL.md` stays under 300 lines and roughly 5k tokens. Checklists, standards packs and templates go in `references/` and `assets/`, one level deep, and load only when needed.
-4. **Configurable without forking.** Project-specific behaviour (tech stack, HCL standards pack, gates, paths) comes from a **project profile** in the consuming repo (`.ey-agents/profile.yaml`), not from editing skills.
+4. **Configurable without forking.** Project-specific behaviour (tech stack, EY standards pack, gates, paths) comes from a **project profile** in the consuming repo (`.ey-agents/profile.yaml`), not from editing skills.
 5. **Humans approve every gate.** Agents produce artefacts and recommendations. Gate transitions, deployments and destructive actions always need a person's explicit approval in chat.
 6. **Deterministic where it matters.** Anything that must be repeatable (scans, parsing, metrics, manifests) is a Python script in a Toolkit. The skill tells the agent to run it with `--help` first and then act on its JSON output.
 7. **Generated artefacts are reproducible.** The registry, zips, Claude plugins and site data are produced by the build tools. CI fails if committed generated files drift from a fresh build.
@@ -74,7 +74,7 @@ ey-sdlc-agents/
 │   │   ├── ey-api-development/        # API Development Agent
 │   │   └── ey-coding-standards/       # Coding Standards Agent
 │   │       ├── SKILL.md
-│   │       └── references/packs/      # standards packs (hcl-general, java, dotnet, js-ts, python, apex-lwc)
+│   │       └── references/packs/      # standards packs (ey-general, java, dotnet, js-ts, python, apex-lwc)
 │   ├── 03-review-optimization/
 │   │   ├── ey-code-review/            # Code Review Agent
 │   │   ├── ey-code-optimization/      # Code Optimization Agent
@@ -126,7 +126,7 @@ ey-sdlc-agents/
 │   │   ├── _ey_common.py             # report envelope, CLI flags, SARIF writer, profile loader, path ignores
 │   │   └── _ey_parsers.py            # lockfile/manifest parsers (used by dependency-audit + sbom-generate)
 │   ├── standards-packs/              # canonical copies → synced to ey-coding-standards/references/packs
-│   │   ├── hcl-general.md            # "REPLACE WITH HCL OFFICIAL" banner until real guidelines supplied
+│   │   ├── ey-general.md            # "REPLACE WITH EY OFFICIAL" banner until real guidelines supplied
 │   │   ├── java-spring.md
 │   │   ├── dotnet.md
 │   │   ├── javascript-typescript.md
@@ -283,7 +283,7 @@ Use this wording exactly, because each tool installs the skill in a different pl
 - `SKILL.md` ≤ 300 lines (hard fail at 500, the spec's limit). Each reference file ≤ 400 lines.
 - References are linked with relative paths, one level deep, and every linked file must exist.
 - No secrets, internal URLs, client names or personal data.
-- Placeholder content must carry the literal banner `REPLACE WITH HCL OFFICIAL`, and the site shows a "draft standards" badge while any skill still contains it.
+- Placeholder content must carry the literal banner `REPLACE WITH EY OFFICIAL`, and the site shows a "draft standards" badge while any skill still contains it.
 
 ## 5. `catalog.yaml` (display and grouping metadata)
 
@@ -313,7 +313,7 @@ bundles:
   # + one bundle per phase and one per kit
 ```
 
-## 6. Project-context layer (how agents adapt to HCL guidelines and the tech stack)
+## 6. Project-context layer (how agents adapt to EY guidelines and the tech stack)
 
 `ey-agents init` (or the first skill to run, if the file is missing) creates this in the **consuming** repository:
 
@@ -339,7 +339,7 @@ stack:
   platform: [azure]                      # or salesforce, aws, gcp
   salesforce: { api_version: "62.0", default_org_alias: "" }  # only when platform includes salesforce
 standards:
-  packs: [hcl-general, java-spring, javascript-typescript, security-owasp]
+  packs: [ey-general, java-spring, javascript-typescript, security-owasp]
   overrides: .ey-agents/standards/project-rules.md
 testing: { unit: junit5, frontend: jest, e2e: playwright, coverage_threshold: 80 }
 gates:

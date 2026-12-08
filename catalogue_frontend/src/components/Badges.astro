@@ -5,7 +5,7 @@ const b = (Astro.props.skill as any).badges ?? {};
 ---
 {(b.draft_standards || b.uses_toolkit || b.salesforce) && (
   <div class="badges">
-    {b.draft_standards && <span class="badge warn" title="Standards content is an industry-default placeholder until the HCL official version is added">Draft standards</span>}
+    {b.draft_standards && <span class="badge warn" title="Standards content is an industry-default placeholder until the EY official version is added">Draft standards</span>}
     {b.uses_toolkit && <span class="badge info">Uses toolkit</span>}
     {b.salesforce && <span class="badge ok">Salesforce</span>}
   </div>

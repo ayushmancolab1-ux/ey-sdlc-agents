@@ -1,44 +1,44 @@
-> **REPLACE WITH HCL OFFICIAL**: industry-default content until HCL's official guidelines are supplied.
+> **REPLACE WITH EY OFFICIAL**: industry-default content until EY's official guidelines are supplied.
 
 # Java and Spring Boot Standards Pack (`java-spring`)
 
-Rules for Java 21 and Spring Boot 3.x services (Jakarta EE 10 namespace, Spring Framework 6). Apply together with `hcl-general` and `security-owasp`. Tooling defaults: Spotless with google-java-format or palantir-java-format for formatting, Checkstyle/PMD/SpotBugs or Error Prone for static checks, JUnit 5 with AssertJ for tests.
+Rules for Java 21 and Spring Boot 3.x services (Jakarta EE 10 namespace, Spring Framework 6). Apply together with `ey-general` and `security-owasp`. Tooling defaults: Spotless with google-java-format or palantir-java-format for formatting, Checkstyle/PMD/SpotBugs or Error Prone for static checks, JUnit 5 with AssertJ for tests.
 
-Cite rules by ID (for example `HCL-JAVA-005`). **Fix** says whether `fix` mode may apply the rule mechanically (`safe`) or must list it for a human (`manual`).
+Cite rules by ID (for example `EY-JAVA-005`). **Fix** says whether `fix` mode may apply the rule mechanically (`safe`) or must list it for a human (`manual`).
 
 ## Rule index
 
 | ID | Rule | Severity | Category | Fix |
 |---|---|---|---|---|
-| HCL-JAVA-001 | Use constructor injection | error | structure | manual |
-| HCL-JAVA-002 | Java naming conventions | error | naming | manual |
-| HCL-JAVA-003 | Package by feature, not by layer | info | structure | manual |
-| HCL-JAVA-004 | Use records for DTOs and value objects | warn | structure | manual |
-| HCL-JAVA-005 | Never expose JPA entities from controllers | error | structure | manual |
-| HCL-JAVA-006 | Bind config with `@ConfigurationProperties` | warn | structure | manual |
-| HCL-JAVA-007 | Use the `jakarta.*` namespace | error | banned-pattern | safe |
-| HCL-JAVA-008 | Validate request bodies with Bean Validation | error | error-handling | manual |
-| HCL-JAVA-009 | Map errors centrally to `ProblemDetail` | warn | error-handling | manual |
-| HCL-JAVA-010 | Close resources with try-with-resources | error | error-handling | manual |
-| HCL-JAVA-011 | `Optional` is a return type only | warn | error-handling | manual |
-| HCL-JAVA-012 | SLF4J placeholders, exception last | warn | logging | safe |
-| HCL-JAVA-013 | Put correlation IDs in MDC | info | logging | manual |
-| HCL-JAVA-014 | `@Transactional` on public service methods | error | structure | manual |
-| HCL-JAVA-015 | Mark query transactions read-only | info | performance | manual |
-| HCL-JAVA-016 | Use `java.time`, never `Date`/`Calendar` | warn | banned-pattern | manual |
-| HCL-JAVA-017 | Money is `BigDecimal`, compared with `compareTo` | error | banned-pattern | manual |
-| HCL-JAVA-018 | Prefer switch expressions and pattern matching | info | structure | manual |
-| HCL-JAVA-019 | Return unmodifiable collections | info | structure | manual |
-| HCL-JAVA-020 | Use `RestClient` with timeouts for HTTP calls | warn | performance | manual |
-| HCL-JAVA-021 | Avoid N+1 queries | warn | performance | manual |
-| HCL-JAVA-022 | Don't pin virtual threads | warn | performance | manual |
-| HCL-JAVA-023 | Expose only required Actuator endpoints | error | security | manual |
-| HCL-JAVA-024 | JUnit 5 + AssertJ with behaviour names | warn | testing | manual |
-| HCL-JAVA-025 | Slice tests and Testcontainers, not H2 | info | testing | manual |
+| EY-JAVA-001 | Use constructor injection | error | structure | manual |
+| EY-JAVA-002 | Java naming conventions | error | naming | manual |
+| EY-JAVA-003 | Package by feature, not by layer | info | structure | manual |
+| EY-JAVA-004 | Use records for DTOs and value objects | warn | structure | manual |
+| EY-JAVA-005 | Never expose JPA entities from controllers | error | structure | manual |
+| EY-JAVA-006 | Bind config with `@ConfigurationProperties` | warn | structure | manual |
+| EY-JAVA-007 | Use the `jakarta.*` namespace | error | banned-pattern | safe |
+| EY-JAVA-008 | Validate request bodies with Bean Validation | error | error-handling | manual |
+| EY-JAVA-009 | Map errors centrally to `ProblemDetail` | warn | error-handling | manual |
+| EY-JAVA-010 | Close resources with try-with-resources | error | error-handling | manual |
+| EY-JAVA-011 | `Optional` is a return type only | warn | error-handling | manual |
+| EY-JAVA-012 | SLF4J placeholders, exception last | warn | logging | safe |
+| EY-JAVA-013 | Put correlation IDs in MDC | info | logging | manual |
+| EY-JAVA-014 | `@Transactional` on public service methods | error | structure | manual |
+| EY-JAVA-015 | Mark query transactions read-only | info | performance | manual |
+| EY-JAVA-016 | Use `java.time`, never `Date`/`Calendar` | warn | banned-pattern | manual |
+| EY-JAVA-017 | Money is `BigDecimal`, compared with `compareTo` | error | banned-pattern | manual |
+| EY-JAVA-018 | Prefer switch expressions and pattern matching | info | structure | manual |
+| EY-JAVA-019 | Return unmodifiable collections | info | structure | manual |
+| EY-JAVA-020 | Use `RestClient` with timeouts for HTTP calls | warn | performance | manual |
+| EY-JAVA-021 | Avoid N+1 queries | warn | performance | manual |
+| EY-JAVA-022 | Don't pin virtual threads | warn | performance | manual |
+| EY-JAVA-023 | Expose only required Actuator endpoints | error | security | manual |
+| EY-JAVA-024 | JUnit 5 + AssertJ with behaviour names | warn | testing | manual |
+| EY-JAVA-025 | Slice tests and Testcontainers, not H2 | info | testing | manual |
 
 ## Rules
 
-### HCL-JAVA-001: Use constructor injection
+### EY-JAVA-001: Use constructor injection
 - **Severity:** error · **Category:** structure
 - **Rationale:** Field injection hides dependencies, prevents `final` fields and needs reflection in tests.
 
@@ -54,20 +54,20 @@ Cite rules by ID (for example `HCL-JAVA-005`). **Fix** says whether `fix` mode m
 }
 ```
 
-### HCL-JAVA-002: Java naming conventions
+### EY-JAVA-002: Java naming conventions
 - **Severity:** error · **Category:** naming
 - **Rationale:** Packages lowercase, types UpperCamelCase, members lowerCamelCase, constants UPPER_SNAKE_CASE.
 
 **Bad**
 ```java
-package com.hcl.Orders; class order_dto { static final int maxItems = 50; }
+package com.ey.Orders; class order_dto { static final int maxItems = 50; }
 ```
 **Good**
 ```java
-package com.hcl.orders; class OrderDto { static final int MAX_ITEMS = 50; }
+package com.ey.orders; class OrderDto { static final int MAX_ITEMS = 50; }
 ```
 
-### HCL-JAVA-003: Package by feature, not by layer
+### EY-JAVA-003: Package by feature, not by layer
 - **Severity:** info · **Category:** structure
 - **Rationale:** Feature packages keep related code together and allow package-private visibility.
 
@@ -80,7 +80,7 @@ controller/OrderController  service/OrderService  repository/OrderRepository
 orders/OrderController  orders/OrderService  orders/OrderRepository  (package-private where possible)
 ```
 
-### HCL-JAVA-004: Use records for DTOs and value objects
+### EY-JAVA-004: Use records for DTOs and value objects
 - **Severity:** warn · **Category:** structure
 - **Rationale:** Records are immutable and give correct `equals`/`hashCode`/`toString` with no boilerplate.
 
@@ -93,7 +93,7 @@ public class Address { private String city; /* getters, setters, equals, hashCod
 public record Address(String street, String city, String postcode) { }
 ```
 
-### HCL-JAVA-005: Never expose JPA entities from controllers
+### EY-JAVA-005: Never expose JPA entities from controllers
 - **Severity:** error · **Category:** structure
 - **Rationale:** Entities leak schema, trigger lazy-loading during serialisation and enable mass assignment.
 
@@ -106,7 +106,7 @@ public record Address(String street, String city, String postcode) { }
 @GetMapping("/{id}") CustomerResponse get(@PathVariable Long id) { return mapper.toResponse(service.get(id)); }
 ```
 
-### HCL-JAVA-006: Bind config with `@ConfigurationProperties`
+### EY-JAVA-006: Bind config with `@ConfigurationProperties`
 - **Severity:** warn · **Category:** structure
 - **Rationale:** Typed, validated config beats scattered `@Value` strings that fail at runtime.
 
@@ -120,7 +120,7 @@ public record Address(String street, String city, String postcode) { }
 record PaymentProperties(@NotNull URI url, @NotNull Duration timeout) { }
 ```
 
-### HCL-JAVA-007: Use the `jakarta.*` namespace
+### EY-JAVA-007: Use the `jakarta.*` namespace
 - **Severity:** error · **Category:** banned-pattern
 - **Rationale:** Spring Boot 3 is built on Jakarta EE 10; `javax.*` persistence and validation imports do not work.
 
@@ -133,7 +133,7 @@ import javax.persistence.Entity; import javax.validation.constraints.NotNull;
 import jakarta.persistence.Entity; import jakarta.validation.constraints.NotNull;
 ```
 
-### HCL-JAVA-008: Validate request bodies with Bean Validation
+### EY-JAVA-008: Validate request bodies with Bean Validation
 - **Severity:** error · **Category:** error-handling
 - **Rationale:** Declarative constraints reject bad input at the edge with a consistent 400 response.
 
@@ -147,7 +147,7 @@ record CreateOrder(@NotBlank String sku, @Positive int quantity) { }
 @PostMapping Order create(@Valid @RequestBody CreateOrder req) { ... }
 ```
 
-### HCL-JAVA-009: Map errors centrally to `ProblemDetail`
+### EY-JAVA-009: Map errors centrally to `ProblemDetail`
 - **Severity:** warn · **Category:** error-handling
 - **Rationale:** One `@RestControllerAdvice` gives every endpoint the same RFC 9457 error body.
 
@@ -162,7 +162,7 @@ catch (NotFoundException e) { return ResponseEntity.status(404).body(e.getMessag
 }
 ```
 
-### HCL-JAVA-010: Close resources with try-with-resources
+### EY-JAVA-010: Close resources with try-with-resources
 - **Severity:** error · **Category:** error-handling
 - **Rationale:** Manual `close()` leaks connections and streams when an exception is thrown first.
 
@@ -175,7 +175,7 @@ InputStream in = Files.newInputStream(path); parse(in); in.close();
 try (InputStream in = Files.newInputStream(path)) { parse(in); }
 ```
 
-### HCL-JAVA-011: `Optional` is a return type only
+### EY-JAVA-011: `Optional` is a return type only
 - **Severity:** warn · **Category:** error-handling
 - **Rationale:** `Optional` fields and parameters add nulls of their own; unchecked `get()` throws.
 
@@ -189,7 +189,7 @@ Optional<Address> findAddress(long id);
 Address address = findAddress(id).orElseThrow(() -> new AddressNotFoundException(id));
 ```
 
-### HCL-JAVA-012: SLF4J placeholders, exception last
+### EY-JAVA-012: SLF4J placeholders, exception last
 - **Severity:** warn · **Category:** logging
 - **Rationale:** Placeholders skip string building when the level is off; a trailing throwable keeps the stack trace.
 
@@ -202,7 +202,7 @@ log.error("Payment failed for " + orderId + ": " + e.getMessage());
 log.error("Payment failed for orderId={}", orderId, e);
 ```
 
-### HCL-JAVA-013: Put correlation IDs in MDC
+### EY-JAVA-013: Put correlation IDs in MDC
 - **Severity:** info · **Category:** logging
 - **Rationale:** A request-scoped ID in every line lets you trace one request across services.
 
@@ -216,7 +216,7 @@ log.info("Processing request");
 logging.pattern.level=%5p [${spring.application.name},%X{traceId:-},%X{spanId:-}]
 ```
 
-### HCL-JAVA-014: `@Transactional` on public service methods
+### EY-JAVA-014: `@Transactional` on public service methods
 - **Severity:** error · **Category:** structure
 - **Rationale:** Proxies ignore private methods and self-invocation, so the transaction silently never starts.
 
@@ -230,7 +230,7 @@ public void checkout(Cart c) { this.saveAll(c); }
 @Transactional public void checkout(Cart c) { orders.save(...); stock.reserve(...); }
 ```
 
-### HCL-JAVA-015: Mark query transactions read-only
+### EY-JAVA-015: Mark query transactions read-only
 - **Severity:** info · **Category:** performance
 - **Rationale:** `readOnly = true` skips dirty checking and lets the driver route to replicas.
 
@@ -243,7 +243,7 @@ public void checkout(Cart c) { this.saveAll(c); }
 @Transactional(readOnly = true) public List<OrderView> history(long customerId) { ... }
 ```
 
-### HCL-JAVA-016: Use `java.time`, never `Date`/`Calendar`
+### EY-JAVA-016: Use `java.time`, never `Date`/`Calendar`
 - **Severity:** warn · **Category:** banned-pattern
 - **Rationale:** Legacy date types are mutable and time-zone ambiguous; inject a `Clock` for testability.
 
@@ -256,7 +256,7 @@ Date due = new Date(System.currentTimeMillis() + 86_400_000L);
 Instant due = Instant.now(clock).plus(Duration.ofDays(1));
 ```
 
-### HCL-JAVA-017: Money is `BigDecimal`, compared with `compareTo`
+### EY-JAVA-017: Money is `BigDecimal`, compared with `compareTo`
 - **Severity:** error · **Category:** banned-pattern
 - **Rationale:** `double` loses cents; `BigDecimal.equals` treats `1.0` and `1.00` as different.
 
@@ -270,7 +270,7 @@ BigDecimal total = new BigDecimal("0.10").add(new BigDecimal("0.20"));
 if (price.compareTo(new BigDecimal("0.10")) == 0) { ... }
 ```
 
-### HCL-JAVA-018: Prefer switch expressions and pattern matching
+### EY-JAVA-018: Prefer switch expressions and pattern matching
 - **Severity:** info · **Category:** structure
 - **Rationale:** Java 21 switch patterns over sealed types are exhaustive and remove casts.
 
@@ -283,7 +283,7 @@ if (p instanceof Card) { Card c = (Card) p; fee = c.fee(); } else if (p instance
 BigDecimal fee = switch (payment) { case Card c -> c.fee(); case Bank b -> BigDecimal.ZERO; };
 ```
 
-### HCL-JAVA-019: Return unmodifiable collections
+### EY-JAVA-019: Return unmodifiable collections
 - **Severity:** info · **Category:** structure
 - **Rationale:** Callers cannot corrupt internal state through a returned list.
 
@@ -296,7 +296,7 @@ public List<Line> lines() { return lines; }
 public List<Line> lines() { return List.copyOf(lines); } // or stream.toList()
 ```
 
-### HCL-JAVA-020: Use `RestClient` with timeouts for HTTP calls
+### EY-JAVA-020: Use `RestClient` with timeouts for HTTP calls
 - **Severity:** warn · **Category:** performance
 - **Rationale:** `RestTemplate` is in maintenance mode; calls without timeouts exhaust threads when a dependency hangs.
 
@@ -310,7 +310,7 @@ var factory = new JdkClientHttpRequestFactory(); factory.setReadTimeout(Duration
 RestClient client = RestClient.builder().baseUrl(props.url().toString()).requestFactory(factory).build();
 ```
 
-### HCL-JAVA-021: Avoid N+1 queries
+### EY-JAVA-021: Avoid N+1 queries
 - **Severity:** warn · **Category:** performance
 - **Rationale:** Lazy collections touched in a loop issue one query per row.
 
@@ -323,7 +323,7 @@ orders.findAll().forEach(o -> total += o.getLines().size());
 @EntityGraph(attributePaths = "lines") List<Order> findByCustomerId(long customerId);
 ```
 
-### HCL-JAVA-022: Don't pin virtual threads
+### EY-JAVA-022: Don't pin virtual threads
 - **Severity:** warn · **Category:** performance
 - **Rationale:** On Java 21–23, blocking inside `synchronized` pins the carrier thread; use `ReentrantLock`.
 
@@ -336,7 +336,7 @@ synchronized (this) { response = httpClient.send(request, ofString()); }
 lock.lock(); try { response = httpClient.send(request, ofString()); } finally { lock.unlock(); }
 ```
 
-### HCL-JAVA-023: Expose only required Actuator endpoints
+### EY-JAVA-023: Expose only required Actuator endpoints
 - **Severity:** error · **Category:** security
 - **Rationale:** `env`, `heapdump` and `configprops` leak secrets and internals.
 
@@ -349,7 +349,7 @@ management.endpoints.web.exposure.include=*
 management.endpoints.web.exposure.include=health,info,prometheus
 ```
 
-### HCL-JAVA-024: JUnit 5 + AssertJ with behaviour names
+### EY-JAVA-024: JUnit 5 + AssertJ with behaviour names
 - **Severity:** warn · **Category:** testing
 - **Rationale:** Descriptive names and fluent assertions make failures self-explanatory.
 
@@ -362,7 +362,7 @@ management.endpoints.web.exposure.include=health,info,prometheus
 @Test void appliesTenPercentDiscountAboveThreshold() { assertThat(svc.price(cart)).isEqualByComparingTo("90.00"); }
 ```
 
-### HCL-JAVA-025: Slice tests and Testcontainers, not H2
+### EY-JAVA-025: Slice tests and Testcontainers, not H2
 - **Severity:** info · **Category:** testing
 - **Rationale:** H2 differs from the production database; `@ServiceConnection` wires a real one with no config.
 

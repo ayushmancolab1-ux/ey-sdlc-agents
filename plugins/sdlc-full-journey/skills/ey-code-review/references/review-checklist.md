@@ -43,5 +43,5 @@ Work top to bottom. Each item is a question to ask of the changed code *and* the
 - Do comments explain *why*, not *what*? Are TODOs tracked?
 
 ## 8. Standards
-- Cite rule IDs from the loaded standards packs (for example, `HCL-JAVA-012`) and project rules.
+- Cite rule IDs from the loaded standards packs (for example, `EY-JAVA-012`) and project rules.
 - Follow the repository's existing conventions wherever the packs don't specify.

@@ -22,4 +22,4 @@
 - Edit shared helpers only in `shared/python/`; `tools/sync.py` vendors them.
 
 ## Standards packs
-Packs live in `shared/standards-packs/` and are synced into `ey-coding-standards`. Each rule has an ID (`HCL-JAVA-012`), rationale, bad and good examples and a severity. Packs still marked `REPLACE WITH HCL OFFICIAL` are industry defaults: replace them with the official HCL guidelines and remove the banner.
+Packs live in `shared/standards-packs/` and are synced into `ey-coding-standards`. Each rule has an ID (`EY-JAVA-012`), rationale, bad and good examples and a severity. Packs still marked `REPLACE WITH EY OFFICIAL` are industry defaults: replace them with the official EY guidelines and remove the banner.

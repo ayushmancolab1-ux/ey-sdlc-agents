@@ -28,7 +28,7 @@ HEADINGS = ["When to use", "When not to use", "Before you start", "Workflow", "S
             "Output", "Human gate", "Guardrails", "Works with"]
 OPTIONAL = {"Human gate", "Scripts"}
 MARKER_START = "<!-- ey:project-context:start -->"
-BANNER = "REPLACE WITH HCL OFFICIAL"
+BANNER = "REPLACE WITH EY OFFICIAL"
 SKILL_MAX, SKILL_HARD, REF_MAX = 300, 500, 400
 SIMILARITY_MAX = 0.8
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
