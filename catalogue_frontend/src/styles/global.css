@@ -1,7 +1,7 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -25,7 +25,7 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 
 /* Header */
-.site-header { background: var(--ey-charcoal); color: var(--ey-white); }
+.site-header { position: sticky; top: 0; z-index: 50; color: var(--ey-charcoal); background: rgba(255, 255, 255, .55); backdrop-filter: blur(14px) saturate(160%); border-bottom: 1px solid rgba(46, 46, 56, .08); box-shadow: 0 4px 24px rgba(46, 46, 56, .06); }
 .header-row { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .logo { height: 40px; width: auto; display: block; }
@@ -33,7 +33,8 @@ img { max-width: 100%; }
 .product { font-weight: 700; font-size: 1.05rem; letter-spacing: .01em; }
 .site-header nav { display: flex; gap: 20px; font-size: .95rem; }
 .site-header nav a { text-decoration: none; }
-.site-header nav a:hover { text-decoration: underline; text-decoration-color: var(--ey-yellow); text-underline-offset: 6px; }
+.site-header nav a { font-weight: 600; }
+.site-header nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* Hero */
 .hero { padding-top: 48px; padding-bottom: 8px; }
@@ -154,7 +155,7 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 .domain-list li { display: flex; align-items: center; gap: 8px; }
 .domain-open { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 700; font-size: .92rem; }
 .domain-card:hover .domain-open { text-decoration: underline; }
-.card { scroll-margin-top: 16px; }
+.card { scroll-margin-top: 80px; }
 .domain-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1100px) { .domain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .domain-grid { grid-template-columns: 1fr; } }
