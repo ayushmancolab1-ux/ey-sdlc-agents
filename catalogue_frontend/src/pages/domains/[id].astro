@@ -20,6 +20,7 @@ const { domain: d } = Astro.props as { domain: Domain };
         <p>{d.sub}</p>
       </div>
     </div>
+    <h2 class="sr-only">Agents</h2>
     <div class="grid" style="margin-top:24px">{d.skills.map((s, i) => <AgentCard skill={s} index={i + 1} />)}</div>
   </div>
 </Base>
