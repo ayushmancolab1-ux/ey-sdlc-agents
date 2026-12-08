@@ -1,0 +1,125 @@
+{
+  "tool": "ey-test-impact-select",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "base": "main",
+    "head": "HEAD",
+    "runner": "auto",
+    "changed_files": 3,
+    "selected_tests": 4,
+    "run_all": true,
+    "confidence": "low",
+    "run_all_reasons": [
+      "no test maps to app/orphan.py"
+    ]
+  },
+  "findings": [
+    {
+      "id": "EY-TIS-001:app/orphan.py",
+      "rule": "EY-TIS-001",
+      "severity": "medium",
+      "message": "No test found for changed source file app/orphan.py",
+      "file": "app/orphan.py",
+      "line": null,
+      "end_line": null,
+      "recommendation": "Run the full suite, and consider adding a test for this file.",
+      "confidence": "medium"
+    }
+  ],
+  "artifacts": {
+    "changed_files": [
+      {
+        "file": "app/calc.py",
+        "kind": "source",
+        "tests": [
+          "tests/test_calc.py",
+          "tests/test_service.py"
+        ]
+      },
+      {
+        "file": "app/orphan.py",
+        "kind": "source",
+        "tests": []
+      },
+      {
+        "file": "web/src/format.ts",
+        "kind": "source",
+        "tests": [
+          "web/src/App.spec.tsx",
+          "web/src/format.test.ts"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "file": "tests/test_calc.py",
+        "reason": "convention",
+        "chain": [
+          "app/calc.py",
+          "tests/test_calc.py"
+        ]
+      },
+      {
+        "file": "tests/test_service.py",
+        "reason": "import",
+        "chain": [
+          "app/calc.py",
+          "app/service.py",
+          "tests/test_service.py"
+        ]
+      },
+      {
+        "file": "web/src/App.spec.tsx",
+        "reason": "import",
+        "chain": [
+          "web/src/format.ts",
+          "web/src/App.tsx",
+          "web/src/App.spec.tsx"
+        ]
+      },
+      {
+        "file": "web/src/format.test.ts",
+        "reason": "convention",
+        "chain": [
+          "web/src/format.ts",
+          "web/src/format.test.ts"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "runner": "jest",
+        "scope": "selected",
+        "command": "npx jest --runTestsByPath web/src/App.spec.tsx web/src/format.test.ts"
+      },
+      {
+        "runner": "pytest",
+        "scope": "selected",
+        "command": "pytest tests/test_calc.py tests/test_service.py"
+      },
+      {
+        "runner": "sf",
+        "scope": "all",
+        "command": "sf apex run test --test-level RunLocalTests --wait 30"
+      },
+      {
+        "runner": "maven",
+        "scope": "all",
+        "command": "mvn test"
+      },
+      {
+        "runner": "jest",
+        "scope": "all",
+        "command": "npx jest"
+      },
+      {
+        "runner": "pytest",
+        "scope": "all",
+        "command": "pytest"
+      }
+    ],
+    "tests_without_runner": []
+  }
+}

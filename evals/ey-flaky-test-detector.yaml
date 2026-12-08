@@ -1,0 +1,29 @@
+skill: "ey-flaky-test-detector"
+should_trigger:
+  - "which of our tests are flaky? I downloaded the junit xml from the last 20 CI runs"
+  - "this test fails randomly in the pipeline and passes when I re-run it"
+  - "run the checkout tests 10 times and tell me which ones are intermittent"
+  - "analyse target/surefire-reports for tests that only passed on retry"
+  - "our e2e suite is non-deterministic, can you find the unstable tests?"
+  - "compare these test result files and show failure rates per test"
+should_not_trigger:
+  - "OrderServiceTest.placesOrder fails with a NullPointerException, fix it"   # ey-defect-resolution
+  - "run all the unit tests and summarise the results"                        # ey-test-execution
+  - "which tests should I run for my change?"                                 # ey-test-impact-select
+  - "which files have the lowest test coverage?"                              # ey-coverage-gap-report
+  - "generate integration tests for the payment API"                          # ey-test-case-generation
+  - "why is the CI pipeline so slow?"
+scenarios:
+  - name: "ci-history"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "Our CI artefacts from the last 10 runs are in ci-runs/. Which tests are flaky?"
+    checks:
+      - "Runs scripts/flaky_tests.py with --help first, then --results ci-runs --format json"
+      - "Reports failure rate and the most common failure message per flaky test"
+      - "Suggests a likely cause and a fix-or-quarantine action for each"
+  - name: "local-rerun"
+    repo: "tests/sample-repos/ts-react"
+    prompt: "Re-run the format tests a few times and see if they're flaky."
+    checks:
+      - "Shows the exact --rerun command and asks before executing it"
+      - "Uses {output_dir} for the JUnit output and a modest --times"

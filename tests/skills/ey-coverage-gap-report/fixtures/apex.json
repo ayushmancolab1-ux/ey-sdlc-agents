@@ -1,0 +1,15 @@
+{
+  "status": 0,
+  "result": {
+    "summary": {"outcome": "Passed", "testsRan": 2, "orgWideCoverage": "62%"},
+    "tests": [],
+    "coverage": {
+      "coverage": [
+        {"id": "01p000000000001", "name": "AccountService", "totalLines": 5, "totalCovered": 3,
+         "coveredPercent": 60, "lines": {"3": 1, "4": 1, "5": 1, "8": 0, "9": 0}},
+        {"id": "01q000000000001", "name": "AccountTrigger", "totalLines": 2, "totalCovered": 2,
+         "coveredPercent": 100, "lines": {"1": 1, "2": 1}}
+      ]
+    }
+  }
+}

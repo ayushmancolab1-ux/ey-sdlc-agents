@@ -1,0 +1,5 @@
+{
+  "total": {"lines": {"total": 30, "covered": 21, "skipped": 0, "pct": 70}},
+  "/home/ci/repo/src/App.tsx": {"lines": {"total": 20, "covered": 11, "skipped": 0, "pct": 55}},
+  "/home/ci/repo/src/index.tsx": {"lines": {"total": 10, "covered": 10, "skipped": 0, "pct": 100}}
+}

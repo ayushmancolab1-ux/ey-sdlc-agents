@@ -1,0 +1,137 @@
+{
+  "tool": "ey-flaky-test-detector",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "files_parsed": 6,
+    "files_skipped": 0,
+    "tests": 8,
+    "executions": 31,
+    "min_runs": 3,
+    "flaky": 2,
+    "consistently_failing": 1,
+    "unstable_duration": 1,
+    "inconsistent_below_min_runs": 1,
+    "reruns": null
+  },
+  "findings": [
+    {
+      "id": "EY-FLK-001:com.ex.CartTest::checkout",
+      "rule": "EY-FLK-001",
+      "severity": "high",
+      "message": "Flaky: failed 2 of 5 runs (40.0%); duration mean 1.3s, CV 0.109; most common failure (2x): Timeout after 5003ms waiting for payment",
+      "file": null,
+      "line": null,
+      "end_line": null,
+      "recommendation": "Quarantine or fix it: look for shared state, ordering, time, randomness, network or async waits (see references/flakiness-heuristics.md).",
+      "confidence": "medium",
+      "test": "com.ex.CartTest::checkout"
+    },
+    {
+      "id": "EY-FLK-001:com.ex.PayTest::charges",
+      "rule": "EY-FLK-001",
+      "severity": "high",
+      "message": "Flaky: failed 2 of 3 runs (66.7%); duration mean 0.45s, CV 0.111; most common failure (2x): Connection reset",
+      "file": null,
+      "line": null,
+      "end_line": null,
+      "recommendation": "Quarantine or fix it: look for shared state, ordering, time, randomness, network or async waits (see references/flakiness-heuristics.md).",
+      "confidence": "medium",
+      "test": "com.ex.PayTest::charges"
+    },
+    {
+      "id": "EY-FLK-002:com.ex.CartTest::slow",
+      "rule": "EY-FLK-002",
+      "severity": "low",
+      "message": "Unstable duration: mean 1.14s, stdev 1.155s, CV 1.013",
+      "file": null,
+      "line": null,
+      "end_line": null,
+      "recommendation": "Check for timeouts, sleeps, external calls or resource contention.",
+      "confidence": "medium",
+      "test": "com.ex.CartTest::slow"
+    },
+    {
+      "id": "EY-FLK-003:com.ex.CartTest::broken",
+      "rule": "EY-FLK-003",
+      "severity": "info",
+      "message": "Failed in all 5 runs (a consistent failure, not flakiness): expected 3 but was 2",
+      "file": null,
+      "line": null,
+      "end_line": null,
+      "recommendation": "Treat it as a real defect (ey-defect-resolution).",
+      "confidence": "medium",
+      "test": "com.ex.CartTest::broken"
+    }
+  ],
+  "artifacts": {
+    "tests": [
+      {
+        "test": "com.ex.PayTest::charges",
+        "file": null,
+        "runs": 3,
+        "passes": 1,
+        "failures": 2,
+        "skipped": 0,
+        "failure_rate": 0.667,
+        "duration_mean": 0.45,
+        "duration_stdev": 0.05,
+        "duration_cv": 0.111,
+        "top_failure": {
+          "message": "Connection reset",
+          "count": 2
+        }
+      },
+      {
+        "test": "com.ex.CartTest::checkout",
+        "file": null,
+        "runs": 5,
+        "passes": 3,
+        "failures": 2,
+        "skipped": 0,
+        "failure_rate": 0.4,
+        "duration_mean": 1.3,
+        "duration_stdev": 0.141,
+        "duration_cv": 0.109,
+        "top_failure": {
+          "message": "Timeout after 5003ms waiting for payment",
+          "count": 2
+        }
+      },
+      {
+        "test": "com.ex.CartTest::slow",
+        "file": null,
+        "runs": 5,
+        "passes": 5,
+        "failures": 0,
+        "skipped": 0,
+        "failure_rate": 0.0,
+        "duration_mean": 1.14,
+        "duration_stdev": 1.155,
+        "duration_cv": 1.013,
+        "top_failure": null
+      },
+      {
+        "test": "com.ex.CartTest::broken",
+        "file": null,
+        "runs": 5,
+        "passes": 0,
+        "failures": 5,
+        "skipped": 0,
+        "failure_rate": 1.0,
+        "duration_mean": 0.02,
+        "duration_stdev": 0.0,
+        "duration_cv": 0.0,
+        "top_failure": {
+          "message": "expected 3 but was 2",
+          "count": 5
+        }
+      }
+    ],
+    "inconsistent_below_min_runs": [
+      "com.ex.MiscTest::rare"
+    ],
+    "skipped_files": []
+  }
+}

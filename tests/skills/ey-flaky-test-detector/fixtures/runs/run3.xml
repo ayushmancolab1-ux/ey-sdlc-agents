@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ex.CartTest" tests="5">
+  <testcase classname="com.ex.CartTest" name="addsItem" time="0.05"/>
+  <testcase classname="com.ex.CartTest" name="checkout" time="1.3"></testcase>
+  <testcase classname="com.ex.CartTest" name="broken" time="0.02"><failure message="expected 3 but was 2"/></testcase>
+  <testcase classname="com.ex.CartTest" name="slow" time="0.3"/>
+  <testcase classname="com.ex.CartTest" name="ignored"><skipped/></testcase>
+  
+</testsuite>

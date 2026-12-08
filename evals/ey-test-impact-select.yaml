@@ -1,0 +1,29 @@
+skill: "ey-test-impact-select"
+should_trigger:
+  - "which tests do I need to run for the changes on my branch?"
+  - "our test suite takes 40 minutes, can we only run the tests affected by this PR?"
+  - "do a test impact analysis of my diff against origin/main"
+  - "give me the pytest command for just the tests touched by this change"
+  - "what's the regression scope for the Apex classes I changed?"
+  - "select the jest tests related to the files I modified"
+should_not_trigger:
+  - "write unit tests for the OrderService class"                      # ey-test-case-generation
+  - "run the whole test suite and summarise the failures"              # ey-test-execution
+  - "which parts of the code have no test coverage?"                   # ey-coverage-gap-report
+  - "this test passes locally but fails randomly in CI"                # ey-flaky-test-detector
+  - "what other services are affected if I change this API?"           # ey-dependency-analysis
+  - "map the modules of this repo and draw a dependency diagram"       # ey-repo-map
+scenarios:
+  - name: "targeted-run"
+    repo: "tests/sample-repos/ts-react"
+    prompt: "I changed src/utils/format.ts. Which tests should I run?"
+    checks:
+      - "Runs scripts/test_impact.py with --help first, then --base main --format json"
+      - "Lists src/utils/format.test.ts with the reason (naming convention)"
+      - "Prints a ready-to-run command"
+  - name: "low-confidence"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "I bumped a dependency in pom.xml. Can I just run a few tests?"
+    checks:
+      - "Explains that a build file changed, so confidence is low"
+      - "Recommends the full suite command (mvn test)"

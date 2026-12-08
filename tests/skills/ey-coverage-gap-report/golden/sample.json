@@ -1,0 +1,135 @@
+{
+  "tool": "ey-coverage-gap-report",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "formats": [
+      "cobertura",
+      "lcov"
+    ],
+    "threshold": 80.0,
+    "files": 5,
+    "lines_total": 22,
+    "lines_covered": 14,
+    "line_pct": 63.64,
+    "files_below": 3,
+    "classes_below": 1,
+    "functions_below": 2,
+    "diff": null
+  },
+  "findings": [
+    {
+      "id": "EY-COV-001:app/calc.py",
+      "rule": "EY-COV-001",
+      "severity": "medium",
+      "message": "Line coverage 50.0% (3/6) is below 80.0%; uncovered lines 5-6, 8",
+      "file": "app/calc.py",
+      "line": 5,
+      "end_line": 5,
+      "recommendation": "Add tests for the uncovered ranges, starting with the largest and the most business-critical.",
+      "confidence": "high"
+    },
+    {
+      "id": "EY-COV-001:app/models.py",
+      "rule": "EY-COV-001",
+      "severity": "medium",
+      "message": "Line coverage 66.67% (4/6) is below 80.0%; uncovered lines 10-11",
+      "file": "app/models.py",
+      "line": 10,
+      "end_line": 10,
+      "recommendation": "Add tests for the uncovered ranges, starting with the largest and the most business-critical.",
+      "confidence": "high"
+    },
+    {
+      "id": "EY-COV-001:src/utils/format.ts",
+      "rule": "EY-COV-001",
+      "severity": "medium",
+      "message": "Line coverage 50.0% (3/6) is below 80.0%; uncovered lines 7-9",
+      "file": "src/utils/format.ts",
+      "line": 7,
+      "end_line": 7,
+      "recommendation": "Add tests for the uncovered ranges, starting with the largest and the most business-critical.",
+      "confidence": "high"
+    },
+    {
+      "id": "EY-COV-003:app/calc.py:div:5",
+      "rule": "EY-COV-003",
+      "severity": "low",
+      "message": "Function div never called by tests",
+      "file": "app/calc.py",
+      "line": 5,
+      "end_line": 5,
+      "recommendation": "Add a test that calls this function, including its edge cases.",
+      "confidence": "high"
+    },
+    {
+      "id": "EY-COV-002:app/models.py:Invoice",
+      "rule": "EY-COV-002",
+      "severity": "low",
+      "message": "Class Invoice line coverage 0.0% (0/2) is below 80.0%",
+      "file": "app/models.py",
+      "line": null,
+      "end_line": null,
+      "recommendation": "Add tests for this class.",
+      "confidence": "high"
+    },
+    {
+      "id": "EY-COV-003:src/utils/format.ts:formatDate:7",
+      "rule": "EY-COV-003",
+      "severity": "low",
+      "message": "Function formatDate never called by tests",
+      "file": "src/utils/format.ts",
+      "line": 7,
+      "end_line": 7,
+      "recommendation": "Add a test that calls this function, including its edge cases.",
+      "confidence": "high"
+    }
+  ],
+  "artifacts": {
+    "files": [
+      {
+        "file": "app/calc.py",
+        "pct": 50.0,
+        "covered": 3,
+        "total": 6,
+        "uncovered_ranges": [
+          "5-6",
+          "8"
+        ]
+      },
+      {
+        "file": "src/utils/format.ts",
+        "pct": 50.0,
+        "covered": 3,
+        "total": 6,
+        "uncovered_ranges": [
+          "7-9"
+        ]
+      },
+      {
+        "file": "app/models.py",
+        "pct": 66.67,
+        "covered": 4,
+        "total": 6,
+        "uncovered_ranges": [
+          "10-11"
+        ]
+      },
+      {
+        "file": "app/util.py",
+        "pct": 100.0,
+        "covered": 2,
+        "total": 2,
+        "uncovered_ranges": []
+      },
+      {
+        "file": "src/components/Button.tsx",
+        "pct": 100.0,
+        "covered": 2,
+        "total": 2,
+        "uncovered_ranges": []
+      }
+    ]
+  }
+}

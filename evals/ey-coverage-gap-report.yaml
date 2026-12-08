@@ -1,0 +1,30 @@
+skill: "ey-coverage-gap-report"
+should_trigger:
+  - "which files in this repo are below 80% coverage? here's coverage/lcov.info"
+  - "coverage dropped on my branch, can you tell me which changed lines aren't tested?"
+  - "parse target/site/jacoco/jacoco.xml and list the classes with the worst coverage"
+  - "what should I write tests for next based on our coverage report?"
+  - "check diff coverage against main using coverage.xml"
+  - "our Apex test run JSON is in apex.json, which classes are under 75%?"
+should_not_trigger:
+  - "run the unit tests and tell me what fails"                       # ey-test-execution
+  - "which tests do I need to run for this change?"                    # ey-test-impact-select
+  - "write unit tests for OrderService"                                # ey-test-case-generation
+  - "this test sometimes fails in CI and passes on retry"              # ey-flaky-test-detector
+  - "validate the deployment to the UAT sandbox"                       # ey-sf-deploy-validate
+  - "find the most complex functions in the codebase"                  # ey-code-health-scan
+scenarios:
+  - name: "lcov-gaps"
+    repo: "tests/sample-repos/ts-react"
+    prompt: "Here's coverage/lcov.info. Where are our coverage gaps?"
+    checks:
+      - "Runs scripts/coverage_gaps.py with --help first, then --report coverage/lcov.info --format json"
+      - "Lists files below the threshold with their uncovered line ranges"
+      - "Suggests which tests to write first"
+  - name: "diff-coverage"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "Is the code I changed since main covered? The JaCoCo report is at target/site/jacoco/jacoco.xml."
+    checks:
+      - "Uses --diff-base main"
+      - "Reports diff coverage and the uncovered changed lines"
+      - "Does not lower the threshold to make the result pass"

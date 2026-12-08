@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ex.PayTest" tests="2">
+  <testcase name="charges" classname="com.ex.PayTest" time="0.4">
+    <flakyFailure message="Connection reset" type="java.net.SocketException" time="0.5"/>
+    <flakyFailure message="Connection reset" type="java.net.SocketException"/>
+  </testcase>
+  <testcase name="refunds" classname="com.ex.PayTest" time="0.1"/>
+</testsuite>
