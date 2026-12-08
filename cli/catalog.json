@@ -9,7 +9,7 @@
     "logo": "ey-logo.png"
   },
   "repo": {
-    "github": "YOUR-ORG/ey-sdlc-agents",
+    "github": "ayushmancolab1-ux/ey-sdlc-agents",
     "default_branch": "main"
   },
   "license": "Proprietary. See LICENSE in the source repository.",
@@ -340,8 +340,8 @@
         "assets/journey-template.md",
         "references/gate-checklists.md"
       ],
-      "size": 16611,
-      "sha256": "4357abf168847c2a5d259bb817a32122f3f7a1fe7d8b559c3337a95823371150",
+      "size": 16620,
+      "sha256": "6e8b661921f13852206683a5202ab6237ede008de5e1d5b73241ba2c7c3ff37e",
       "source": "agents/00-orchestration/ey-sdlc-orchestrator"
     },
     {
@@ -363,8 +363,8 @@
         "references/gherkin-guide.md",
         "references/invest-checklist.md"
       ],
-      "size": 17368,
-      "sha256": "fc1a903f386bfd5c2deae1d4524a3342e1cc83ed61e236d9e2ad8905c71fbad7",
+      "size": 17377,
+      "sha256": "b41aa15616deaf83f9bebf145ea4d1d7d384da35996e6ce6614b1ef0a275fd30",
       "source": "agents/01-discovery-design/ey-requirements-analyst"
     },
     {
@@ -386,8 +386,8 @@
         "references/c4-mermaid-guide.md",
         "references/integration-patterns.md"
       ],
-      "size": 23350,
-      "sha256": "45b5b5c3c8cb3a0936feef4501b018196b97cce6f8c60b92fee40ced86f8670e",
+      "size": 23359,
+      "sha256": "2307674cd85cf1aa6372267e002815dabe7510739c4bc6df72b7ae17b817a6fe",
       "source": "agents/01-discovery-design/ey-solution-architect"
     },
     {
@@ -408,8 +408,8 @@
         "assets/openapi-skeleton.yaml",
         "references/design-checklist.md"
       ],
-      "size": 24156,
-      "sha256": "abc0beada1003c5e66b7450b5d4756a0c5d5a45824a1c3dd052272f4f1fb4959",
+      "size": 24165,
+      "sha256": "455a19b44d019827a24c8ed11bbb57d7b7b615ed78912cb037c3056afadb4bb4",
       "source": "agents/01-discovery-design/ey-technical-design"
     },
     {
@@ -470,8 +470,8 @@
         "assets/stacks/salesforce-dx/pmd-ruleset.xml",
         "references/scaffold-checklist.md"
       ],
-      "size": 54058,
-      "sha256": "e0a39adc4b56ec3f01ee4f149836fdee9da88eb93487db02720fa4325473239c",
+      "size": 54067,
+      "sha256": "368523d374a4cdc112acead96fb5556570685178edc7b7a07ea6559ab3bd9b33",
       "source": "agents/01-discovery-design/ey-project-scaffolder"
     },
     {
@@ -492,8 +492,8 @@
         "references/approved-patterns.md",
         "references/implementation-checklist.md"
       ],
-      "size": 22694,
-      "sha256": "fccf4a17dd8ca6703ab561f645b2d05b0ecb33bd115982747c37ebb8600c2f55",
+      "size": 22703,
+      "sha256": "56d75705d12aab1b6cb7cba09187625e9c1c001247e0e131499805ecaecccda9",
       "source": "agents/02-code-development/ey-code-generation"
     },
     {
@@ -515,8 +515,8 @@
         "references/component-checklist.md",
         "references/lwc-guidelines.md"
       ],
-      "size": 33985,
-      "sha256": "bd392eec41c746e740d267808f450df6eda9a77490034601561668ff627dc6f2",
+      "size": 33994,
+      "sha256": "a80b3ad56ecdc78c9cdb307a6c0fba493ad0cbb950664e7fb57f53c6b0141250",
       "source": "agents/02-code-development/ey-ui-development"
     },
     {
@@ -537,8 +537,8 @@
         "references/api-guidelines.md",
         "references/integration-resilience.md"
       ],
-      "size": 40155,
-      "sha256": "2fdb7d6b9905f20bd6f652c83526a01493ac3cfc54d8b4d8ad958467957a6766",
+      "size": 40164,
+      "sha256": "f75f4de49544905a8b7dc5e8651caaae626b8dcc887bd95ef5fec90078a2d719",
       "source": "agents/02-code-development/ey-api-development"
     },
     {
@@ -565,8 +565,8 @@
         "references/packs/salesforce-apex-lwc.md",
         "references/packs/security-owasp.md"
       ],
-      "size": 114216,
-      "sha256": "3d75b64668d1fea7d770757550bc4cc5dda1e9c02d3f3754da8dbef8413c47b3",
+      "size": 114225,
+      "sha256": "433938399fd538b7822b9554fefbd9b73d3cdf8e29cef2d2786fe2d573204f72",
       "source": "agents/02-code-development/ey-coding-standards"
     },
     {
@@ -587,8 +587,8 @@
         "references/review-checklist.md",
         "references/severity-guide.md"
       ],
-      "size": 10191,
-      "sha256": "10fdf4fbe489e71ef45957313894323e00a286489a9cb19e00cef884ae9e0a64",
+      "size": 10200,
+      "sha256": "450c626068285cfbed80234ee7632fecd6fcaa0ae6c14fbfe492cc63f13b4ba8",
       "source": "agents/03-review-optimization/ey-code-review"
     },
     {
@@ -609,8 +609,8 @@
         "references/hotspot-ranking.md",
         "references/refactoring-catalog.md"
       ],
-      "size": 20567,
-      "sha256": "4e75c268eada1febab0d8efdfc9623ec46786cab69d04ce62c70839b19486e7b",
+      "size": 20576,
+      "sha256": "91f4faaecd2489fbae49b7e2aab8bf33467546a207b928503daae008bd025275",
       "source": "agents/03-review-optimization/ey-code-optimization"
     },
     {
@@ -632,8 +632,8 @@
         "references/query-antipatterns.md",
         "references/salesforce-governor-limits.md"
       ],
-      "size": 27899,
-      "sha256": "469244354ee23a48a111ff5787d52d4224547c8df9f7e5cd68c5da3836779874",
+      "size": 27908,
+      "sha256": "c9ab376667094ccf7e182b3f03e0c65881cd377df34c6da764f1277df5e0741a",
       "source": "agents/03-review-optimization/ey-performance-optimization"
     },
     {
@@ -653,8 +653,8 @@
         "assets/impact-report.md",
         "references/impact-analysis-method.md"
       ],
-      "size": 18004,
-      "sha256": "fce70d1620cf7a7763a908593cfe70925d450d812c8d6d874ff9637f6694b91c",
+      "size": 18013,
+      "sha256": "e4c82c2e18c27c051ee59e0544ac85d8dcf36b0022b5441c45337a0920cd7f0c",
       "source": "agents/03-review-optimization/ey-dependency-analysis"
     },
     {
@@ -675,8 +675,8 @@
         "references/test-design-techniques.md",
         "references/test-patterns-by-framework.md"
       ],
-      "size": 29676,
-      "sha256": "408fa3cf0d12d732939e621c9817bf2f3c6c1db78d7afb5763c26a2735bcfa81",
+      "size": 29685,
+      "sha256": "359b99c01ec86fd9fd34a48cfcf2b59b9ef23106efa2f81e3152379d95a6648c",
       "source": "agents/04-testing-security/ey-test-case-generation"
     },
     {
@@ -696,8 +696,8 @@
         "assets/test-run-report.md",
         "references/test-commands-by-stack.md"
       ],
-      "size": 20317,
-      "sha256": "c2783d325655dc2e0a7d17e765ad9d544d3a9896ef213c724119faf8b2673172",
+      "size": 20326,
+      "sha256": "3ac7624d9d0fa94523da6dfdc85c86f4893acaf03577327802ee54c3bb535204",
       "source": "agents/04-testing-security/ey-test-execution"
     },
     {
@@ -717,8 +717,8 @@
         "assets/rca-template.md",
         "references/debugging-playbook.md"
       ],
-      "size": 18044,
-      "sha256": "80050c9ea3a5ee42b90eb6ae142c538cab09d693862637e8bb31fb6adad4ff21",
+      "size": 18053,
+      "sha256": "1af7c4a63a277870a3ec3d62f5b9daa34e8e85e76e9f834ac4b9d20eb6e45a30",
       "source": "agents/04-testing-security/ey-defect-resolution"
     },
     {
@@ -739,8 +739,8 @@
         "references/owasp-asvs-checklist.md",
         "references/severity-rating.md"
       ],
-      "size": 31834,
-      "sha256": "65162fa6abbc742a04a16500027796de66973085396afe074a7e1d890fa5ee6a",
+      "size": 31843,
+      "sha256": "676f58116b0597353cf9731e700c4009a9a6eb02c5afb09154ab2e7f2994bf2a",
       "source": "agents/04-testing-security/ey-security-testing"
     },
     {
@@ -760,8 +760,8 @@
         "assets/release-template.md",
         "references/readiness-checklist.md"
       ],
-      "size": 18297,
-      "sha256": "68625c81abb8238b40bd2af40df52e88d10edeaf8d669137c412ba10827e289c",
+      "size": 18306,
+      "sha256": "8920794ddc284378964f5ca947eb22275dea8457c7bb9248048ef6314e3d4081",
       "source": "agents/05-release/ey-release-readiness"
     },
     {
@@ -782,8 +782,8 @@
         "references/apex-lwc-deploy-pitfalls.md",
         "references/sf-cli-cheatsheet.md"
       ],
-      "size": 26925,
-      "sha256": "58e3ba73ffe2aa7957680f108f2723909a00656a58a1e3272aad37eefaf1bf37",
+      "size": 26934,
+      "sha256": "c0d3c071f7c301af6573f0b1147007bae4173334aa77a5acb3e035e75f3374e8",
       "source": "agents/05-release/ey-salesforce-deployment"
     },
     {
@@ -805,8 +805,8 @@
         "scripts/_ey_parsers.py",
         "scripts/code_health.py"
       ],
-      "size": 76045,
-      "sha256": "f30a3fec5a45e83b921ae72f0f0bb8523b9122b45c7ed89b5895343069ac350a",
+      "size": 76054,
+      "sha256": "48a28182f43488cb6ee20a77c56beb669dccdaf2498887df155fe4e19060ac37",
       "source": "toolkits/code-quality/ey-code-health-scan"
     },
     {
@@ -828,8 +828,8 @@
         "scripts/_ey_parsers.py",
         "scripts/dead_code.py"
       ],
-      "size": 83907,
-      "sha256": "7f85080df0c649d64df751125d12ba690aecaf4de9e78d9d0db63749955ea4a5",
+      "size": 83916,
+      "sha256": "ad0a7762a22def2b0a048bd49c3e3f97843c2da4bb4d2defdfd1c8fd5d2e3022",
       "source": "toolkits/code-quality/ey-dead-code-finder"
     },
     {
@@ -851,8 +851,8 @@
         "scripts/_ey_parsers.py",
         "scripts/secrets_scan.py"
       ],
-      "size": 62632,
-      "sha256": "37e0eb37797e3eecc333f431d1e517fcb1f172b383afe35ea843416859516b65",
+      "size": 62641,
+      "sha256": "60d8de40c8b911e2a9222c51e36785750102388255f01c3f2c6fd3252d0086f7",
       "source": "toolkits/security-compliance/ey-secrets-scan"
     },
     {
@@ -874,8 +874,8 @@
         "scripts/_ey_parsers.py",
         "scripts/dep_audit.py"
       ],
-      "size": 68824,
-      "sha256": "09ef6760b96a69f2a5d91904b62f3e477ac9ade2da49457f9cc137b3e5e8bcd9",
+      "size": 68833,
+      "sha256": "f87c8772aea28589a9cce2b395365980a3b21d40d18567bef9dd0aa286eff126",
       "source": "toolkits/security-compliance/ey-dependency-audit"
     },
     {
@@ -897,8 +897,8 @@
         "scripts/_ey_parsers.py",
         "scripts/sbom.py"
       ],
-      "size": 61568,
-      "sha256": "18de26e7ff260254a41a51614c46ac9bdf4d6ee8f7f999c6b1f52d82d5060333",
+      "size": 61577,
+      "sha256": "62b3a643f64511d986fdf25a87610abfa2263fddc078081d848b3edb36b79a83",
       "source": "toolkits/security-compliance/ey-sbom-generate"
     },
     {
@@ -920,8 +920,8 @@
         "scripts/_ey_parsers.py",
         "scripts/coverage_gaps.py"
       ],
-      "size": 75438,
-      "sha256": "73d08623c841763417d99242e30982c8c91cf0222e06f8aa6b52713d194b12a4",
+      "size": 75447,
+      "sha256": "b17d1d692bccb7d6b593f2f6f4cb6023841cbc14463ffbec353cfcbf83db4f8e",
       "source": "toolkits/test-intelligence/ey-coverage-gap-report"
     },
     {
@@ -943,8 +943,8 @@
         "scripts/_ey_parsers.py",
         "scripts/test_impact.py"
       ],
-      "size": 73553,
-      "sha256": "ff0de53342c97ac5abf1633a84ea2daaba8d151f17d7ee7ca8f7531c85b6dcce",
+      "size": 73562,
+      "sha256": "3e988c49678825d5783a12ff8d71d6024b6cf4fc0d418cee31397b062473e3fa",
       "source": "toolkits/test-intelligence/ey-test-impact-select"
     },
     {
@@ -966,8 +966,8 @@
         "scripts/_ey_parsers.py",
         "scripts/flaky_tests.py"
       ],
-      "size": 70153,
-      "sha256": "ba7670787e8e4df5b57af7aafb855411fcd40da70c78702bb52d98227eade5d3",
+      "size": 70162,
+      "sha256": "2c3a2e76e3d9711f04e6942bcd5295bc5f2388103ed886bba83d5b6814eea7de",
       "source": "toolkits/test-intelligence/ey-flaky-test-detector"
     },
     {
@@ -989,8 +989,8 @@
         "scripts/_ey_parsers.py",
         "scripts/repo_map.py"
       ],
-      "size": 83221,
-      "sha256": "452e18bb7f5a869421b1bb06122d044a4ea32c25d03b05fad3e64b026c776097",
+      "size": 83230,
+      "sha256": "ac1f9cc4449e5935a761ad64a7337933285649f4cb21cec106dd168b18481028",
       "source": "toolkits/architecture-api/ey-repo-map"
     },
     {
@@ -1012,8 +1012,8 @@
         "scripts/_ey_parsers.py",
         "scripts/openapi_diff.py"
       ],
-      "size": 76809,
-      "sha256": "0ba7713f551737b39c0d79dc8c03a981c91aa684f8e13aeeea81578e461ca934",
+      "size": 76818,
+      "sha256": "d2e094a06f2c1e452012eedc914b517a3549449d07fb578db805127066b9ad9d",
       "source": "toolkits/architecture-api/ey-openapi-diff"
     },
     {
@@ -1035,8 +1035,8 @@
         "scripts/_ey_parsers.py",
         "scripts/apex_scan.py"
       ],
-      "size": 72205,
-      "sha256": "b5675dd6fde6599f40e597ca5b0b9fcc0d141aa05511c1cbe91da61ab19b60d1",
+      "size": 72214,
+      "sha256": "2ea8599643a48e167f31d04ec28188d1b7486583cdd57ffbf49aaaf6024a06f4",
       "source": "toolkits/salesforce/ey-apex-static-scan"
     },
     {
@@ -1058,8 +1058,8 @@
         "scripts/_ey_parsers.py",
         "scripts/sf_inventory.py"
       ],
-      "size": 74124,
-      "sha256": "a186247ca09637816b0dc7656cdcc6031e2fba9659a505d99ec7b2da7bb264b1",
+      "size": 74133,
+      "sha256": "e67382000190a10bb1f364956a1a98317f1eaf4d26b36ea0f7721651d09379a0",
       "source": "toolkits/salesforce/ey-sf-metadata-inventory"
     },
     {
@@ -1081,8 +1081,8 @@
         "scripts/_ey_parsers.py",
         "scripts/sf_validate.py"
       ],
-      "size": 68620,
-      "sha256": "b6b7e8c503910723e5c64f29bc221b38fcc4fedb986d5d76e96d78931fd779cb",
+      "size": 68629,
+      "sha256": "dda080047cd850ff80c00ada089a1b58f0c9f1eb949923c274ce0871f1cffb0e",
       "source": "toolkits/salesforce/ey-sf-deploy-validate"
     },
     {
@@ -1104,8 +1104,8 @@
         "scripts/_ey_parsers.py",
         "scripts/release_notes.py"
       ],
-      "size": 62138,
-      "sha256": "b57f3a66dad6fb613b29d7465ff3155c3eb61726f04a2377b085d285c42a696b",
+      "size": 62147,
+      "sha256": "baa973002282e1d301245fabb7370a7ed7d5464de2a56ebae98366ee9e9c3c4f",
       "source": "toolkits/delivery-governance/ey-release-notes"
     },
     {
@@ -1127,8 +1127,8 @@
         "scripts/_ey_parsers.py",
         "scripts/trace_matrix.py"
       ],
-      "size": 67286,
-      "sha256": "e8d925a577953612eb1727b42c8151cf197dfddf1835320ed8f2d5099a78b56b",
+      "size": 67295,
+      "sha256": "3db34d55f92641adec790233be9147246396a52ee90845b6d7ab3e7c4f83a723",
       "source": "toolkits/delivery-governance/ey-traceability-matrix"
     }
   ],

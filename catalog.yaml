@@ -10,7 +10,7 @@ brand:
   toolkits_name: "Agent Accelerator Toolkits"
   logo: ey-logo.png            # file in planning/reference/brand/ (official asset, copied as-is)
 repo:
-  github: "YOUR-ORG/ey-sdlc-agents"   # placeholder until the GitHub org is confirmed
+  github: "ayushmancolab1-ux/ey-sdlc-agents"
   default_branch: main
 license: "Proprietary. See LICENSE in the source repository."
 

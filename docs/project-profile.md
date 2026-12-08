@@ -1,6 +1,6 @@
 # Project profile (`.ey-agents/profile.yaml`)
 
-Every agent and toolkit script reads this file from the repository root. Create it with `npx github:YOUR-ORG/ey-sdlc-agents init` (detects the stack; `--yes` accepts the defaults) and commit it. Without a profile, agents infer the stack from manifests and say so; they never block.
+Every agent and toolkit script reads this file from the repository root. Create it with `npx github:ayushmancolab1-ux/ey-sdlc-agents init` (detects the stack; `--yes` accepts the defaults) and commit it. Without a profile, agents infer the stack from manifests and say so; they never block.
 
 | Key | Meaning | Used by |
 |---|---|---|

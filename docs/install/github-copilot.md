@@ -10,9 +10,9 @@
 
 ## Install
 ```bash
-npx github:YOUR-ORG/ey-sdlc-agents init                       # once per repository
-npx github:YOUR-ORG/ey-sdlc-agents add ey-code-review --tool github-copilot
-npx github:YOUR-ORG/ey-sdlc-agents add bundle:sdlc-full-journey --tool github-copilot
+npx github:ayushmancolab1-ux/ey-sdlc-agents init                       # once per repository
+npx github:ayushmancolab1-ux/ey-sdlc-agents add ey-code-review --tool github-copilot
+npx github:ayushmancolab1-ux/ey-sdlc-agents add bundle:sdlc-full-journey --tool github-copilot
 ```
 Add `--global` to install into `~/.copilot/skills/`.
 
@@ -23,8 +23,8 @@ Run `/skills` in Copilot CLI, or check the skills list in VS Code Copilot Chat. 
 
 ## Update and remove
 ```bash
-npx github:YOUR-ORG/ey-sdlc-agents update
-npx github:YOUR-ORG/ey-sdlc-agents remove ey-code-review
-npx github:YOUR-ORG/ey-sdlc-agents doctor   # duplicates, missing files, Python
+npx github:ayushmancolab1-ux/ey-sdlc-agents update
+npx github:ayushmancolab1-ux/ey-sdlc-agents remove ey-code-review
+npx github:ayushmancolab1-ux/ey-sdlc-agents doctor   # duplicates, missing files, Python
 ```
 The CLI never overwrites a skill you edited locally without asking (`.ey-agents/lock.json` keeps a sha256 per install).

@@ -9,9 +9,9 @@
 
 ## Install
 ```bash
-npx github:YOUR-ORG/ey-sdlc-agents init                       # once per repository
-npx github:YOUR-ORG/ey-sdlc-agents add ey-code-review --tool claude-code
-npx github:YOUR-ORG/ey-sdlc-agents add bundle:sdlc-full-journey --tool claude-code
+npx github:ayushmancolab1-ux/ey-sdlc-agents init                       # once per repository
+npx github:ayushmancolab1-ux/ey-sdlc-agents add ey-code-review --tool claude-code
+npx github:ayushmancolab1-ux/ey-sdlc-agents add bundle:sdlc-full-journey --tool claude-code
 ```
 Add `--global` to install into `~/.claude/skills/`.
 
@@ -22,8 +22,8 @@ Run `/skills` in Claude Code; the `ey-` skills are listed. Invoke one with `/ey-
 
 ## Update and remove
 ```bash
-npx github:YOUR-ORG/ey-sdlc-agents update
-npx github:YOUR-ORG/ey-sdlc-agents remove ey-code-review
-npx github:YOUR-ORG/ey-sdlc-agents doctor   # duplicates, missing files, Python
+npx github:ayushmancolab1-ux/ey-sdlc-agents update
+npx github:ayushmancolab1-ux/ey-sdlc-agents remove ey-code-review
+npx github:ayushmancolab1-ux/ey-sdlc-agents doctor   # duplicates, missing files, Python
 ```
 The CLI never overwrites a skill you edited locally without asking (`.ey-agents/lock.json` keeps a sha256 per install).

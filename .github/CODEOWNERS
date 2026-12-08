@@ -1,24 +1,3 @@
-# Placeholder teams: replace @YOUR-ORG/... with real GitHub teams before enabling branch protection.
-# Script paths also need two approvals via the branch ruleset (see docs/governance.md).
-
-*                                   @YOUR-ORG/sdlc-agents-maintainers
-
-/agents/00-orchestration/           @YOUR-ORG/sdlc-delivery-leads
-/agents/01-discovery-design/        @YOUR-ORG/sdlc-architecture
-/agents/02-code-development/        @YOUR-ORG/sdlc-engineering
-/agents/03-review-optimization/     @YOUR-ORG/sdlc-engineering
-/agents/04-testing-security/        @YOUR-ORG/sdlc-quality-security
-/agents/05-release/                 @YOUR-ORG/sdlc-delivery-leads
-
-/toolkits/code-quality/             @YOUR-ORG/sdlc-engineering
-/toolkits/security-compliance/      @YOUR-ORG/sdlc-quality-security
-/toolkits/test-intelligence/        @YOUR-ORG/sdlc-quality-security
-/toolkits/architecture-api/         @YOUR-ORG/sdlc-architecture
-/toolkits/salesforce/               @YOUR-ORG/sdlc-salesforce
-/toolkits/delivery-governance/      @YOUR-ORG/sdlc-delivery-leads
-
-/shared/python/                     @YOUR-ORG/sdlc-agents-maintainers @YOUR-ORG/sdlc-quality-security
-/shared/standards-packs/            @YOUR-ORG/sdlc-standards
-/cli/                               @YOUR-ORG/sdlc-agents-maintainers
-/catalogue_frontend/                @YOUR-ORG/sdlc-agents-maintainers
-/.github/                           @YOUR-ORG/sdlc-agents-maintainers
+# Single owner for now. When the repository moves to an organisation, split ownership by team per
+# phase folder and kit, and require two approvals for script paths with a branch ruleset (docs/governance.md).
+*  @ayushmancolab1-ux

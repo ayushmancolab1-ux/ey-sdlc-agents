@@ -19,25 +19,23 @@
 
 ## Install
 
-Replace `YOUR-ORG` with the GitHub organisation that hosts this repository.
-
 **CLI** (Node 18 or later; it uses your existing git credentials, so private repositories work):
 ```bash
-npx github:YOUR-ORG/ey-sdlc-agents init
-npx github:YOUR-ORG/ey-sdlc-agents add ey-code-review ey-test-case-generation --tool claude-code,github-copilot
-npx github:YOUR-ORG/ey-sdlc-agents add bundle:sdlc-testing-security --tool codex
+npx github:ayushmancolab1-ux/ey-sdlc-agents init
+npx github:ayushmancolab1-ux/ey-sdlc-agents add ey-code-review ey-test-case-generation --tool claude-code,github-copilot
+npx github:ayushmancolab1-ux/ey-sdlc-agents add bundle:sdlc-testing-security --tool codex
 ```
 
 **Claude Code plugin marketplace:**
 ```text
-/plugin marketplace add YOUR-ORG/ey-sdlc-agents
+/plugin marketplace add ayushmancolab1-ux/ey-sdlc-agents
 /plugin install sdlc-review-optimization@ey-sdlc-agents
 ```
 
 **Standard ecosystem CLIs:**
 ```bash
-gh skill install YOUR-ORG/ey-sdlc-agents ey-code-review
-npx skills add YOUR-ORG/ey-sdlc-agents --skill ey-code-review -a claude-code
+gh skill install ayushmancolab1-ux/ey-sdlc-agents ey-code-review
+npx skills add ayushmancolab1-ux/ey-sdlc-agents --skill ey-code-review -a claude-code
 ```
 
 **Website:** pick your coding agent, tick the agents you want, then download a zip that is already laid out for that tool, or copy the install command.

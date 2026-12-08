@@ -3,16 +3,16 @@
 A zero-dependency Node (18 or later) CLI that installs EY SDLC agent skills into the folders each coding agent reads. Run it straight from GitHub with your existing git credentials:
 
 ```bash
-npx github:YOUR-ORG/ey-sdlc-agents init --yes
-npx github:YOUR-ORG/ey-sdlc-agents add ey-code-review ey-test-case-generation --tool claude-code,github-copilot
-npx github:YOUR-ORG/ey-sdlc-agents add bundle:sdlc-testing-security --tool codex
-npx github:YOUR-ORG/ey-sdlc-agents list --catalog toolkit
-npx github:YOUR-ORG/ey-sdlc-agents update
-npx github:YOUR-ORG/ey-sdlc-agents doctor
-npx github:YOUR-ORG/ey-sdlc-agents bundle bundle:salesforce-delivery-pack --tool agentforce-vibes --out sf.zip
+npx github:ayushmancolab1-ux/ey-sdlc-agents init --yes
+npx github:ayushmancolab1-ux/ey-sdlc-agents add ey-code-review ey-test-case-generation --tool claude-code,github-copilot
+npx github:ayushmancolab1-ux/ey-sdlc-agents add bundle:sdlc-testing-security --tool codex
+npx github:ayushmancolab1-ux/ey-sdlc-agents list --catalog toolkit
+npx github:ayushmancolab1-ux/ey-sdlc-agents update
+npx github:ayushmancolab1-ux/ey-sdlc-agents doctor
+npx github:ayushmancolab1-ux/ey-sdlc-agents bundle bundle:salesforce-delivery-pack --tool agentforce-vibes --out sf.zip
 ```
 
-To pin a version, use `npx github:YOUR-ORG/ey-sdlc-agents#v2026.12.1 …`. Alternatively, pass `--ref <tag>`, which makes a sparse clone into `~/.cache/ey-agents`.
+To pin a version, use `npx github:ayushmancolab1-ux/ey-sdlc-agents#v2026.12.1 …`. Alternatively, pass `--ref <tag>`, which makes a sparse clone into `~/.cache/ey-agents`.
 
 | Tool id | Project folder | Global folder (`--global`) |
 |---|---|---|

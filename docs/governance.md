@@ -1,7 +1,7 @@
 # Governance
 
 ## Ownership and review
-- `.github/CODEOWNERS` assigns an owning team per phase folder, per kit and for the shared tooling. The team names are placeholders: replace them with real GitHub teams before enabling branch protection.
+- `.github/CODEOWNERS` names the repository owner. When the repository moves to an organisation, assign an owning team per phase folder, per kit and for the shared tooling.
 - **Two approvals for scripts.** Changes under `toolkits/**/scripts/` and `shared/python/` execute on developers' machines, so they need two approving reviews. CODEOWNERS cannot express "two approvals for these paths", so enforce it with a branch ruleset on `main`:
   - Require a pull request, 2 approvals, review from Code Owners, and dismissal of stale approvals.
   - Require the `ci` status checks (all matrix jobs and `build, drift, plugins and site`).
