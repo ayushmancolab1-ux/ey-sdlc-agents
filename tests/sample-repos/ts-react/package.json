@@ -1,0 +1,9 @@
+{
+  "name": "ts-react-sample",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.tsx",
+  "scripts": { "test": "vitest run", "build": "tsc -p ." },
+  "dependencies": { "react": "18.2.0", "react-dom": "18.2.0", "lodash": "4.17.20" },
+  "devDependencies": { "typescript": "5.3.3", "vitest": "1.2.0" }
+}

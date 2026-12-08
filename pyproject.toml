@@ -14,7 +14,7 @@ addopts = "-q"
 
 [tool.coverage.run]
 branch = true
-omit = ["*/tests/*", "*/_ey_*.py"]
+omit = ["*/tests/*", "*/scripts/_ey_*.py", "*/skills/*", "*/plugins/*"]
 
 [tool.ruff]
 line-length = 120
