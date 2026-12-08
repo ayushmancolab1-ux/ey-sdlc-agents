@@ -1,0 +1,372 @@
+{
+  "tool": "ey-code-health-scan",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "files": 7,
+    "functions": 11,
+    "avg_cc": 5.09,
+    "max_cc": 21,
+    "code_lines": 95,
+    "duplicated_lines": 14,
+    "duplication_pct": 14.74,
+    "clone_groups": 1,
+    "hotspots": [
+      {
+        "name": "price",
+        "file": "app/calc.py",
+        "line": 4,
+        "cc": 21,
+        "length": 30,
+        "churn": 1,
+        "score": 630
+      },
+      {
+        "name": "tier",
+        "file": "src/Billing.java",
+        "line": 5,
+        "cc": 12,
+        "length": 24,
+        "churn": 1,
+        "score": 288
+      },
+      {
+        "name": "sumEven",
+        "file": "src/Billing.java",
+        "line": 30,
+        "cc": 3,
+        "length": 11,
+        "churn": 1,
+        "score": 33
+      },
+      {
+        "name": "sumOdd",
+        "file": "src/Ledger.java",
+        "line": 4,
+        "cc": 3,
+        "length": 11,
+        "churn": 1,
+        "score": 33
+      },
+      {
+        "name": "Run",
+        "file": "cs/Program.cs",
+        "line": 4,
+        "cc": 4,
+        "length": 6,
+        "churn": 1,
+        "score": 24
+      },
+      {
+        "name": "Handle",
+        "file": "svc/main.go",
+        "line": 5,
+        "cc": 3,
+        "length": 7,
+        "churn": 1,
+        "score": 21
+      },
+      {
+        "name": "load",
+        "file": "web/util.ts",
+        "line": 6,
+        "cc": 2,
+        "length": 8,
+        "churn": 1,
+        "score": 16
+      },
+      {
+        "name": "AccountTrigger",
+        "file": "force-app/AccountTrigger.trigger",
+        "line": 1,
+        "cc": 3,
+        "length": 5,
+        "churn": 1,
+        "score": 15
+      },
+      {
+        "name": "pick",
+        "file": "web/util.ts",
+        "line": 1,
+        "cc": 3,
+        "length": 4,
+        "churn": 1,
+        "score": 12
+      },
+      {
+        "name": "simple",
+        "file": "app/calc.py",
+        "line": 36,
+        "cc": 1,
+        "length": 2,
+        "churn": 1,
+        "score": 2
+      }
+    ],
+    "churn_source": "none",
+    "engine": "builtin",
+    "by_language": {
+      "apex": 1,
+      "csharp": 1,
+      "go": 1,
+      "java": 2,
+      "python": 1,
+      "typescript": 1
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 1,
+      "low": 1,
+      "info": 0
+    },
+    "thresholds": {
+      "cc_warn": 10,
+      "cc_high": 20,
+      "function_lines": 60,
+      "file_lines": 500,
+      "min_dup_lines": 6
+    }
+  },
+  "findings": [
+    {
+      "id": "EY-CH-001:app/calc.py:4:price",
+      "rule": "EY-CH-001",
+      "severity": "high",
+      "message": "price has cyclomatic complexity 21 (threshold 10)",
+      "file": "app/calc.py",
+      "line": 4,
+      "end_line": 33,
+      "recommendation": "Split the function: extract branches into named helpers or use a lookup table.",
+      "confidence": "high",
+      "symbol": "price",
+      "value": 21
+    },
+    {
+      "id": "EY-CH-001:src/Billing.java:5:tier",
+      "rule": "EY-CH-001",
+      "severity": "medium",
+      "message": "tier has cyclomatic complexity 12 (threshold 10)",
+      "file": "src/Billing.java",
+      "line": 5,
+      "end_line": 28,
+      "recommendation": "Split the function: extract branches into named helpers or use a lookup table.",
+      "confidence": "high",
+      "symbol": "tier",
+      "value": 12
+    },
+    {
+      "id": "EY-CH-004:src/Billing.java:31",
+      "rule": "EY-CH-004",
+      "severity": "low",
+      "message": "7 duplicated lines, also at src/Ledger.java:5",
+      "file": "src/Billing.java",
+      "line": 31,
+      "end_line": 39,
+      "recommendation": "Extract the shared logic into one function or module.",
+      "confidence": "medium",
+      "occurrences": [
+        {
+          "file": "src/Billing.java",
+          "line": 31,
+          "end_line": 39
+        },
+        {
+          "file": "src/Ledger.java",
+          "line": 5,
+          "end_line": 13
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "files": [
+      {
+        "file": "app/calc.py",
+        "language": "python",
+        "lines": 37,
+        "code_lines": 33,
+        "functions": 2,
+        "max_cc": 21
+      },
+      {
+        "file": "cs/Program.cs",
+        "language": "csharp",
+        "lines": 10,
+        "code_lines": 6,
+        "functions": 1,
+        "max_cc": 4
+      },
+      {
+        "file": "force-app/AccountTrigger.trigger",
+        "language": "apex",
+        "lines": 5,
+        "code_lines": 3,
+        "functions": 1,
+        "max_cc": 3
+      },
+      {
+        "file": "src/Billing.java",
+        "language": "java",
+        "lines": 41,
+        "code_lines": 27,
+        "functions": 2,
+        "max_cc": 12
+      },
+      {
+        "file": "src/Ledger.java",
+        "language": "java",
+        "lines": 15,
+        "code_lines": 10,
+        "functions": 1,
+        "max_cc": 3
+      },
+      {
+        "file": "svc/main.go",
+        "language": "go",
+        "lines": 11,
+        "code_lines": 7,
+        "functions": 2,
+        "max_cc": 3
+      },
+      {
+        "file": "web/util.ts",
+        "language": "typescript",
+        "lines": 13,
+        "code_lines": 9,
+        "functions": 2,
+        "max_cc": 3
+      }
+    ],
+    "clone_groups": [
+      {
+        "lines": 7,
+        "occurrences": [
+          {
+            "file": "src/Billing.java",
+            "line": 31,
+            "end_line": 39
+          },
+          {
+            "file": "src/Ledger.java",
+            "line": 5,
+            "end_line": 13
+          }
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "price",
+        "file": "app/calc.py",
+        "line": 4,
+        "end_line": 33,
+        "cc": 21,
+        "length": 30,
+        "churn": 1,
+        "score": 630
+      },
+      {
+        "name": "tier",
+        "file": "src/Billing.java",
+        "line": 5,
+        "end_line": 28,
+        "cc": 12,
+        "length": 24,
+        "churn": 1,
+        "score": 288
+      },
+      {
+        "name": "sumEven",
+        "file": "src/Billing.java",
+        "line": 30,
+        "end_line": 40,
+        "cc": 3,
+        "length": 11,
+        "churn": 1,
+        "score": 33
+      },
+      {
+        "name": "sumOdd",
+        "file": "src/Ledger.java",
+        "line": 4,
+        "end_line": 14,
+        "cc": 3,
+        "length": 11,
+        "churn": 1,
+        "score": 33
+      },
+      {
+        "name": "Run",
+        "file": "cs/Program.cs",
+        "line": 4,
+        "end_line": 9,
+        "cc": 4,
+        "length": 6,
+        "churn": 1,
+        "score": 24
+      },
+      {
+        "name": "Handle",
+        "file": "svc/main.go",
+        "line": 5,
+        "end_line": 11,
+        "cc": 3,
+        "length": 7,
+        "churn": 1,
+        "score": 21
+      },
+      {
+        "name": "load",
+        "file": "web/util.ts",
+        "line": 6,
+        "end_line": 13,
+        "cc": 2,
+        "length": 8,
+        "churn": 1,
+        "score": 16
+      },
+      {
+        "name": "AccountTrigger",
+        "file": "force-app/AccountTrigger.trigger",
+        "line": 1,
+        "end_line": 5,
+        "cc": 3,
+        "length": 5,
+        "churn": 1,
+        "score": 15
+      },
+      {
+        "name": "pick",
+        "file": "web/util.ts",
+        "line": 1,
+        "end_line": 4,
+        "cc": 3,
+        "length": 4,
+        "churn": 1,
+        "score": 12
+      },
+      {
+        "name": "simple",
+        "file": "app/calc.py",
+        "line": 36,
+        "end_line": 37,
+        "cc": 1,
+        "length": 2,
+        "churn": 1,
+        "score": 2
+      },
+      {
+        "name": "(anonymous)",
+        "file": "svc/main.go",
+        "line": 9,
+        "end_line": 9,
+        "cc": 1,
+        "length": 1,
+        "churn": 1,
+        "score": 1
+      }
+    ]
+  }
+}

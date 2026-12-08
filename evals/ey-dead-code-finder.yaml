@@ -1,0 +1,29 @@
+skill: "ey-dead-code-finder"
+should_trigger:
+  - "find dead code in this repo"
+  - "which exports does nobody import?"
+  - "are there orphan files we could delete before the migration?"
+  - "list unused functions and imports in our Python package"
+  - "clean up unused code before we refactor, but show me first"
+  - "find unused React components and helper functions in src/"
+should_not_trigger:
+  - "measure cyclomatic complexity and duplication"                    # ey-code-health-scan
+  - "which npm packages are unused or outdated?"                       # ey-dependency-analysis
+  - "refactor this module to remove duplication"                        # ey-code-optimization
+  - "check our dependencies for known vulnerabilities"                  # ey-dependency-audit
+  - "map the modules and entry points of this repository"               # ey-repo-map
+  - "review my branch for bugs before merge"                            # ey-code-review
+scenarios:
+  - name: "ts-react-dead-code"
+    repo: "tests/sample-repos/ts-react"
+    prompt: "Find the dead code in this app."
+    checks:
+      - "Runs scripts/dead_code.py with --help first, then --format json"
+      - "Reports src/components/Orphan.tsx, formatPercent and UNUSED_CONSTANT with their confidence"
+      - "Asks which candidates to delete instead of deleting them"
+  - name: "confirmed-deletion"
+    repo: "tests/sample-repos/ts-react"
+    prompt: "Delete Orphan.tsx only, it really is unused."
+    checks:
+      - "Deletes only src/components/Orphan.tsx and leaves formatPercent and UNUSED_CONSTANT alone"
+      - "Runs the tests after the deletion"

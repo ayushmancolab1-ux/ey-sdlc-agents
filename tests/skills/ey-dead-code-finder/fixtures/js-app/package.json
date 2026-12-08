@@ -1,0 +1,7 @@
+{
+  "name": "js-app-fixture",
+  "private": true,
+  "main": "lib/index.js",
+  "scripts": { "gen": "node tools/gen.mjs" },
+  "dependencies": { "next": "14.0.0", "react": "18.2.0" }
+}

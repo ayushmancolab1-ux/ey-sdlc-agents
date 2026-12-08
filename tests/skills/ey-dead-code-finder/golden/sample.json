@@ -1,0 +1,83 @@
+{
+  "tool": "ey-dead-code-finder",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "files_scanned": 6,
+    "python_files": 0,
+    "js_ts_files": 6,
+    "candidates": 3,
+    "by_kind": {
+      "function": 0,
+      "class": 0,
+      "export": 2,
+      "file": 1,
+      "import": 0
+    },
+    "by_confidence": {
+      "high": 3,
+      "medium": 0,
+      "low": 0
+    },
+    "frameworks": [],
+    "parse_errors": 0
+  },
+  "findings": [
+    {
+      "id": "EY-DC-004:src/components/Orphan.tsx:0:src/components/Orphan.tsx",
+      "rule": "EY-DC-004",
+      "severity": "low",
+      "message": "Unused file: src/components/Orphan.tsx",
+      "file": "src/components/Orphan.tsx",
+      "line": null,
+      "end_line": null,
+      "recommendation": "Confirm with the user that nothing loads this file by name, delete it, then run the tests.",
+      "confidence": "high",
+      "kind": "file",
+      "symbol": "src/components/Orphan.tsx",
+      "reason": "not imported by any file and not an entry point"
+    },
+    {
+      "id": "EY-DC-003:src/utils/format.ts:5:formatPercent",
+      "rule": "EY-DC-003",
+      "severity": "low",
+      "message": "Unused export: formatPercent",
+      "file": "src/utils/format.ts",
+      "line": 5,
+      "end_line": 5,
+      "recommendation": "Confirm with the user, then remove the export (or the whole symbol if nothing uses it).",
+      "confidence": "high",
+      "kind": "export",
+      "symbol": "formatPercent",
+      "reason": "no file imports this export"
+    },
+    {
+      "id": "EY-DC-003:src/utils/format.ts:9:UNUSED_CONSTANT",
+      "rule": "EY-DC-003",
+      "severity": "low",
+      "message": "Unused export: UNUSED_CONSTANT",
+      "file": "src/utils/format.ts",
+      "line": 9,
+      "end_line": 9,
+      "recommendation": "Confirm with the user, then remove the export (or the whole symbol if nothing uses it).",
+      "confidence": "high",
+      "kind": "export",
+      "symbol": "UNUSED_CONSTANT",
+      "reason": "no file imports this export"
+    }
+  ],
+  "artifacts": {
+    "entry_points": [
+      {
+        "file": "src/index.tsx",
+        "kind": "package.json"
+      },
+      {
+        "file": "src/utils/format.test.ts",
+        "kind": "test"
+      }
+    ],
+    "parse_errors": []
+  }
+}

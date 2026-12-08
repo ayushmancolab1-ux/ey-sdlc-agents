@@ -1,0 +1,29 @@
+skill: "ey-code-health-scan"
+should_trigger:
+  - "how complex is this codebase? give me cyclomatic complexity per function"
+  - "find duplicated code blocks across the repo"
+  - "where are our technical-debt hotspots? rank them"
+  - "give me a maintainability baseline before we start refactoring"
+  - "which functions are too long or too complex in src/?"
+  - "run code metrics on this Java and TypeScript project and tell me what to fix first"
+should_not_trigger:
+  - "scan the repo for hardcoded passwords and API keys"              # ey-secrets-scan
+  - "find unused exports and orphan files we can delete"               # ey-dead-code-finder
+  - "refactor OrderService.decide to reduce its complexity"            # ey-code-optimization
+  - "review this pull request for bugs"                                 # ey-code-review
+  - "our checkout API is slow, find the bottleneck"                     # ey-performance-optimization
+  - "check our Apex classes for governor-limit risks"                   # ey-apex-static-scan
+scenarios:
+  - name: "complexity-baseline"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "Where is the most complex code in this repo?"
+    checks:
+      - "Runs scripts/code_health.py with --help first, then --format json"
+      - "Names OrderService.decide as the top hotspot with its complexity"
+      - "Suggests a concrete refactoring without changing code"
+  - name: "duplication-window"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "Do we have copy-pasted code? Check blocks of 5 lines or more."
+    checks:
+      - "Runs the script with --min-dup-lines 5"
+      - "Reports the duplicated totals loop in OrderService with both locations"
