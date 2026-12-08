@@ -1,0 +1,36 @@
+# Copy to azure-pipelines.yml
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: ["*"]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  buildConfiguration: Release
+
+steps:
+  - checkout: self
+  - task: UseDotNet@2
+    inputs:
+      packageType: sdk
+      version: 8.0.x
+  - script: dotnet restore
+    displayName: Restore
+  - script: dotnet format --verify-no-changes --no-restore
+    displayName: Format and style check
+  - script: dotnet build --no-restore --configuration $(buildConfiguration)
+    displayName: Build (analyzers, warnings as errors)
+  - task: DotNetCoreCLI@2
+    displayName: Test with coverage
+    inputs:
+      command: test
+      arguments: --no-build --configuration $(buildConfiguration) --collect:"XPlat Code Coverage"
+      publishTestResults: true
+  - task: PublishCodeCoverageResults@2
+    condition: succeededOrFailed()
+    inputs:
+      summaryFileLocation: $(Agent.TempDirectory)/**/coverage.cobertura.xml

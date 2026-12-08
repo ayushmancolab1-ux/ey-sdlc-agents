@@ -1,0 +1,1141 @@
+{
+  "schema_version": 1,
+  "release": "2026.12.1",
+  "prefix": "ey-",
+  "brand": {
+    "org_name": "EY",
+    "product": "SDLC Agent Launchpad",
+    "toolkits_name": "Agent Accelerator Toolkits",
+    "logo": "ey-logo.png"
+  },
+  "repo": {
+    "github": "YOUR-ORG/ey-sdlc-agents",
+    "default_branch": "main"
+  },
+  "license": "Proprietary. See LICENSE in the source repository.",
+  "tools": [
+    {
+      "id": "claude-code",
+      "label": "Claude Code",
+      "icon": "claude-code.svg",
+      "invoke": "/{name}",
+      "project": ".claude/skills",
+      "global": "~/.claude/skills",
+      "reads_project": [],
+      "reads_global": []
+    },
+    {
+      "id": "github-copilot",
+      "label": "GitHub Copilot",
+      "icon": "github-copilot.svg",
+      "invoke": "/{name}",
+      "project": ".github/skills",
+      "global": "~/.copilot/skills",
+      "reads_project": [
+        ".claude/skills",
+        ".agents/skills"
+      ],
+      "reads_global": [
+        "~/.agents/skills"
+      ]
+    },
+    {
+      "id": "codex",
+      "label": "OpenAI Codex",
+      "icon": "codex.svg",
+      "invoke": "${name}",
+      "project": ".agents/skills",
+      "global": "~/.agents/skills",
+      "reads_project": [],
+      "reads_global": []
+    },
+    {
+      "id": "antigravity",
+      "label": "Google Antigravity",
+      "icon": "antigravity.svg",
+      "invoke": "",
+      "project": ".agents/skills",
+      "global": "~/.gemini/config/skills",
+      "reads_project": [],
+      "reads_global": []
+    },
+    {
+      "id": "agentforce-vibes",
+      "label": "Agentforce Vibes",
+      "icon": "agentforce-vibes.svg",
+      "invoke": "",
+      "project": ".vibes/skills",
+      "global": "",
+      "reads_project": [],
+      "reads_global": []
+    }
+  ],
+  "phases": [
+    {
+      "id": "00-orchestration",
+      "title": "Orchestration",
+      "short": "ORCHESTRATION",
+      "outcome": "Predictable delivery with a human approval at every gate"
+    },
+    {
+      "id": "01-discovery-design",
+      "title": "Discovery & Design",
+      "short": "DISCOVERY & DESIGN",
+      "outcome": "Clear, testable requirements and approved designs before build starts"
+    },
+    {
+      "id": "02-code-development",
+      "title": "Code Development",
+      "short": "CODE DEVELOPMENT",
+      "outcome": "Faster, consistent builds with reusable UI, APIs and standards-aligned code"
+    },
+    {
+      "id": "03-review-optimization",
+      "title": "Code Review & Optimization",
+      "short": "CODE REVIEW",
+      "outcome": "Higher code quality requiring less rework, improved performance and maintainability"
+    },
+    {
+      "id": "04-testing-security",
+      "title": "Testing & Security",
+      "short": "TESTING & SECURITY",
+      "outcome": "Faster, safer releases with earlier defect detection and reduced manual testing"
+    },
+    {
+      "id": "05-release",
+      "title": "Release",
+      "short": "RELEASE",
+      "outcome": "Confident, reversible releases backed by complete gate evidence"
+    }
+  ],
+  "kits": [
+    {
+      "id": "code-quality",
+      "title": "Code Quality",
+      "icon": "scan-search",
+      "explainer": "Deterministic metrics for complexity, duplication and dead code."
+    },
+    {
+      "id": "security-compliance",
+      "title": "Security & Compliance",
+      "icon": "shield-check",
+      "explainer": "Secrets, vulnerable dependencies and SBOMs, with SARIF output."
+    },
+    {
+      "id": "test-intelligence",
+      "title": "Test Intelligence",
+      "icon": "flask-conical",
+      "explainer": "Coverage gaps, test impact selection and flaky test detection."
+    },
+    {
+      "id": "architecture-api",
+      "title": "Architecture & API",
+      "icon": "network",
+      "explainer": "Repository maps and OpenAPI lint and breaking-change diffs."
+    },
+    {
+      "id": "salesforce",
+      "title": "Salesforce",
+      "icon": "cloud",
+      "explainer": "Apex and LWC scanning, metadata inventory and check-only validation."
+    },
+    {
+      "id": "delivery-governance",
+      "title": "Delivery & Governance",
+      "icon": "scroll-text",
+      "explainer": "Release notes and requirements traceability for gate evidence."
+    }
+  ],
+  "bundles": [
+    {
+      "id": "sdlc-full-journey",
+      "title": "Full SDLC Journey",
+      "description": "All 19 Launchpad agents, from discovery to release, with gated orchestration.",
+      "skills": [
+        "ey-sdlc-orchestrator",
+        "ey-requirements-analyst",
+        "ey-solution-architect",
+        "ey-technical-design",
+        "ey-project-scaffolder",
+        "ey-code-generation",
+        "ey-ui-development",
+        "ey-api-development",
+        "ey-coding-standards",
+        "ey-code-review",
+        "ey-code-optimization",
+        "ey-performance-optimization",
+        "ey-dependency-analysis",
+        "ey-test-case-generation",
+        "ey-test-execution",
+        "ey-defect-resolution",
+        "ey-security-testing",
+        "ey-release-readiness",
+        "ey-salesforce-deployment"
+      ],
+      "suggests": []
+    },
+    {
+      "id": "sdlc-discovery-design",
+      "title": "Discovery & Design",
+      "description": "Requirements, architecture, technical design and scaffolding agents.",
+      "skills": [
+        "ey-requirements-analyst",
+        "ey-solution-architect",
+        "ey-technical-design",
+        "ey-project-scaffolder"
+      ],
+      "suggests": [
+        "architecture-api"
+      ]
+    },
+    {
+      "id": "sdlc-code-development",
+      "title": "Code Development",
+      "description": "Code, UI, API and coding-standards agents.",
+      "skills": [
+        "ey-code-generation",
+        "ey-ui-development",
+        "ey-api-development",
+        "ey-coding-standards"
+      ],
+      "suggests": [
+        "architecture-api"
+      ]
+    },
+    {
+      "id": "sdlc-review-optimization",
+      "title": "Code Review & Optimization",
+      "description": "Review, refactoring, performance and dependency-impact agents.",
+      "skills": [
+        "ey-code-review",
+        "ey-code-optimization",
+        "ey-performance-optimization",
+        "ey-dependency-analysis"
+      ],
+      "suggests": [
+        "code-quality",
+        "architecture-api"
+      ]
+    },
+    {
+      "id": "sdlc-testing-security",
+      "title": "Testing & Security",
+      "description": "Test generation, execution, defect resolution and security testing agents.",
+      "skills": [
+        "ey-test-case-generation",
+        "ey-test-execution",
+        "ey-defect-resolution",
+        "ey-security-testing"
+      ],
+      "suggests": [
+        "security-compliance",
+        "test-intelligence"
+      ]
+    },
+    {
+      "id": "sdlc-release",
+      "title": "Release",
+      "description": "Release readiness and Salesforce deployment agents.",
+      "skills": [
+        "ey-release-readiness",
+        "ey-salesforce-deployment"
+      ],
+      "suggests": [
+        "delivery-governance"
+      ]
+    },
+    {
+      "id": "salesforce-delivery-pack",
+      "title": "Salesforce Delivery Pack",
+      "description": "Salesforce deployment, scanning, inventory and validation, plus security and test generation.",
+      "skills": [
+        "ey-test-case-generation",
+        "ey-security-testing",
+        "ey-salesforce-deployment",
+        "ey-apex-static-scan",
+        "ey-sf-metadata-inventory",
+        "ey-sf-deploy-validate"
+      ],
+      "suggests": []
+    },
+    {
+      "id": "toolkit-code-quality",
+      "title": "Code Quality Toolkit",
+      "description": "Code health scan and dead code finder.",
+      "skills": [
+        "ey-code-health-scan",
+        "ey-dead-code-finder"
+      ],
+      "suggests": []
+    },
+    {
+      "id": "toolkit-security-compliance",
+      "title": "Security & Compliance Toolkit",
+      "description": "Secrets scan, dependency audit and SBOM generator.",
+      "skills": [
+        "ey-secrets-scan",
+        "ey-dependency-audit",
+        "ey-sbom-generate"
+      ],
+      "suggests": []
+    },
+    {
+      "id": "toolkit-test-intelligence",
+      "title": "Test Intelligence Toolkit",
+      "description": "Coverage gaps, test impact selection and flaky test detection.",
+      "skills": [
+        "ey-coverage-gap-report",
+        "ey-test-impact-select",
+        "ey-flaky-test-detector"
+      ],
+      "suggests": []
+    },
+    {
+      "id": "toolkit-architecture-api",
+      "title": "Architecture & API Toolkit",
+      "description": "Repository map and OpenAPI lint and diff.",
+      "skills": [
+        "ey-repo-map",
+        "ey-openapi-diff"
+      ],
+      "suggests": []
+    },
+    {
+      "id": "toolkit-salesforce",
+      "title": "Salesforce Toolkit",
+      "description": "Apex static scan, metadata inventory and deploy validation.",
+      "skills": [
+        "ey-apex-static-scan",
+        "ey-sf-metadata-inventory",
+        "ey-sf-deploy-validate"
+      ],
+      "suggests": []
+    },
+    {
+      "id": "toolkit-delivery-governance",
+      "title": "Delivery & Governance Toolkit",
+      "description": "Release notes and traceability matrix.",
+      "skills": [
+        "ey-release-notes",
+        "ey-traceability-matrix"
+      ],
+      "suggests": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "ey-sdlc-orchestrator",
+      "display": "SDLC Orchestrator",
+      "card": "Runs the end-to-end delivery journey with a human approval at every gate.",
+      "catalog": "launchpad",
+      "phase": "00-orchestration",
+      "order": 1,
+      "icon": "route",
+      "version": "1.0.0",
+      "description": "Orchestrates an end-to-end, gated software delivery journey (Discovery → Story gate → Design and Architecture → Design gate → Build → Code review → Automated tests → Code gate → QA → Release gate → Release) by calling the right EY SDLC skills in order and recording progress in docs/sdlc/JOURNEY.md. Use when the user asks to take a feature from idea to release, run the SDLC, \"start the delivery journey\", resume a journey, or check which gate a feature is at. Not for a single task such as only writing tests or only reviewing code (use the specific ey- skill).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/journey-template.md",
+        "references/gate-checklists.md"
+      ],
+      "size": 16611,
+      "sha256": "4357abf168847c2a5d259bb817a32122f3f7a1fe7d8b559c3337a95823371150",
+      "source": "agents/00-orchestration/ey-sdlc-orchestrator"
+    },
+    {
+      "name": "ey-requirements-analyst",
+      "display": "Requirements & Story Agent",
+      "card": "Turns briefs and BRDs into clear epics, user stories and acceptance criteria.",
+      "catalog": "launchpad",
+      "phase": "01-discovery-design",
+      "order": 1,
+      "icon": "clipboard-list",
+      "version": "1.0.0",
+      "description": "Turns business briefs, BRDs, meeting notes or feature ideas into epics and INVEST user stories with Gherkin acceptance criteria, non-functional requirements, assumptions and open questions. It asks targeted clarifying questions before writing. Use when the user asks to write user stories, refine requirements, create acceptance criteria, break a feature into stories, or prepare for the story gate. Not for architecture or technical design (use ey-solution-architect or ey-technical-design).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/jira-import.csv",
+        "assets/story-template.md",
+        "references/gherkin-guide.md",
+        "references/invest-checklist.md"
+      ],
+      "size": 17368,
+      "sha256": "fc1a903f386bfd5c2deae1d4524a3342e1cc83ed61e236d9e2ad8905c71fbad7",
+      "source": "agents/01-discovery-design/ey-requirements-analyst"
+    },
+    {
+      "name": "ey-solution-architect",
+      "display": "Solution Architecture Agent",
+      "card": "Shapes the target architecture, records decisions and maps non-functional needs.",
+      "catalog": "launchpad",
+      "phase": "01-discovery-design",
+      "order": 2,
+      "icon": "blocks",
+      "version": "1.0.0",
+      "description": "Produces solution architecture for a feature or system: C4 context and container diagrams in Mermaid, architecture decision records (ADRs), technology choices aligned to the project profile, integration patterns, NFR-to-design mapping and risks. Use when the user asks to design the architecture, choose between technologies, write an ADR, draw a system or container diagram, or prepare for the design gate. Not for class-level or API-level design (use ey-technical-design).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/architecture-overview.md",
+        "references/adr-madr-template.md",
+        "references/c4-mermaid-guide.md",
+        "references/integration-patterns.md"
+      ],
+      "size": 23350,
+      "sha256": "45b5b5c3c8cb3a0936feef4501b018196b97cce6f8c60b92fee40ced86f8670e",
+      "source": "agents/01-discovery-design/ey-solution-architect"
+    },
+    {
+      "name": "ey-technical-design",
+      "display": "Technical Design Agent",
+      "card": "Details components, data models and API contracts ready for build.",
+      "catalog": "launchpad",
+      "phase": "01-discovery-design",
+      "order": 3,
+      "icon": "drafting-compass",
+      "version": "1.0.0",
+      "description": "Creates the technical design for approved stories: component and module breakdown, data model (Mermaid ER diagram plus migration notes), API contract drafts in OpenAPI 3.1, sequence diagrams, error handling, security controls and a test strategy outline. Use when the user asks for a low-level design, technical spec, data model, API contract, or sequence diagram, or to get a feature ready to build. Not for high-level architecture choices (use ey-solution-architect) or writing the code (use ey-code-generation).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/design-template.md",
+        "assets/openapi-skeleton.yaml",
+        "references/design-checklist.md"
+      ],
+      "size": 24156,
+      "sha256": "abc0beada1003c5e66b7450b5d4756a0c5d5a45824a1c3dd052272f4f1fb4959",
+      "source": "agents/01-discovery-design/ey-technical-design"
+    },
+    {
+      "name": "ey-project-scaffolder",
+      "display": "Project Scaffolding Agent",
+      "card": "Sets up a new repo or module with the approved structure, tooling and CI.",
+      "catalog": "launchpad",
+      "phase": "01-discovery-design",
+      "order": 4,
+      "icon": "folder-tree",
+      "version": "1.0.0",
+      "description": "Scaffolds or aligns a repository or module to the approved project structure for its tech stack: folder layout, linters and formatters, pre-commit hooks, test setup, CI pipeline template, README and .ey-agents profile. Use when the user asks to bootstrap a project, set up a new service or module, add linting, formatting or CI, or align a repo to standards. Not for writing feature code (use ey-code-generation).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/stacks/angular/.editorconfig",
+        "assets/stacks/angular/.prettierrc.json",
+        "assets/stacks/angular/README.md",
+        "assets/stacks/angular/ci-azure-devops.yml",
+        "assets/stacks/angular/ci-github-actions.yml",
+        "assets/stacks/angular/eslint.config.mjs",
+        "assets/stacks/dotnet/.editorconfig",
+        "assets/stacks/dotnet/Directory.Build.props",
+        "assets/stacks/dotnet/README.md",
+        "assets/stacks/dotnet/ci-azure-devops.yml",
+        "assets/stacks/dotnet/ci-github-actions.yml",
+        "assets/stacks/java-spring/.editorconfig",
+        "assets/stacks/java-spring/README.md",
+        "assets/stacks/java-spring/checkstyle.xml",
+        "assets/stacks/java-spring/ci-azure-devops.yml",
+        "assets/stacks/java-spring/ci-github-actions.yml",
+        "assets/stacks/node-ts/.editorconfig",
+        "assets/stacks/node-ts/.prettierrc.json",
+        "assets/stacks/node-ts/README.md",
+        "assets/stacks/node-ts/ci-azure-devops.yml",
+        "assets/stacks/node-ts/ci-github-actions.yml",
+        "assets/stacks/node-ts/eslint.config.mjs",
+        "assets/stacks/python/.editorconfig",
+        "assets/stacks/python/.pre-commit-config.yaml",
+        "assets/stacks/python/.ruff_cache/.gitignore",
+        "assets/stacks/python/.ruff_cache/CACHEDIR.TAG",
+        "assets/stacks/python/README.md",
+        "assets/stacks/python/ci-azure-devops.yml",
+        "assets/stacks/python/ci-github-actions.yml",
+        "assets/stacks/python/ruff.toml",
+        "assets/stacks/react/.editorconfig",
+        "assets/stacks/react/.prettierrc.json",
+        "assets/stacks/react/README.md",
+        "assets/stacks/react/ci-azure-devops.yml",
+        "assets/stacks/react/ci-github-actions.yml",
+        "assets/stacks/react/eslint.config.mjs",
+        "assets/stacks/salesforce-dx/.editorconfig",
+        "assets/stacks/salesforce-dx/.eslintrc.json",
+        "assets/stacks/salesforce-dx/.forceignore",
+        "assets/stacks/salesforce-dx/.prettierrc.json",
+        "assets/stacks/salesforce-dx/README.md",
+        "assets/stacks/salesforce-dx/ci-azure-devops.yml",
+        "assets/stacks/salesforce-dx/ci-github-actions.yml",
+        "assets/stacks/salesforce-dx/pmd-ruleset.xml",
+        "references/scaffold-checklist.md"
+      ],
+      "size": 54136,
+      "sha256": "3f8311f3e3a865cae9171d37fcfaaef074e6167a203ca3056d1aa67b2149d0a1",
+      "source": "agents/01-discovery-design/ey-project-scaffolder"
+    },
+    {
+      "name": "ey-code-generation",
+      "display": "Code Generation Agent",
+      "card": "Generates application code from specifications and approved patterns.",
+      "catalog": "launchpad",
+      "phase": "02-code-development",
+      "order": 1,
+      "icon": "code",
+      "version": "1.0.0",
+      "description": "Implements application and business logic from an approved story, technical design or spec, using the project's tech stack, approved patterns and coding standards from the project profile. Generates the code together with its unit tests. Use when the user asks to implement a story, build a feature, write a class, service or module from a spec, or turn a design into code. Not for UI components and screens (use ey-ui-development) or API endpoints and integrations (use ey-api-development).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/change-summary.md",
+        "references/approved-patterns.md",
+        "references/implementation-checklist.md"
+      ],
+      "size": 22694,
+      "sha256": "fccf4a17dd8ca6703ab561f645b2d05b0ecb33bd115982747c37ebb8600c2f55",
+      "source": "agents/02-code-development/ey-code-generation"
+    },
+    {
+      "name": "ey-ui-development",
+      "display": "UI Development Agent",
+      "card": "Builds reusable UI components, screens and frontend logic.",
+      "catalog": "launchpad",
+      "phase": "02-code-development",
+      "order": 2,
+      "icon": "layers",
+      "version": "1.0.0",
+      "description": "Builds reusable, accessible UI components, screens and frontend logic in the project's UI framework (React, Angular, Vue or Salesforce Lightning Web Components) following the design system, state-management and accessibility (WCAG 2.2 AA) conventions. Use when the user asks to build a screen, page, form or component, convert a mockup or Figma design to code, or add frontend behaviour. Not for backend APIs (use ey-api-development).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/component-test-template.md",
+        "references/accessibility-wcag22.md",
+        "references/component-checklist.md",
+        "references/lwc-guidelines.md"
+      ],
+      "size": 33985,
+      "sha256": "bd392eec41c746e740d267808f450df6eda9a77490034601561668ff627dc6f2",
+      "source": "agents/02-code-development/ey-ui-development"
+    },
+    {
+      "name": "ey-api-development",
+      "display": "API Development Agent",
+      "card": "Generates APIs, backend services and integration logic.",
+      "catalog": "launchpad",
+      "phase": "02-code-development",
+      "order": 3,
+      "icon": "refresh-cw",
+      "version": "1.0.0",
+      "description": "Generates REST or GraphQL APIs, backend services and integration logic (connectors, messaging, Salesforce Apex REST or callouts) from an OpenAPI contract or technical design, including validation, error model, auth, idempotency, pagination, logging and tests. Use when the user asks to create an endpoint, implement an API contract, build a backend service, or integrate with an external system. Not for frontend work (use ey-ui-development) or general business logic without an API surface (use ey-code-generation).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/openapi-skeleton.yaml",
+        "references/api-guidelines.md",
+        "references/integration-resilience.md"
+      ],
+      "size": 40155,
+      "sha256": "2fdb7d6b9905f20bd6f652c83526a01493ac3cfc54d8b4d8ad958467957a6766",
+      "source": "agents/02-code-development/ey-api-development"
+    },
+    {
+      "name": "ey-coding-standards",
+      "display": "Coding Standards Agent",
+      "card": "Applies HCL conventions, templates and reusable components.",
+      "catalog": "launchpad",
+      "phase": "02-code-development",
+      "order": 4,
+      "icon": "list-checks",
+      "version": "1.0.0",
+      "description": "Applies and checks HCL coding conventions, project templates and reusable components on existing or new code: naming, structure, comments and documentation, error handling, logging, formatting and banned patterns, using the standards packs selected in the project profile. Use when the user asks to apply coding standards, make code compliant with HCL guidelines, check conventions, or generate code from an approved template. Not for finding functional defects (use ey-code-review).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/standards-report.md",
+        "references/how-to-apply-packs.md",
+        "references/packs/dotnet.md",
+        "references/packs/hcl-general.md",
+        "references/packs/java-spring.md",
+        "references/packs/javascript-typescript.md",
+        "references/packs/python.md",
+        "references/packs/salesforce-apex-lwc.md",
+        "references/packs/security-owasp.md"
+      ],
+      "size": 114216,
+      "sha256": "3d75b64668d1fea7d770757550bc4cc5dda1e9c02d3f3754da8dbef8413c47b3",
+      "source": "agents/02-code-development/ey-coding-standards"
+    },
+    {
+      "name": "ey-code-review",
+      "display": "Code Review Agent",
+      "card": "Flags defects, inconsistencies and standards violations.",
+      "catalog": "launchpad",
+      "phase": "03-review-optimization",
+      "order": 1,
+      "icon": "search",
+      "version": "1.0.0",
+      "description": "Reviews code changes (a branch diff, pull request or set of files) for functional defects, logic errors, inconsistencies, missing tests, security smells and coding-standard violations, and produces a severity-rated review report with file and line references and suggested fixes. Use when the user asks to review code, a PR, a diff or a branch, do a code review before merge, or prepare the code gate. Not for refactoring or applying fixes (use ey-code-optimization or ey-defect-resolution).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/review-report.md",
+        "references/review-checklist.md",
+        "references/severity-guide.md"
+      ],
+      "size": 10191,
+      "sha256": "10fdf4fbe489e71ef45957313894323e00a286489a9cb19e00cef884ae9e0a64",
+      "source": "agents/03-review-optimization/ey-code-review"
+    },
+    {
+      "name": "ey-code-optimization",
+      "display": "Code Optimization Agent",
+      "card": "Refactors duplication and improves code maintainability.",
+      "catalog": "launchpad",
+      "phase": "03-review-optimization",
+      "order": 2,
+      "icon": "wand",
+      "version": "1.0.0",
+      "description": "Refactors code to remove duplication, reduce complexity and improve maintainability (extract method or class, simplify conditionals, apply SOLID, remove dead code) while preserving behaviour, verified by running tests before and after. Use when the user asks to refactor, clean up, reduce technical debt, remove duplication, simplify complex code, or improve maintainability. Not for speed or resource problems (use ey-performance-optimization).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/refactor-report.md",
+        "references/hotspot-ranking.md",
+        "references/refactoring-catalog.md"
+      ],
+      "size": 20567,
+      "sha256": "4e75c268eada1febab0d8efdfc9623ec46786cab69d04ce62c70839b19486e7b",
+      "source": "agents/03-review-optimization/ey-code-optimization"
+    },
+    {
+      "name": "ey-performance-optimization",
+      "display": "Performance Optimization Agent",
+      "card": "Identifies bottlenecks in logic, queries and resource use.",
+      "catalog": "launchpad",
+      "phase": "03-review-optimization",
+      "order": 3,
+      "icon": "gauge",
+      "version": "1.0.0",
+      "description": "Identifies and fixes performance bottlenecks in application logic, database queries (N+1, missing indexes, unbounded queries), memory and CPU use, I/O and caching, and Salesforce governor limits, using measurement first and before/after evidence. Use when the user reports slowness, high latency, timeouts, memory growth, slow queries, governor-limit errors, or asks to optimise performance. Not for general readability refactoring (use ey-code-optimization).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/perf-report.md",
+        "references/profiling-by-stack.md",
+        "references/query-antipatterns.md",
+        "references/salesforce-governor-limits.md"
+      ],
+      "size": 27899,
+      "sha256": "469244354ee23a48a111ff5787d52d4224547c8df9f7e5cd68c5da3836779874",
+      "source": "agents/03-review-optimization/ey-performance-optimization"
+    },
+    {
+      "name": "ey-dependency-analysis",
+      "display": "Dependency Analysis Agent",
+      "card": "Maps dependencies and assesses change impact.",
+      "catalog": "launchpad",
+      "phase": "03-review-optimization",
+      "order": 4,
+      "icon": "share-2",
+      "version": "1.0.0",
+      "description": "Maps internal module dependencies and external libraries, then assesses the impact of a change: which modules, services, consumers, tests and deployments are affected, plus circular dependencies and layering violations. Use when the user asks what a change affects, for impact analysis, a dependency graph, module coupling, or before upgrading a library or changing a shared component. Not for vulnerability scanning of libraries (use ey-security-testing or the ey-dependency-audit toolkit).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/impact-report.md",
+        "references/impact-analysis-method.md"
+      ],
+      "size": 18004,
+      "sha256": "fce70d1620cf7a7763a908593cfe70925d450d812c8d6d874ff9637f6694b91c",
+      "source": "agents/03-review-optimization/ey-dependency-analysis"
+    },
+    {
+      "name": "ey-test-case-generation",
+      "display": "Test Case Generation Agent",
+      "card": "Creates unit, integration and functional test cases.",
+      "catalog": "launchpad",
+      "phase": "04-testing-security",
+      "order": 1,
+      "icon": "clipboard-check",
+      "version": "1.0.0",
+      "description": "Creates unit, integration and functional test cases from code and acceptance criteria in the project's test frameworks (JUnit 5, pytest, Jest or Vitest, NUnit or xUnit, Playwright, Apex test classes), covering happy paths, edge cases, negative cases and boundaries, with meaningful assertions and traceability tags to story IDs. Use when the user asks to write tests, add unit tests, increase coverage, create test cases from acceptance criteria, or write Gherkin or functional tests. Not for running tests or diagnosing failures (use ey-test-execution or ey-defect-resolution).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/test-plan-template.md",
+        "references/test-design-techniques.md",
+        "references/test-patterns-by-framework.md"
+      ],
+      "size": 29676,
+      "sha256": "408fa3cf0d12d732939e621c9817bf2f3c6c1db78d7afb5763c26a2735bcfa81",
+      "source": "agents/04-testing-security/ey-test-case-generation"
+    },
+    {
+      "name": "ey-test-execution",
+      "display": "Test Execution Agent",
+      "card": "Runs automated tests and reports failures.",
+      "catalog": "launchpad",
+      "phase": "04-testing-security",
+      "order": 2,
+      "icon": "play",
+      "version": "1.0.0",
+      "description": "Runs the project's automated test suites (unit, integration, end-to-end, Apex), detecting the right commands from the project profile and build files, then reports results, failures with file and line, coverage and suspected flaky tests in a concise summary. Use when the user asks to run tests, check whether tests pass, run the test suite, get coverage, or verify a change before review. Not for writing new tests (use ey-test-case-generation) or fixing failures (use ey-defect-resolution).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/test-run-report.md",
+        "references/test-commands-by-stack.md"
+      ],
+      "size": 20317,
+      "sha256": "c2783d325655dc2e0a7d17e765ad9d544d3a9896ef213c724119faf8b2673172",
+      "source": "agents/04-testing-security/ey-test-execution"
+    },
+    {
+      "name": "ey-defect-resolution",
+      "display": "Defect Resolution Agent",
+      "card": "Diagnoses failures and proposes corrective code changes.",
+      "catalog": "launchpad",
+      "phase": "04-testing-security",
+      "order": 3,
+      "icon": "bug-off",
+      "version": "1.0.0",
+      "description": "Diagnoses failing tests, bugs, stack traces and production errors by reproducing them, isolating the root cause and proposing a minimal corrective code change with a regression test and a short root-cause note. Use when the user shares an error, exception, stack trace, failing test or bug report, or asks why something is broken or to fix a defect. Not for broad refactoring (use ey-code-optimization).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/rca-template.md",
+        "references/debugging-playbook.md"
+      ],
+      "size": 18044,
+      "sha256": "80050c9ea3a5ee42b90eb6ae142c538cab09d693862637e8bb31fb6adad4ff21",
+      "source": "agents/04-testing-security/ey-defect-resolution"
+    },
+    {
+      "name": "ey-security-testing",
+      "display": "Security Testing Agent",
+      "card": "Detects vulnerabilities and recommends secure fixes.",
+      "catalog": "launchpad",
+      "phase": "04-testing-security",
+      "order": 4,
+      "icon": "shield",
+      "version": "1.0.0",
+      "description": "Detects security vulnerabilities in the repository's code and configuration using OWASP Top 10 and ASVS checks: injection, broken access control, authentication and session flaws, crypto misuse, SSRF, insecure deserialisation, secrets, vulnerable dependencies, and Salesforce CRUD/FLS, sharing and SOQL injection. Recommends secure fixes with CWE IDs and severity. Use when the user asks for a security review, vulnerability scan, OWASP check, secure code review, or security sign-off before release. Not for penetration testing of live systems.",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/security-report.md",
+        "references/owasp-asvs-checklist.md",
+        "references/severity-rating.md"
+      ],
+      "size": 31834,
+      "sha256": "65162fa6abbc742a04a16500027796de66973085396afe074a7e1d890fa5ee6a",
+      "source": "agents/04-testing-security/ey-security-testing"
+    },
+    {
+      "name": "ey-release-readiness",
+      "display": "Release Readiness Agent",
+      "card": "Checks release gates, compiles release notes and the rollback plan.",
+      "catalog": "launchpad",
+      "phase": "05-release",
+      "order": 1,
+      "icon": "rocket",
+      "version": "1.0.0",
+      "description": "Assesses whether a release is ready by checking gate approvals, test results, coverage, open security findings, migrations and configuration, then compiles release notes, a deployment checklist and a rollback plan for the release gate. Use when the user asks if a release is ready, wants a go/no-go, release notes, a deployment checklist or rollback plan, or is preparing the release gate. Not for performing the deployment.",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/release-template.md",
+        "references/readiness-checklist.md"
+      ],
+      "size": 18297,
+      "sha256": "68625c81abb8238b40bd2af40df52e88d10edeaf8d669137c412ba10827e289c",
+      "source": "agents/05-release/ey-release-readiness"
+    },
+    {
+      "name": "ey-salesforce-deployment",
+      "display": "Salesforce Deployment Agent",
+      "card": "Validates and prepares Salesforce deployments safely across orgs.",
+      "catalog": "launchpad",
+      "phase": "05-release",
+      "order": 2,
+      "icon": "cloud-upload",
+      "version": "1.0.0",
+      "description": "Prepares and validates Salesforce DX deployments: builds package.xml manifests, checks metadata dependencies, runs check-only validation deploys with the specified Apex tests against a sandbox or scratch org, interprets deployment and test errors, and produces a deployment runbook. Use when the user works with Salesforce metadata, Apex, LWC, sf CLI deployments, sandboxes, scratch orgs, package.xml, or QA in Salesforce. Not for production deployment execution, which a human performs.",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "assets/deployment-runbook.md",
+        "references/apex-lwc-deploy-pitfalls.md",
+        "references/sf-cli-cheatsheet.md"
+      ],
+      "size": 26925,
+      "sha256": "58e3ba73ffe2aa7957680f108f2723909a00656a58a1e3272aad37eefaf1bf37",
+      "source": "agents/05-release/ey-salesforce-deployment"
+    },
+    {
+      "name": "ey-code-health-scan",
+      "display": "Code Health Scanner",
+      "card": "Measures complexity, size and duplication, then ranks maintainability hotspots.",
+      "catalog": "toolkit",
+      "kit": "code-quality",
+      "order": 1,
+      "icon": "activity",
+      "version": "1.0.0",
+      "description": "Runs a deterministic code-health scan that measures file size, function length, cyclomatic complexity and duplicated code blocks across Python, Java, JavaScript/TypeScript, C#, Go and Apex, then ranks maintainability hotspots. Use when the user asks for code metrics, complexity, duplication, technical-debt hotspots, maintainability scoring, or a baseline before refactoring. Not for security issues (use ey-secrets-scan or ey-security-testing).",
+      "requires": "Requires Python 3.10+ (standard library only). Optional: lizard (pip install lizard) for more accurate complexity in Java, JS/TS, C# and Go; git, for churn-weighted hotspots. No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/thresholds.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/code_health.py"
+      ],
+      "size": 75646,
+      "sha256": "29f0365cb02d5d40b444969fb9599ef4c1e9cf861914126c142bbcf727c80959",
+      "source": "toolkits/code-quality/ey-code-health-scan"
+    },
+    {
+      "name": "ey-dead-code-finder",
+      "display": "Dead Code Finder",
+      "card": "Finds unused functions, exports, files and imports with a confidence level.",
+      "catalog": "toolkit",
+      "kit": "code-quality",
+      "order": 2,
+      "icon": "trash-2",
+      "version": "1.0.0",
+      "description": "Finds candidate dead code (unused functions, classes, exports, files and imports) in Python and JavaScript/TypeScript projects and reports each candidate with a confidence level for human confirmation. Use when the user asks to find unused code, dead code, unused exports or orphan files, or to clean up before refactoring. Not for deleting code automatically.",
+      "requires": "Requires Python 3.10+ (standard library only). Optional: git, to honour .gitignore through git ls-files. No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/detection-rules.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/dead_code.py"
+      ],
+      "size": 83508,
+      "sha256": "889ffbd2251f54457302013026387d5be4caae83ea31c033dd9b915cecdd98cb",
+      "source": "toolkits/code-quality/ey-dead-code-finder"
+    },
+    {
+      "name": "ey-secrets-scan",
+      "display": "Secrets Scanner",
+      "card": "Finds hardcoded keys, tokens and passwords, with redacted output and SARIF.",
+      "catalog": "toolkit",
+      "kit": "security-compliance",
+      "order": 1,
+      "icon": "key-round",
+      "version": "1.0.0",
+      "description": "Scans the repository (and optionally recent git history) for hardcoded secrets such as cloud keys, tokens, private keys, connection strings, passwords and Salesforce session IDs, using pattern rules plus entropy checks, with redacted output and SARIF for code scanning. Use when the user asks to check for secrets, leaked credentials, API keys or passwords in code, or runs a pre-commit or pre-release security check. Not for dependency vulnerabilities (use ey-dependency-audit).",
+      "requires": "Requires Python 3.10+ (standard library only). Optional: git, for --history. No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/rules.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/secrets_scan.py"
+      ],
+      "size": 62233,
+      "sha256": "e6b6b35018aa12f1adc656129926273b3a8223d80dfb15f31276f512aa817e7d",
+      "source": "toolkits/security-compliance/ey-secrets-scan"
+    },
+    {
+      "name": "ey-dependency-audit",
+      "display": "Dependency Vulnerability Audit",
+      "card": "Checks third-party libraries against OSV.dev for known vulnerabilities.",
+      "catalog": "toolkit",
+      "kit": "security-compliance",
+      "order": 2,
+      "icon": "package-search",
+      "version": "1.0.0",
+      "description": "Inventories third-party dependencies from lockfiles and manifests (npm, yarn, pnpm, pip/poetry, Maven, Gradle, NuGet, Go) and checks them against the OSV.dev vulnerability database, reporting CVE/GHSA IDs, severity, affected and fixed versions, and outdated or unpinned packages. Use when the user asks for a dependency audit, vulnerable libraries, CVEs in dependencies, upgrade recommendations, or software composition analysis. Not for generating an SBOM document (use ey-sbom-generate).",
+      "requires": "Requires Python 3.10+ (standard library only). NETWORK: the only toolkit script that uses the network; it sends package names and versions (never source) to https://api.osv.dev, honouring HTTPS_PROXY. Use --offline for an inventory with no network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/osv-and-severity.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/dep_audit.py"
+      ],
+      "size": 68425,
+      "sha256": "41d677be753eb89d02f8f23f69a05ee18e5b8031e6a0e281f69ab60b3dbff894",
+      "source": "toolkits/security-compliance/ey-dependency-audit"
+    },
+    {
+      "name": "ey-sbom-generate",
+      "display": "SBOM Generator",
+      "card": "Produces a CycloneDX 1.5 bill of materials with versions and licences.",
+      "catalog": "toolkit",
+      "kit": "security-compliance",
+      "order": 3,
+      "icon": "boxes",
+      "version": "1.0.0",
+      "description": "Generates a CycloneDX 1.5 JSON software bill of materials (SBOM) from the repository's lockfiles and manifests, with package URLs (purl), versions, scopes and licences where available. Use when the user asks for an SBOM, CycloneDX, a bill of materials, a licence inventory or supply-chain compliance evidence. Not for vulnerability checks (use ey-dependency-audit).",
+      "requires": "Requires Python 3.10+ (standard library only). No network access: works fully offline and is deterministic.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/cyclonedx-notes.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/sbom.py"
+      ],
+      "size": 61140,
+      "sha256": "df453e78c53d7d0fe0feb42cd595413da52af15e977d5d9444350a9cb337f79d",
+      "source": "toolkits/security-compliance/ey-sbom-generate"
+    },
+    {
+      "name": "ey-coverage-gap-report",
+      "display": "Coverage Gap Report",
+      "card": "Finds code below the coverage threshold, including diff coverage.",
+      "catalog": "toolkit",
+      "kit": "test-intelligence",
+      "order": 1,
+      "icon": "percent",
+      "version": "1.0.0",
+      "description": "Parses test coverage reports (Cobertura XML, JaCoCo XML, LCOV, Istanbul JSON summary, Salesforce Apex coverage JSON) and reports files, classes and functions below the coverage threshold, uncovered line ranges, and diff coverage for lines changed since a base branch. Use when the user asks about coverage, untested code, coverage gaps, why coverage dropped, or what to test next. Not for running tests (use ey-test-execution).",
+      "requires": "Requires Python 3.10+ (standard library only). Optional: git, for --diff-base. Reads existing coverage reports; does not run tests. No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/formats.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/coverage_gaps.py"
+      ],
+      "size": 75039,
+      "sha256": "0accc5dda10f9f2eddbfdd8a7686b86f95fb5f2e2ca4c9409ca513b8c6f5743f",
+      "source": "toolkits/test-intelligence/ey-coverage-gap-report"
+    },
+    {
+      "name": "ey-test-impact-select",
+      "display": "Test Impact Selector",
+      "card": "Selects the tests affected by a change and prints ready-to-run commands.",
+      "catalog": "toolkit",
+      "kit": "test-intelligence",
+      "order": 2,
+      "icon": "crosshair",
+      "version": "1.0.0",
+      "description": "Selects the tests affected by a code change by mapping changed files (git diff against a base branch) to test files through naming conventions and import graphs for Python, JavaScript/TypeScript, Java and Apex, and prints ready-to-run test commands. Use when the user asks which tests to run for a change, wants faster test runs, test impact analysis, or a targeted regression scope. Not for writing tests.",
+      "requires": "Requires Python 3.10+ (standard library only) and git. Prints pytest, Jest, Vitest, Maven, Gradle and sf commands but does not run them. No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/mapping-rules.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/test_impact.py"
+      ],
+      "size": 73154,
+      "sha256": "b7b9b75250ee45bbcfe6a1af3583680faa7eab909c2f19a412c17abea8e37bf9",
+      "source": "toolkits/test-intelligence/ey-test-impact-select"
+    },
+    {
+      "name": "ey-flaky-test-detector",
+      "display": "Flaky Test Detector",
+      "card": "Spots tests that flip between pass and fail across runs.",
+      "catalog": "toolkit",
+      "kit": "test-intelligence",
+      "order": 3,
+      "icon": "shuffle",
+      "version": "1.0.0",
+      "description": "Detects flaky tests by analysing multiple JUnit-XML test result files from repeated or historical runs, reporting tests with inconsistent pass/fail outcomes, failure rates, duration variance and common failure messages. Use when the user mentions flaky, intermittent or non-deterministic tests, or CI failures that pass on retry. Not for diagnosing one specific failure (use ey-defect-resolution).",
+      "requires": "Requires Python 3.10+ (standard library only). Reads JUnit XML from any runner. Optional --rerun executes the user's own test command (no shell, timeout per run). No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/flakiness-heuristics.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/flaky_tests.py"
+      ],
+      "size": 69754,
+      "sha256": "14633e3b05fb8cfe4d0ea76a94c104b9a772fb52b59b799fc55a03935dde26e4",
+      "source": "toolkits/test-intelligence/ey-flaky-test-detector"
+    },
+    {
+      "name": "ey-repo-map",
+      "display": "Repository Map",
+      "card": "Maps structure, entry points and module dependencies for onboarding.",
+      "catalog": "toolkit",
+      "kit": "architecture-api",
+      "order": 1,
+      "icon": "map",
+      "version": "1.0.0",
+      "description": "Maps an unfamiliar repository: language breakdown, directory structure, entry points, build and test commands, frameworks detected, and an internal module dependency graph in Mermaid, written as a REPO_MAP.md onboarding draft. Use when the user is new to a codebase, asks how a repo is organised, wants an architecture overview, onboarding notes or a module dependency diagram. Not for change-impact analysis of a specific diff (use ey-dependency-analysis).",
+      "requires": "Requires Python 3.10+ (standard library only). Optional: git, to honour .gitignore exactly. No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/detection-rules.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/repo_map.py"
+      ],
+      "size": 82743,
+      "sha256": "5818430d009f8247f9dafbafa24e0815751600297d3a7599fa39e8f4a9526708",
+      "source": "toolkits/architecture-api/ey-repo-map"
+    },
+    {
+      "name": "ey-openapi-diff",
+      "display": "OpenAPI Lint & Breaking-Change Diff",
+      "card": "Lints OpenAPI specs and flags breaking changes between versions.",
+      "catalog": "toolkit",
+      "kit": "architecture-api",
+      "order": 2,
+      "icon": "git-compare",
+      "version": "1.0.0",
+      "description": "Lints OpenAPI 3.x specifications for quality issues (missing operationIds, descriptions, schemas, security schemes, inconsistent naming) and compares two spec versions to classify changes as breaking or non-breaking (removed paths or methods, new required parameters, type changes, removed response codes or fields). Use when the user asks to validate an OpenAPI or Swagger spec, check API breaking changes, compare API versions, or review an API contract. Not for generating the API implementation (use ey-api-development).",
+      "requires": "Requires Python 3.10+ (standard library only). Optional: PyYAML, for YAML specs (JSON works without it). No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/lint-and-diff-rules.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/openapi_diff.py"
+      ],
+      "size": 76410,
+      "sha256": "15691afe9f04f54767a48a06859fc0803d3f466af6b2acecd631439f71fd2dc4",
+      "source": "toolkits/architecture-api/ey-openapi-diff"
+    },
+    {
+      "name": "ey-apex-static-scan",
+      "display": "Apex & LWC Static Scan",
+      "card": "Flags governor-limit, sharing and injection risks in Apex and LWC.",
+      "catalog": "toolkit",
+      "kit": "salesforce",
+      "order": 1,
+      "icon": "scan-line",
+      "version": "1.0.0",
+      "description": "Scans Salesforce Apex, triggers and Lightning Web Components for security and governor-limit risks: SOQL or DML inside loops, hardcoded record IDs, missing sharing declarations, SOQL injection, missing CRUD/FLS enforcement, test classes without assertions or using SeeAllData, and unsafe LWC DOM usage. Uses Salesforce Code Analyzer when available and built-in rules otherwise. Use when the user asks to scan Apex, review Salesforce code quality or security, check governor limits, or run PMD on Apex. Not for deploying metadata (use ey-sf-deploy-validate).",
+      "requires": "Requires Python 3.10+ (standard library only). Optional: the sf CLI with the code-analyzer plugin (Salesforce Code Analyzer v5); without it the built-in rules run. No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/apex-rules.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/apex_scan.py"
+      ],
+      "size": 71806,
+      "sha256": "50de5efc70cd3b2aa797727a9a8c07e8224ebadd773d8b1067cff6bc301edb32",
+      "source": "toolkits/salesforce/ey-apex-static-scan"
+    },
+    {
+      "name": "ey-sf-metadata-inventory",
+      "display": "Salesforce Metadata Inventory",
+      "card": "Inventories DX metadata and generates package.xml manifests.",
+      "catalog": "toolkit",
+      "kit": "salesforce",
+      "order": 2,
+      "icon": "list-tree",
+      "version": "1.0.0",
+      "description": "Inventories a Salesforce DX project (sfdx-project.json and source-format metadata): counts by metadata type, Apex class-to-test and trigger mapping, LWC component dependencies, custom objects and fields, API-version consistency, and generates package.xml manifests for selected or changed components. Use when the user asks what is in a Salesforce project, needs a package.xml, wants changed metadata since a branch, or checks Apex test mapping. Not for running deployments.",
+      "requires": "Requires Python 3.10+ (standard library only). Optional: git, for --changed-since. Pure file parsing: no sf CLI, no org access, no network.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/metadata-types.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/sf_inventory.py"
+      ],
+      "size": 73725,
+      "sha256": "313e3c7792fbf1e8be16b68744d8ad68b0d605247283ba222136ea55596414b0",
+      "source": "toolkits/salesforce/ey-sf-metadata-inventory"
+    },
+    {
+      "name": "ey-sf-deploy-validate",
+      "display": "Salesforce Deploy Validator",
+      "card": "Runs check-only deploys to a sandbox and summarises errors and coverage.",
+      "catalog": "toolkit",
+      "kit": "salesforce",
+      "order": 3,
+      "icon": "cloud-cog",
+      "version": "1.0.0",
+      "description": "Runs a check-only (validation) deployment of Salesforce DX metadata to a sandbox or scratch org with the sf CLI, runs the specified Apex tests, and reports component errors, test failures and code coverage in a readable summary. It never performs a real deployment. Use when the user asks to validate a Salesforce deployment, check-only deploy, test a package.xml against an org, or run QA validation in a sandbox. Not for production releases.",
+      "requires": "Requires Python 3.10+ (standard library only) and the Salesforce sf CLI, already authorised to the target org. Connects to that org through sf only; no other network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/validate-output.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/sf_validate.py"
+      ],
+      "size": 68221,
+      "sha256": "41f7e6bf2497f2487dadf3652958d32e88a2359880b4040d6b67f61b49389801",
+      "source": "toolkits/salesforce/ey-sf-deploy-validate"
+    },
+    {
+      "name": "ey-release-notes",
+      "display": "Release Notes Generator",
+      "card": "Turns conventional commits into grouped release notes and changelogs.",
+      "catalog": "toolkit",
+      "kit": "delivery-governance",
+      "order": 1,
+      "icon": "scroll-text",
+      "version": "1.0.0",
+      "description": "Generates release notes and changelog sections from git history between two tags or refs, grouping Conventional Commits into features, fixes, performance, breaking changes and others, linking issue keys, and listing contributors. Use when the user asks for release notes, a changelog, what changed since the last release, or a version summary. Not for the release go/no-go assessment (use ey-release-readiness).",
+      "requires": "Requires Python 3.10+ (standard library only) and git. No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/conventional-commits.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/release_notes.py"
+      ],
+      "size": 61739,
+      "sha256": "56a42fbe939fe2e27fff55f1ad56aa5c023b57cd682eba9361e7bed7196b7a88",
+      "source": "toolkits/delivery-governance/ey-release-notes"
+    },
+    {
+      "name": "ey-traceability-matrix",
+      "display": "Requirements Traceability Matrix",
+      "card": "Links stories to commits and tests as audit and gate evidence.",
+      "catalog": "toolkit",
+      "kit": "delivery-governance",
+      "order": 2,
+      "icon": "link",
+      "version": "1.0.0",
+      "description": "Builds a requirements traceability matrix linking story or requirement IDs to commits, changed files and tests (via tags, annotations or comments), and flags stories without tests and tests without stories, as CSV and Markdown for audit and gate evidence. Use when the user asks for traceability, an RTM, audit evidence, which stories are tested, or coverage of requirements by tests. Not for code coverage percentages (use ey-coverage-gap-report).",
+      "requires": "Requires Python 3.10+ (standard library only) and git (commit links are skipped outside a git repository). No network access.",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/id-conventions.md",
+        "scripts/_ey_common.py",
+        "scripts/_ey_parsers.py",
+        "scripts/trace_matrix.py"
+      ],
+      "size": 66817,
+      "sha256": "b112186b54c20e9e47f9e5c5d61447c748debe2fbc5a3151b1c1ed3fa88470a2",
+      "source": "toolkits/delivery-governance/ey-traceability-matrix"
+    }
+  ],
+  "templates": {
+    "profile": "# .ey-agents/profile.yaml: project profile read by every EY SDLC agent.\n# Commit this file. Field reference: docs/project-profile.md in the ey-sdlc-agents repo.\nproject: { name: \"\", domain: \"\" }\nstack:\n  languages: []            # e.g. [java, typescript]; drives pack selection, test frameworks, linters\n  frameworks: []           # e.g. [spring-boot, angular]\n  datastores: []           # e.g. [postgresql]\n  platform: []             # e.g. [azure], [salesforce], [aws], [gcp]\n  salesforce: { api_version: \"62.0\", default_org_alias: \"\" }   # only used when platform includes salesforce\nstandards:\n  packs: [hcl-general, security-owasp]\n  overrides: .ey-agents/standards/project-rules.md\ntesting: { unit: \"\", frontend: \"\", e2e: \"\", coverage_threshold: 80 }\ngates:\n  enabled: [story, design, code, release]\n  approvers: []            # names or roles shown in gate prompts\npaths: { src: src, tests: tests, docs: docs/sdlc, reports: .ey-agents/reports }\nintegrations: { issue_key_pattern: \"[A-Z]+-\\\\d+\" }\n",
+    "bundle_readme": "EY SDLC Agent Launchpad: skill bundle for {{tool_label}}\n=========================================================\n\nUnzip this file at the ROOT of your repository. It contains:\n\n  {{dir}}/<skill>/       one folder per skill (SKILL.md + references/assets/scripts)\n  .ey-agents/profile.template.yaml\n                         project profile template. If you do not already have\n                         .ey-agents/profile.yaml, rename this file to profile.yaml and fill it in.\n                         (It is shipped as a template so unzipping never overwrites your profile.)\n\nSkills included ({{count}}):\n{{skills}}\n\nHow to use\n  {{invoke_help}}\n  Toolkit skills (scripts/ folder) need Python 3.10+ on PATH (python3, or py -3 on Windows).\n\nHow to update or remove\n  npx github:{{repo}} update            # compares with .ey-agents/lock.json, asks before overwriting\n  npx github:{{repo}} remove <skill> --tool {{tool_id}}\n  Or download a fresh bundle from the Launchpad site and unzip it again.\n\nInternal use only. See LICENSE in the source repository.\n"
+  }
+}

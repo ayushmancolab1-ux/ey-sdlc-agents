@@ -1,0 +1,39 @@
+# Copy to .github/workflows/ci.yml. Static checks and LWC unit tests only: no org login, no deploy.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run prettier:verify
+      - name: Lint LWC and Aura
+        run: npm run lint
+      - name: LWC unit tests with coverage
+        run: npm run test:unit:coverage
+      - name: Install Salesforce CLI and Code Analyzer
+        run: |
+          npm install --global @salesforce/cli
+          sf plugins install code-analyzer
+      - name: Apex static analysis
+        run: sf code-analyzer run --target force-app --rule-selector Recommended --severity-threshold 2 --view table
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/

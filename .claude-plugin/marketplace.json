@@ -1,0 +1,103 @@
+{
+  "name": "ey-sdlc-agents",
+  "owner": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "description": "SDLC Agent Launchpad and Agent Accelerator Toolkits: SDLC agents packaged as Agent Skills.",
+  "metadata": {
+    "version": "2026.12.1"
+  },
+  "plugins": [
+    {
+      "name": "sdlc-full-journey",
+      "source": "./plugins/sdlc-full-journey",
+      "description": "All 19 Launchpad agents, from discovery to release, with gated orchestration.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "sdlc-discovery-design",
+      "source": "./plugins/sdlc-discovery-design",
+      "description": "Requirements, architecture, technical design and scaffolding agents.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "sdlc-code-development",
+      "source": "./plugins/sdlc-code-development",
+      "description": "Code, UI, API and coding-standards agents.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "sdlc-review-optimization",
+      "source": "./plugins/sdlc-review-optimization",
+      "description": "Review, refactoring, performance and dependency-impact agents.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "sdlc-testing-security",
+      "source": "./plugins/sdlc-testing-security",
+      "description": "Test generation, execution, defect resolution and security testing agents.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "sdlc-release",
+      "source": "./plugins/sdlc-release",
+      "description": "Release readiness and Salesforce deployment agents.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "salesforce-delivery-pack",
+      "source": "./plugins/salesforce-delivery-pack",
+      "description": "Salesforce deployment, scanning, inventory and validation, plus security and test generation.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "toolkit-code-quality",
+      "source": "./plugins/toolkit-code-quality",
+      "description": "Code health scan and dead code finder.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "toolkit-security-compliance",
+      "source": "./plugins/toolkit-security-compliance",
+      "description": "Secrets scan, dependency audit and SBOM generator.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "toolkit-test-intelligence",
+      "source": "./plugins/toolkit-test-intelligence",
+      "description": "Coverage gaps, test impact selection and flaky test detection.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "toolkit-architecture-api",
+      "source": "./plugins/toolkit-architecture-api",
+      "description": "Repository map and OpenAPI lint and diff.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "toolkit-salesforce",
+      "source": "./plugins/toolkit-salesforce",
+      "description": "Apex static scan, metadata inventory and deploy validation.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "toolkit-delivery-governance",
+      "source": "./plugins/toolkit-delivery-governance",
+      "description": "Release notes and traceability matrix.",
+      "version": "2026.12.1",
+      "category": "development"
+    }
+  ]
+}

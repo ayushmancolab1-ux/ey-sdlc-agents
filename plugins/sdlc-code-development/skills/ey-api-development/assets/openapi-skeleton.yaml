@@ -1,0 +1,321 @@
+# OpenAPI 3.1 skeleton following references/api-guidelines.md.
+# Replace <placeholders>, rename the "items" resource, and delete operations you don't need.
+# Save as docs/sdlc/design/<feature-slug>.openapi.yaml (or the repo's existing contract path).
+openapi: 3.1.0
+info:
+  title: <Service name> API
+  version: 1.0.0
+  description: >-
+    <What this API does and who calls it.>
+servers:
+  - url: /v1
+    description: Relative base path; environments are configured per deployment.
+tags:
+  - name: items
+    description: <Resource description>
+security:
+  - bearerAuth: []
+
+paths:
+  /items:
+    get:
+      operationId: listItems
+      summary: List items
+      tags: [items]
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+        - name: status
+          in: query
+          description: Filter by status.
+          schema:
+            $ref: "#/components/schemas/ItemStatus"
+        - name: sort
+          in: query
+          description: Comma-separated fields; prefix with - for descending. Allowed fields are createdAt and name.
+          schema:
+            type: string
+            example: "-createdAt"
+      responses:
+        "200":
+          description: A page of items.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemPage"
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "500": { $ref: "#/components/responses/InternalError" }
+    post:
+      operationId: createItem
+      summary: Create an item
+      tags: [items]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ItemCreate"
+            example:
+              name: Starter plan
+              price: { amount: "49.00", currency: EUR }
+      responses:
+        "201":
+          description: Created.
+          headers:
+            Location:
+              description: URL of the new item.
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/UnprocessableContent" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "500": { $ref: "#/components/responses/InternalError" }
+
+  /items/{itemId}:
+    parameters:
+      - $ref: "#/components/parameters/ItemId"
+    get:
+      operationId: getItem
+      summary: Get an item
+      tags: [items]
+      responses:
+        "200":
+          description: The item.
+          headers:
+            ETag:
+              description: Version tag for optimistic concurrency.
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/InternalError" }
+    patch:
+      operationId: updateItem
+      summary: Update part of an item
+      tags: [items]
+      parameters:
+        - name: If-Match
+          in: header
+          required: true
+          description: ETag from the last read; the update fails with 412 if the item changed.
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: "#/components/schemas/ItemUpdate"
+      responses:
+        "200":
+          description: Updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "412": { $ref: "#/components/responses/PreconditionFailed" }
+        "422": { $ref: "#/components/responses/UnprocessableContent" }
+        "500": { $ref: "#/components/responses/InternalError" }
+    delete:
+      operationId: deleteItem
+      summary: Delete an item
+      tags: [items]
+      responses:
+        "204":
+          description: Deleted.
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/InternalError" }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: OAuth 2.0 access token issued by the platform identity provider.
+
+  parameters:
+    ItemId:
+      name: itemId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    Limit:
+      name: limit
+      in: query
+      description: Page size (default 20, maximum 100).
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    Cursor:
+      name: cursor
+      in: query
+      description: Opaque cursor from page.nextCursor of the previous response.
+      schema: { type: string, maxLength: 512 }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Client-generated UUID. Repeating a request with the same key and body returns the original response.
+      schema: { type: string, format: uuid }
+
+  schemas:
+    ItemStatus:
+      type: string
+      enum: [DRAFT, ACTIVE, RETIRED]
+    Money:
+      type: object
+      required: [amount, currency]
+      additionalProperties: false
+      properties:
+        amount:
+          type: string
+          pattern: "^-?[0-9]+([.][0-9]{1,4})?$"
+          description: Decimal amount as a string to avoid floating-point errors.
+        currency:
+          type: string
+          pattern: "^[A-Z]{3}$"
+          description: ISO 4217 currency code.
+    Item:
+      type: object
+      required: [id, name, status, price, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid, readOnly: true }
+        name: { type: string, minLength: 1, maxLength: 120 }
+        status: { $ref: "#/components/schemas/ItemStatus" }
+        price: { $ref: "#/components/schemas/Money" }
+        createdAt: { type: string, format: date-time, readOnly: true }
+        updatedAt: { type: string, format: date-time, readOnly: true }
+    ItemCreate:
+      type: object
+      required: [name, price]
+      additionalProperties: false
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        price: { $ref: "#/components/schemas/Money" }
+    ItemUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        status: { $ref: "#/components/schemas/ItemStatus" }
+        price: { $ref: "#/components/schemas/Money" }
+    ItemPage:
+      type: object
+      required: [data, page]
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Item" }
+        page:
+          type: object
+          required: [limit]
+          properties:
+            limit: { type: integer }
+            nextCursor:
+              type: string
+              description: Absent on the last page.
+    Problem:
+      type: object
+      description: RFC 9457 problem details.
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri-reference, example: "urn:problem-type:validation-failed" }
+        title: { type: string }
+        status: { type: integer, minimum: 400, maximum: 599 }
+        detail: { type: string }
+        instance: { type: string, format: uri-reference }
+        traceId: { type: string, description: Correlation ID for support and log lookup. }
+        errors:
+          type: array
+          description: Field-level validation errors.
+          items:
+            type: object
+            required: [pointer, detail]
+            properties:
+              pointer: { type: string, description: JSON Pointer (RFC 6901) to the invalid field. }
+              code: { type: string }
+              detail: { type: string }
+
+  responses:
+    BadRequest:
+      description: Malformed request or invalid parameters.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Unauthorized:
+      description: Missing or invalid credentials.
+      headers:
+        WWW-Authenticate:
+          schema: { type: string }
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Forbidden:
+      description: The caller may not perform this action on this resource.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    NotFound:
+      description: The resource does not exist or is not visible to the caller.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Conflict:
+      description: State conflict, duplicate, or Idempotency-Key reused with a different body.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    PreconditionFailed:
+      description: The If-Match ETag does not match the current version.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    UnprocessableContent:
+      description: The request is well formed but fails business validation.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+          example:
+            type: "urn:problem-type:validation-failed"
+            title: Request validation failed
+            status: 422
+            detail: 1 field is invalid.
+            traceId: "0123456789abcdef0123456789abcdef"
+            errors:
+              - pointer: /price/amount
+                code: must_be_positive
+                detail: Amount must be greater than 0.
+    TooManyRequests:
+      description: Rate limit exceeded.
+      headers:
+        Retry-After:
+          description: Seconds to wait before retrying.
+          schema: { type: integer }
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    InternalError:
+      description: Unexpected server error. The body never contains internal details.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }

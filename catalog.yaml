@@ -3,6 +3,7 @@
 # Written in the YAML subset parsed by shared/python/_ey_common.py (no anchors, tags or aliases).
 
 prefix: ey-
+release: "2026.12.1"         # repo release (tags vYYYY.MM.N); also the Claude plugin version
 brand:
   org_name: "EY"
   product: "SDLC Agent Launchpad"
@@ -13,12 +14,48 @@ repo:
   default_branch: main
 license: "Proprietary. See LICENSE in the source repository."
 
-tools:   # drives the site picker, CLI targets and zip layouts
-  - { id: claude-code,      label: "Claude Code",        icon: claude-code.svg,      invoke: "/{name}" }
-  - { id: github-copilot,   label: "GitHub Copilot",     icon: github-copilot.svg,   invoke: "/{name}" }
-  - { id: codex,            label: "OpenAI Codex",       icon: codex.svg,            invoke: "${name}" }
-  - { id: antigravity,      label: "Google Antigravity", icon: antigravity.svg,      invoke: "" }
-  - { id: agentforce-vibes, label: "Agentforce Vibes",   icon: agentforce-vibes.svg, invoke: "" }
+tools:   # drives the site picker, CLI targets (cli/src/targets.js reads cli/catalog.json) and zip layouts
+  # project/global: where skills are written. reads: other folders this tool also discovers (used for dedupe).
+  - id: claude-code
+    label: "Claude Code"
+    icon: claude-code.svg
+    invoke: "/{name}"
+    project: ".claude/skills"
+    global: "~/.claude/skills"
+    reads_project: []
+    reads_global: []
+  - id: github-copilot
+    label: "GitHub Copilot"
+    icon: github-copilot.svg
+    invoke: "/{name}"
+    project: ".github/skills"
+    global: "~/.copilot/skills"
+    reads_project: [".claude/skills", ".agents/skills"]
+    reads_global: ["~/.agents/skills"]
+  - id: codex
+    label: "OpenAI Codex"
+    icon: codex.svg
+    invoke: "${name}"
+    project: ".agents/skills"
+    global: "~/.agents/skills"
+    reads_project: []
+    reads_global: []
+  - id: antigravity
+    label: "Google Antigravity"
+    icon: antigravity.svg
+    invoke: ""
+    project: ".agents/skills"
+    global: "~/.gemini/config/skills"
+    reads_project: []
+    reads_global: []
+  - id: agentforce-vibes
+    label: "Agentforce Vibes"
+    icon: agentforce-vibes.svg
+    invoke: ""
+    project: ".vibes/skills"
+    global: ""                 # v1: project scope only (no documented global path)
+    reads_project: []
+    reads_global: []
 
 phases:
   - id: "00-orchestration"

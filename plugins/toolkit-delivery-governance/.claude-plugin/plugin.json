@@ -1,0 +1,14 @@
+{
+  "name": "toolkit-delivery-governance",
+  "version": "2026.12.1",
+  "description": "Release notes and traceability matrix.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

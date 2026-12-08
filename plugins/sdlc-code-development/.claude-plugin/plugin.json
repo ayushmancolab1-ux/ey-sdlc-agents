@@ -1,0 +1,14 @@
+{
+  "name": "sdlc-code-development",
+  "version": "2026.12.1",
+  "description": "Code, UI, API and coding-standards agents.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

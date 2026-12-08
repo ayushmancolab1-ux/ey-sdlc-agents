@@ -1,0 +1,30 @@
+# ruff lint + format config. Keep target-version in step with requires-python.
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[lint]
+select = [
+  "E", "W",  # pycodestyle
+  "F",       # pyflakes
+  "I",       # import sorting
+  "N",       # pep8 naming
+  "UP",      # pyupgrade
+  "B",       # bugbear
+  "S",       # bandit security checks
+  "SIM",     # simplifications
+  "PT",      # pytest style
+  "C90",     # mccabe complexity
+  "RUF",     # ruff-specific
+]
+ignore = ["E501"]  # line length is the formatter's job
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert is how pytest works
+
+[format]
+quote-style = "double"
+docstring-code-format = true

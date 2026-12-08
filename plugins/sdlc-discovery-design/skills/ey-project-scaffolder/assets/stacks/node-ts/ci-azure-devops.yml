@@ -1,0 +1,35 @@
+# Copy to azure-pipelines.yml. Expects the package.json scripts listed in this stack's README.
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: ["*"]
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+  - task: NodeTool@0
+    inputs:
+      versionSpec: 20.x
+  - script: npm ci
+    displayName: Install (locked)
+  - script: npm run format:check
+    displayName: Format check
+  - script: npm run lint
+    displayName: Lint
+  - script: npm run test:ci
+    displayName: Test with coverage
+  - script: npm run build
+    displayName: Build
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: "**/junit*.xml"
+  - task: PublishCodeCoverageResults@2
+    condition: succeededOrFailed()
+    inputs:
+      summaryFileLocation: coverage/**/cobertura-coverage.xml

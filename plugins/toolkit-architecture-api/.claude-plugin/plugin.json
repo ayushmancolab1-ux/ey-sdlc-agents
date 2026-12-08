@@ -1,0 +1,14 @@
+{
+  "name": "toolkit-architecture-api",
+  "version": "2026.12.1",
+  "description": "Repository map and OpenAPI lint and diff.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

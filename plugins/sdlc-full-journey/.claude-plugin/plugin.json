@@ -1,0 +1,14 @@
+{
+  "name": "sdlc-full-journey",
+  "version": "2026.12.1",
+  "description": "All 19 Launchpad agents, from discovery to release, with gated orchestration.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

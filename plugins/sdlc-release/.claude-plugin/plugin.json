@@ -1,0 +1,14 @@
+{
+  "name": "sdlc-release",
+  "version": "2026.12.1",
+  "description": "Release readiness and Salesforce deployment agents.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

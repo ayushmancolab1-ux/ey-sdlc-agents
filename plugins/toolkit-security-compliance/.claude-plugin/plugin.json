@@ -1,0 +1,14 @@
+{
+  "name": "toolkit-security-compliance",
+  "version": "2026.12.1",
+  "description": "Secrets scan, dependency audit and SBOM generator.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

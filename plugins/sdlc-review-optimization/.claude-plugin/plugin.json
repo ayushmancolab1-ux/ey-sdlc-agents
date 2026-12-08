@@ -1,0 +1,14 @@
+{
+  "name": "sdlc-review-optimization",
+  "version": "2026.12.1",
+  "description": "Review, refactoring, performance and dependency-impact agents.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

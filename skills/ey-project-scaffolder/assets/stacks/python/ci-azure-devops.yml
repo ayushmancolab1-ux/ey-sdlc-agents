@@ -1,0 +1,33 @@
+# Copy to azure-pipelines.yml
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: ["*"]
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+  - script: python -m pip install -e ".[dev]"
+    displayName: Install
+  - script: ruff format --check .
+    displayName: Format check
+  - script: ruff check .
+    displayName: Lint
+  - script: pytest --cov --cov-report=xml --cov-report=term --junitxml=junit.xml
+    displayName: Test with coverage
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: junit.xml
+  - task: PublishCodeCoverageResults@2
+    condition: succeededOrFailed()
+    inputs:
+      summaryFileLocation: coverage.xml

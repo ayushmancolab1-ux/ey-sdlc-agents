@@ -1,0 +1,14 @@
+{
+  "name": "toolkit-test-intelligence",
+  "version": "2026.12.1",
+  "description": "Coverage gaps, test impact selection and flaky test detection.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

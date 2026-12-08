@@ -1,0 +1,2 @@
+Issue Type,Issue ID,Summary,Description,Acceptance Criteria,Priority,Labels,Epic Link,Story Points,Components
+Story,STORY-001,Customer saves a card at checkout,"As a returning customer, I want to save my card at checkout, so that I can pay faster next time.","Scenario: Save card on successful payment | Given a signed-in customer with no saved cards | When they pay 25.00 with the save option ticked | Then the card is saved and shown as ending 4242",High,payments;checkout,EPIC-01,3,checkout-web

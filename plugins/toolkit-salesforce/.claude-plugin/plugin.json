@@ -1,0 +1,14 @@
+{
+  "name": "toolkit-salesforce",
+  "version": "2026.12.1",
+  "description": "Apex static scan, metadata inventory and deploy validation.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

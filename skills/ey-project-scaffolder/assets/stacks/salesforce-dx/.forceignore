@@ -1,0 +1,16 @@
+# Files and folders here are skipped by sf project deploy and retrieve.
+package.xml
+
+# LWC tooling
+**/jsconfig.json
+**/.eslintrc.json
+**/eslint.config.js
+**/__tests__/**
+**/*.test.js
+
+# Local and editor files
+**/.DS_Store
+**/*.dup
+.sf/
+.sfdx/
+.localdevserver/

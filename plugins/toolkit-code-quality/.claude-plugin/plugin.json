@@ -1,0 +1,14 @@
+{
+  "name": "toolkit-code-quality",
+  "version": "2026.12.1",
+  "description": "Code health scan and dead code finder.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}
