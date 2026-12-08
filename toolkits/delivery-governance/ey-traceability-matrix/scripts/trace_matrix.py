@@ -266,7 +266,7 @@ def main(argv: list[str] | None = None) -> int:
             out.write_text(table, encoding="utf-8")
             ey.log(args, f"wrote {out}")
         if args.save:
-            dest = root / ey.profile_get(profile, "paths.reports", ".ey-agents/reports") / TOOL
+            dest = ey.reports_dir(root, profile) / TOOL
             dest.mkdir(parents=True, exist_ok=True)
             (dest / "traceability.csv").write_text(table, encoding="utf-8")
             (dest / "traceability.md").write_text(md, encoding="utf-8")

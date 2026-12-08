@@ -705,6 +705,16 @@ def to_sarif(report: dict, rules: dict[str, str] | None = None, info_uri: str = 
             "runs": [{"tool": {"driver": driver}, "results": results}]}
 
 
+
+def reports_dir(root: Path | str | None, profile: dict | None) -> Path:
+    """<root>/<paths.reports>; refuses a profile value that points outside the repository."""
+    root_p = Path(root or ".").resolve()
+    rel = str(profile_get(profile or {}, "paths.reports", ".ey-agents/reports") or ".ey-agents/reports")
+    base = (root_p / rel).resolve()
+    if Path(rel).is_absolute() or not base.is_relative_to(root_p):
+        raise UsageError(f"paths.reports must be a folder inside the repository, got {rel!r}")
+    return base
+
 def emit(args, report: dict, md: str, sarif_rules: dict[str, str] | None = None,
          root: Path | None = None, profile: dict | None = None) -> int:
     """Write the report in the chosen format (stdout, --output, --save) and return the exit code."""
@@ -721,7 +731,7 @@ def emit(args, report: dict, md: str, sarif_rules: dict[str, str] | None = None,
         out.write_text(text, encoding="utf-8")
         log(args, f"wrote {out}")
     if getattr(args, "save", False):
-        base = Path(root or ".") / profile_get(profile or {}, "paths.reports", ".ey-agents/reports")
+        base = reports_dir(root, profile)
         stamp = now_iso().replace("-", "").replace(":", "")[:13].replace("T", "-")
         dest = base / report["tool"] / f"{stamp}.{fmt}"
         dest.parent.mkdir(parents=True, exist_ok=True)

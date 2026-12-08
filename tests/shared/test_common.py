@@ -166,3 +166,11 @@ def test_read_text(tmp_path):
     p = Path(tmp_path / "x.txt")
     p.write_bytes(b"ok\xff")
     assert c.read_text(p).startswith("ok")
+
+
+def test_reports_dir_stays_inside_repo(tmp_path):
+    assert c.reports_dir(tmp_path, {}) == (tmp_path / ".ey-agents/reports").resolve()
+    assert c.reports_dir(tmp_path, {"paths": {"reports": "out/r"}}) == (tmp_path / "out/r").resolve()
+    for bad in ("../elsewhere", "/tmp/x", "a/../../b"):
+        with pytest.raises(c.UsageError):
+            c.reports_dir(tmp_path, {"paths": {"reports": bad}})
