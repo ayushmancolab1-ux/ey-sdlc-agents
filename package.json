@@ -32,7 +32,7 @@
     "drift": "node tools/py.mjs tools/check_drift.py",
     "test": "npm run test:py && npm run test:cli",
     "test:py": "node tools/py.mjs -m pytest",
-    "test:cli": "node --test tests/cli/targets.test.js tests/cli/cli.test.js",
+    "test:cli": "node --test tests/cli/targets.test.js tests/cli/cli.test.js tests/site/md.test.js",
     "site:dev": "npm run dev --workspace catalogue_frontend"
   }
 }

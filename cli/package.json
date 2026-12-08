@@ -1,0 +1,9 @@
+{
+  "name": "@ey-sdlc-agents/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ey-agents: installs EY SDLC agent skills into Claude Code, GitHub Copilot, Codex, Antigravity and Agentforce Vibes",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "bin": { "ey-agents": "bin/ey-agents.js" }
+}
