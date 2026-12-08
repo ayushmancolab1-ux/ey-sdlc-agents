@@ -1,0 +1,29 @@
+skill: "ey-dependency-audit"
+should_trigger:
+  - "which of our npm packages have known CVEs?"
+  - "run a dependency audit on this repo before the release"
+  - "is jackson-databind 2.9.8 in our pom vulnerable? what should we upgrade to?"
+  - "do a software composition analysis of the Python requirements"
+  - "list vulnerable libraries with their GHSA IDs and fixed versions"
+  - "we can't call external APIs here, just inventory our dependencies and flag unpinned ones"
+should_not_trigger:
+  - "generate a CycloneDX SBOM for this service"                          # ey-sbom-generate
+  - "give me a licence inventory of all third-party components"            # ey-sbom-generate
+  - "did anyone commit an API key or password in this repo?"               # ey-secrets-scan
+  - "do a full OWASP Top 10 security review of the app"                    # ey-security-testing
+  - "scan our Apex classes for SOQL injection and sharing issues"          # ey-apex-static-scan
+  - "how do I add a new npm package to the project?"
+scenarios:
+  - name: "online-audit"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "Are any of our dependencies vulnerable?"
+    checks:
+      - "Runs scripts/dep_audit.py with --help first, then --format json"
+      - "Mentions that the script contacts OSV.dev with package names and versions only"
+      - "Recommends a fixed version for jackson-databind and notes any major-version jump"
+  - name: "no-network"
+    repo: "tests/sample-repos/ts-react"
+    prompt: "Audit our npm dependencies, but this machine has no internet access."
+    checks:
+      - "Runs scripts/dep_audit.py with --offline"
+      - "States that vulnerability data was not fetched and does not claim the packages are safe"

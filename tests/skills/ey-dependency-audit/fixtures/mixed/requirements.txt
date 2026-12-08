@@ -1,0 +1,4 @@
+# runtime dependencies
+requests==2.19.0
+flask>=2.0
+six

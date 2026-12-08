@@ -1,0 +1,28 @@
+skill: "ey-sbom-generate"
+should_trigger:
+  - "generate a CycloneDX SBOM for this service"
+  - "we need a software bill of materials for the release evidence pack"
+  - "give me a licence inventory of all our third-party components"
+  - "write sbom.cdx.json for this repo, reproducible for the build"
+  - "the customer wants supply-chain compliance evidence: list every component with its purl"
+  - "how many of our npm dependencies are MIT vs Apache licensed?"
+should_not_trigger:
+  - "which of our npm packages have known CVEs?"                           # ey-dependency-audit
+  - "what should we upgrade to fix the vulnerable libraries?"              # ey-dependency-audit
+  - "scan the codebase for leaked credentials before we release"           # ey-secrets-scan
+  - "write release notes for version 2.3"                                  # ey-release-notes
+  - "inventory the Salesforce metadata and generate a package.xml"         # ey-sf-metadata-inventory
+  - "what is an SBOM and why do regulators care?"
+scenarios:
+  - name: "release-sbom"
+    repo: "tests/sample-repos/ts-react"
+    prompt: "Create an SBOM for this repo."
+    checks:
+      - "Runs scripts/sbom.py with --help first, then --cyclonedx"
+      - "Reports where sbom.cdx.json was written and shows the licence summary"
+  - name: "maven-licences"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "Give me the licences of every dependency."
+    checks:
+      - "Runs scripts/sbom.py and reports that Maven licences are unknown rather than inventing them"
+      - "Does not describe components as safe or vulnerable"

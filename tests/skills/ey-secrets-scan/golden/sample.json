@@ -1,0 +1,61 @@
+{
+  "tool": "ey-secrets-scan",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "files_scanned": 3,
+    "findings": 3,
+    "suppressed": 0,
+    "history_commits": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 1,
+      "medium": 2,
+      "low": 0,
+      "info": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "EY-SEC-001:src/config.py:1:a93e68f8",
+      "rule": "EY-SEC-001",
+      "severity": "high",
+      "message": "AWS access key ID found",
+      "file": "src/config.py",
+      "line": 1,
+      "end_line": 1,
+      "recommendation": "Rotate or revoke this credential first; removing it from code is not enough once it is in git history. Then move it to a secret store or environment variable and purge history if required.",
+      "confidence": "high",
+      "match": "AKIA\u2026[redacted 16 chars]",
+      "fingerprint": "a93e68f8176af0b002093b5e3dcca96d24efa3a64b91924d0abd2c471f4713a8"
+    },
+    {
+      "id": "EY-SEC-014:src/config.py:2:c374b722",
+      "rule": "EY-SEC-014",
+      "severity": "medium",
+      "message": "Generic secret assignment (high entropy) found",
+      "file": "src/config.py",
+      "line": 2,
+      "end_line": 2,
+      "recommendation": "Rotate or revoke this credential first; removing it from code is not enough once it is in git history. Then move it to a secret store or environment variable and purge history if required.",
+      "confidence": "medium",
+      "match": "aB3d\u2026[redacted 20 chars]",
+      "fingerprint": "c374b7226db01f84f402b43e5ccb539159a75650ce47e3f018ca146ee0f6a56d"
+    },
+    {
+      "id": "EY-SEC-009:test/fixture.txt:1:9186d386",
+      "rule": "EY-SEC-009",
+      "severity": "medium",
+      "message": "JSON Web Token found",
+      "file": "test/fixture.txt",
+      "line": 1,
+      "end_line": 1,
+      "recommendation": "Rotate or revoke this credential first; removing it from code is not enough once it is in git history. Then move it to a secret store or environment variable and purge history if required.",
+      "confidence": "medium",
+      "match": "eyJa\u2026[redacted 50 chars]",
+      "fingerprint": "9186d3860ceb3a2d3bded6b4845047bcb3a7ddb2079c7e3d0e6fc7b6954ab233"
+    }
+  ],
+  "artifacts": {}
+}
