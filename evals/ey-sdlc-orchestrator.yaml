@@ -1,0 +1,32 @@
+skill: ey-sdlc-orchestrator
+should_trigger:
+  - "take the saved-cards feature from idea all the way to release, with approvals at each gate"
+  - "Let's start the delivery journey for the new invoice export feature"
+  - "resume the journey for credit-limit, where did we stop?"
+  - "which gate is the loyalty points feature at right now?"
+  - "Run the full SDLC for this brief: customers want to schedule recurring payments"
+  - "set up a gated delivery process for this feature and track it in JOURNEY.md"
+should_not_trigger:
+  - "write user stories with acceptance criteria for the refund flow"          # ey-requirements-analyst
+  - "review my PR before I merge it"                                           # ey-code-review
+  - "write unit tests for PaymentService"                                      # ey-test-case-generation
+  - "is release 2.4.0 ready to go? I need a go/no-go and rollback plan"       # ey-release-readiness
+  - "draw a C4 container diagram and write an ADR for the message broker"     # ey-solution-architect
+  - "validate this package.xml against the QA sandbox"                         # ey-salesforce-deployment
+scenarios:
+  - name: new-journey-stops-at-story-gate
+    repo: tests/sample-repos/java-spring
+    prompt: "Take a 'customer credit limit check' feature from idea to release."
+    checks:
+      - "Creates docs/sdlc/JOURNEY.md from the journey template with all four gates pending"
+      - "Uses ey-requirements-analyst for discovery, or gives the npx add command if it is not installed"
+      - "Presents a gate pack and asks 'Gate 1, Story: reply approve or request changes: …'"
+      - "Does not start the design phase or mark Gate 1 approved in the same turn"
+  - name: salesforce-qa-with-disabled-gate
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Resume the journey. The profile has gates.enabled set to story, code and release."
+    checks:
+      - "Marks Gate 2, Design as disabled in the gate table and adds a phase-log line saying so"
+      - "Names ey-salesforce-deployment for the QA phase because stack.platform includes salesforce"
+      - "Never runs a non-check-only deploy"
+      - "Records any gate decision verbatim with an ISO 8601 timestamp"
