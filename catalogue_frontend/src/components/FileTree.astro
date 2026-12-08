@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { u, type Skill } from '../lib/data';
+interface Props { skill: Skill }
+const s = Astro.props.skill as any;
+const kb = (n: number) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`);
+---
+<ul class="tree">
+  {s.files.map((f: string) => (
+    <li style={`padding-left:${(f.split('/').length - 1) * 16}px`}>
+      <Icon name="file" size={14} />
+      <a href={u(`downloads/skills/${s.name}/${f}`)}>{f.split('/').length > 1 ? f : f}</a>
+      <span class="size">{kb(s.file_sizes?.[f] ?? 0)}</span>
+    </li>
+  ))}
+</ul>
+<details class="code">
+  <summary>SKILL.md</summary>
+  <pre><code>{s.skill_md}</code></pre>
+</details>

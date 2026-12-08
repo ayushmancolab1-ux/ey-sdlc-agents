@@ -1,0 +1,25 @@
+---
+import { DEFAULT_TOOL, R } from '../lib/data';
+import Icon from './Icon.astro';
+import ToolMark from './ToolMark.astro';
+---
+<aside class="tray" id="tray" aria-label="Bundle" hidden>
+  <div class="wrap tray-row">
+    <span class="tray-count"><span data-tray-count>0</span> selected</span>
+    <span class="hide-sm">for</span>
+    {R.tools.map((t, i) => <span data-for-tool={t.id} hidden={i !== 0} class="hide-sm"><ToolMark id={t.id} /></span>)}
+    <span class="spacer"></span>
+    <button type="button" class="btn btn-primary btn-sm" data-tray-zip><Icon name="download" size={16} /> <span>Download bundle (.zip)</span></button>
+    <button type="button" class="btn btn-ghost btn-sm" data-tray-copy><Icon name="copy" size={16} /> <span class="hide-sm">Copy install command</span></button>
+    <details>
+      <summary>More options</summary>
+      <div class="more">
+        <p><strong>Install for every project</strong> on this machine:</p>
+        <pre class="cmd"><code data-tray-cmd="global"></code><button class="copy" type="button" data-copy aria-label="Copy global command"><Icon name="copy" size={16} /></button></pre>
+        <p><strong>Share this bundle:</strong> <a data-tray-link href="#">link with your selection</a></p>
+        <p>The zip lays files out for <span data-tool-label>{DEFAULT_TOOL.label}</span> (<code data-tool-dir>{DEFAULT_TOOL.project}</code>) and adds <code>EY-AGENTS-README.txt</code> and <code>.ey-agents/profile.template.yaml</code>.</p>
+      </div>
+    </details>
+    <button type="button" class="btn btn-ghost btn-sm" data-tray-clear>Clear</button>
+  </div>
+</aside>

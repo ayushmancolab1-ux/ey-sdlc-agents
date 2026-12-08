@@ -1,0 +1,9 @@
+---
+import { ICONS } from '../lib/data';
+interface Props { name: string; size?: number; class?: string; label?: string }
+const { name, size = 20, class: cls = '', label } = Astro.props;
+const body = ICONS[name] ?? ICONS.circle ?? '';
+---
+<svg class={`icon ${cls}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined} aria-label={label} set:html={body} />

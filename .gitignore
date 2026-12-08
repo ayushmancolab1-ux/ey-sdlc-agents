@@ -5,12 +5,12 @@
 
 # generated, not committed (published by CI)
 dist/
-site/dist/
-site/.astro/
-site/public/downloads/
-site/public/skills/
-site/public/brand/
-site/src/data/
+catalogue_frontend/dist/
+catalogue_frontend/.astro/
+catalogue_frontend/public/downloads/
+catalogue_frontend/public/skills/
+catalogue_frontend/public/brand/
+catalogue_frontend/src/data/
 
 # toolchains
 node_modules/

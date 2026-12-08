@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPicker from '../../components/ToolPicker.astro';
+import AgentCard from '../../components/AgentCard.astro';
+import Icon from '../../components/Icon.astro';
+import { R, toolkit, u } from '../../lib/data';
+export function getStaticPaths() {
+  return R.kits.map((kit) => ({ params: { kit: kit.id }, props: { kit } }));
+}
+const { kit } = Astro.props as { kit: (typeof R.kits)[number] };
+const ks = toolkit.filter((s) => s.kit === kit.id).sort((a, b) => a.order - b.order);
+---
+<Base title={kit.title} description={kit.explainer}>
+  <ToolPicker />
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={u('#toolkits-h')}>{R.brand.toolkits_name}</a> / <span aria-current="page">{kit.title}</span></nav>
+    <div class="detail-head">
+      <div>
+        <h1><span class="ico"><Icon name={kit.icon} size={22} /></span>{kit.title}</h1>
+        <p>{kit.explainer}</p>
+      </div>
+      {ks.length > 0 && <button type="button" class="btn btn-primary" data-add-many={ks.map((s) => s.name).join(',')}><Icon name="plus" size={18} /> Add whole kit</button>}
+    </div>
+    <div class="prose">
+      <h2>Requirements</h2>
+      <ul>{ks.filter((s) => (s as any).requires).map((s) => <li><strong>{s.display}:</strong> {(s as any).requires}</li>)}</ul>
+    </div>
+    {ks.length === 0 && <p class="empty">Skills for this kit are on their way.</p>}
+    <div class="grid" style="margin-top:24px">
+      {ks.map((s, i) => (
+        <AgentCard skill={s} index={i + 1}>
+          <ul class="tree">{((s as any).scripts ?? []).map((x: any) => <li><Icon name="terminal" size={14} /><code>{x.name}</code></li>)}</ul>
+        </AgentCard>
+      ))}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPicker from '../../components/ToolPicker.astro';
+import SkillDetail from '../../components/SkillDetail.astro';
+import { R, skills, phaseOf, kitOf, u, type Skill } from '../../lib/data';
+export function getStaticPaths() {
+  return skills.map((skill) => ({ params: { name: skill.name }, props: { skill } }));
+}
+const { skill } = Astro.props as { skill: Skill };
+const isKit = skill.catalog === 'toolkit';
+const group = isKit ? kitOf(skill)!.title : `${skill.phase!.slice(0, 2)} ${phaseOf(skill)!.title}`;
+const groupHref = isKit ? u(`toolkits/${skill.kit}`) : u(`#launchpad-h`);
+---
+<Base title={skill.display} description={skill.card}>
+  <ToolPicker />
+  <SkillDetail skill={skill} group={group} groupHref={groupHref} root={isKit ? R.brand.toolkits_name : 'Launchpad'} rootHref={isKit ? u('#toolkits-h') : u()} />
+</Base>

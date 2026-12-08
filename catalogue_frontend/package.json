@@ -1,0 +1,17 @@
+{
+  "name": "catalogue_frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-data": "node scripts/prepare.mjs",
+    "dev": "node scripts/prepare.mjs && astro dev",
+    "build": "node scripts/prepare.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "astro": "^7.4.14",
+    "jszip": "^3.10.2",
+    "lucide-static": "^1.89.0"
+  }
+}

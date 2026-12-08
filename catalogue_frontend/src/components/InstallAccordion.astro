@@ -1,0 +1,15 @@
+---
+import { R, npx, u } from '../lib/data';
+import Icon from './Icon.astro';
+import InstallTabs from './InstallTabs.astro';
+---
+<details class="accordion">
+  <summary><Icon name="chevron-right" size={18} />How to install</summary>
+  <ol class="steps">
+    <li><strong>Pick your coding agent</strong> in the bar below. Every download, command and zip layout follows that choice.</li>
+    <li><strong>Choose agents:</strong> download one, or tick <em>Add to bundle</em> on several and download the bundle zip.</li>
+    <li><strong>Install:</strong> unzip at your repository root, or run the CLI. Then run <code>{npx} init</code> once to create <code>.ey-agents/profile.yaml</code> (stack, standards packs, gates).</li>
+  </ol>
+  <InstallTabs names={['ey-code-review']} id="howto" />
+  <p><a href={u("install")}>Full install guide</a> for scopes, verification, updates and troubleshooting. {R.counts.toolkit > 0 && 'Toolkit skills need Python 3.10+.'}</p>
+</details>

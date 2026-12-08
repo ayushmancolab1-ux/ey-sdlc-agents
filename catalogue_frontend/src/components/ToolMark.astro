@@ -1,0 +1,12 @@
+---
+// The user's supplied tool icon, or a text chip. Vendor logos are never drawn.
+import { BRAND, R, u } from '../lib/data';
+interface Props { id: string; showLabel?: boolean }
+const { id, showLabel = true } = Astro.props;
+const tool = R.tools.find((t) => t.id === id)!;
+const icon = BRAND.icons[id];
+---
+<span class="toolmark" data-toolmark={id}>
+  {icon ? <img src={u(icon)} alt="" width="20" height="20" /> : <span class="chip" aria-hidden="true">{tool.label.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
+  {showLabel && <span class="toolmark-label">{tool.label}</span>}
+</span>

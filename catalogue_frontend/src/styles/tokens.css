@@ -1,0 +1,22 @@
+/* EY design tokens (planning/04 §2). Confirm against the official EY brand guidelines.
+   The only file that holds brand colour values. */
+:root {
+  --ey-yellow: #ffe600;
+  --ey-charcoal: #2e2e38;
+  --ey-grey-700: #4a4a55;
+  --ey-grey-200: #dcdce2;
+  --ey-grey-50: #f4f4f6;
+  --ey-white: #ffffff;
+  --ey-success: #168736;
+  --ey-success-text: #0f6b2a; /* darker success for small text on tinted badges (WCAG AA) */
+  --ey-success-bg: #effaf2;
+  --ey-warning-text: #8a4a00;
+  --ey-warning-bg: #fff4e8;
+  --ey-warning: #ff9831;
+  --ey-danger: #b9251c;
+
+  --font-sans: 'EYInterstate', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --radius: 10px;
+  --maxw: 1180px;
+}

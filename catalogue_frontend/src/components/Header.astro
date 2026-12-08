@@ -1,0 +1,17 @@
+---
+import { BRAND, R, u, repoUrl } from '../lib/data';
+---
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href={u()}>
+      {BRAND.logo
+        ? <img class="logo" src={u(BRAND.logo)} alt={`${R.brand.org_name} logo`} height="40" />
+        : <span class="logo-placeholder" role="img" aria-label="EY logo placeholder">EY logo</span>}
+      <span class="product">{R.brand.product}</span>
+    </a>
+    <nav aria-label="Main">
+      <a href={u('install')}>Install guide</a>
+      <a href={repoUrl} rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import Badges from './Badges.astro';
+import DownloadButton from './DownloadButton.astro';
+import AddToBundle from './AddToBundle.astro';
+import InstallTabs from './InstallTabs.astro';
+import FileTree from './FileTree.astro';
+import { byName, u, type Skill } from '../lib/data';
+import { render } from '../lib/md.js';
+interface Props { skill: Skill; group: string; groupHref: string; root: string; rootHref: string }
+const { skill, group, groupHref, root, rootHref } = Astro.props;
+const s = skill as any;
+const sec = s.sections ?? {};
+const link = (h: string) => (/^[a-z]+:|^#|^\//i.test(h) ? h : u(`downloads/skills/${s.name}/${h}`));
+const md = (t?: string) => render(t ?? '', link);
+---
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={rootHref}>{root}</a> / <a href={groupHref}>{group}</a> / <span aria-current="page">{s.display}</span></nav>
+  <div class="detail-head">
+    <div>
+      <h1><span class="ico"><Icon name={s.icon} size={22} /></span>{s.display}</h1>
+      <p class="meta"><code class="pill">{s.name}</code><span>v{s.version}</span><span>{group}</span></p>
+      <p>{s.card}</p>
+      <Badges skill={skill} />
+      {s.deprecated && <p class="badge warn">Deprecated: {s.deprecated}</p>}
+    </div>
+    <div class="actions" style="min-width:260px">
+      <DownloadButton skill={skill} />
+      <AddToBundle name={s.name} display={s.display} />
+    </div>
+  </div>
+  <div class="cols">
+    <div class="prose">
+      <h2>What it does</h2>
+      {sec.purpose && <p>{sec.purpose}</p>}
+      <p>{s.description}</p>
+      {s.requires && <p><strong>Requirements:</strong> {s.requires}</p>}
+      <h2>When it triggers</h2>
+      <Fragment set:html={md(sec['When to use'])} />
+      <h2>When not to use</h2>
+      <Fragment set:html={md(sec['When not to use'])} />
+      {s.scripts?.length > 0 && (
+        <>
+          <h2>Scripts</h2>
+          <table class="simple"><thead><tr><th>Script</th><th>Purpose</th><th>Example</th></tr></thead>
+            <tbody>{s.scripts.map((x: any) => <tr><td><code>{x.name}</code></td><td>{x.purpose}</td><td><code>{x.example}</code></td></tr>)}</tbody>
+          </table>
+        </>
+      )}
+      {s.sample_output && (
+        <>
+          <h2>Sample output</h2>
+          <p>From the test fixture: {s.sample_output.total_findings} finding(s). First {s.sample_output.findings.length}:</p>
+          <pre class="cmd"><code>{JSON.stringify({ summary: s.sample_output.summary, findings: s.sample_output.findings }, null, 2)}</code></pre>
+        </>
+      )}
+      <h2>Output</h2>
+      <Fragment set:html={md(sec.Output)} />
+      {sec['Human gate'] && (<><h2>Human gate</h2><Fragment set:html={md(sec['Human gate'])} /></>)}
+      <h2>Guardrails</h2>
+      <Fragment set:html={md(sec.Guardrails)} />
+      <h2>Install</h2>
+      <InstallTabs names={[s.name]} id="install" />
+    </div>
+    <aside>
+      <div class="prose"><h2>Works with</h2></div>
+      <div class="chips">
+        {(s.works_with ?? []).filter((n: string) => byName.has(n)).map((n: string) => <a href={u(`agents/${n}`)}>{byName.get(n)!.display}</a>)}
+      </div>
+      <div class="prose"><h2>Files</h2></div>
+      <FileTree skill={skill} />
+      <div class="prose"><h2>Changelog</h2></div>
+      {(s.changelog ?? []).length
+        ? <ul class="tree">{s.changelog.map((c: any) => <li><strong>v{c.version}</strong>&nbsp;{c.date} · {c.subject}</li>)}</ul>
+        : <p class="empty">Not yet released.</p>}
+    </aside>
+  </div>
+</div>

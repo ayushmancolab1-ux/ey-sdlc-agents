@@ -1,0 +1,14 @@
+---
+import { R } from '../lib/data';
+import ToolMark from './ToolMark.astro';
+---
+<div class="picker-bar">
+  <div class="wrap picker-row" role="group" aria-labelledby="picker-label">
+    <span class="label" id="picker-label">Choose your coding agent</span>
+    <div class="picker">
+      {R.tools.map((t, i) => (
+        <button type="button" data-set-tool={t.id} aria-pressed={i === 0 ? 'true' : 'false'}><ToolMark id={t.id} /></button>
+      ))}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+---
+import { DEFAULT_TOOL, R, skillZip, type Skill } from '../lib/data';
+import Icon from './Icon.astro';
+import ToolMark from './ToolMark.astro';
+interface Props { skill: Skill }
+const { skill } = Astro.props;
+---
+<a class="btn btn-primary" data-download={skill.name} href={skillZip(DEFAULT_TOOL.id, skill.name)} download>
+  <Icon name="download" size={18} />
+  {R.tools.map((t, i) => <span data-for-tool={t.id} hidden={i !== 0}><ToolMark id={t.id} showLabel={false} /></span>)}
+  <span>Download for <span data-tool-label>{DEFAULT_TOOL.label}</span></span>
+</a>

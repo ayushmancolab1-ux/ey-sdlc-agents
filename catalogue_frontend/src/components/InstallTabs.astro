@@ -1,0 +1,27 @@
+---
+// One tab per tool; the selected tab follows the site-wide tool picker (and sets it).
+import { R, npx, invoke } from '../lib/data';
+import ToolMark from './ToolMark.astro';
+import Cmd from './Cmd.astro';
+interface Props { names: string[]; id: string }
+const { names, id } = Astro.props;
+const list = names.join(' ');
+---
+<div class="tabs">
+  <div role="tablist" aria-label="Install for">
+    {R.tools.map((t, i) => (
+      <button type="button" role="tab" id={`${id}-tab-${t.id}`} aria-controls={`${id}-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-set-tool={t.id}>
+        <ToolMark id={t.id} />
+      </button>
+    ))}
+  </div>
+  {R.tools.map((t, i) => (
+    <div role="tabpanel" id={`${id}-panel-${t.id}`} aria-labelledby={`${id}-tab-${t.id}`} data-for-tool={t.id} hidden={i !== 0}>
+      <p><strong>CLI</strong> (Node 18+, uses your git credentials)</p>
+      <Cmd tpl="" initial={`${npx} add ${list} --tool ${t.id}`} />
+      {t.global && <p>Every project on this machine: add <code>--global</code> (installs to <code>{t.global}/</code>).</p>}
+      <p><strong>Manual:</strong> download the zip and unzip it at your repository root. It creates {names.length === 1 ? <code>{t.project}/{names[0]}/</code> : <code>{t.project}/&lt;skill&gt;/</code>}.</p>
+      <p><strong>Invoke:</strong> {t.invoke ? <><code>{invoke(t, names[0])}</code> or ask naturally; it triggers on its description.</> : 'ask naturally; skills trigger on their description.'}</p>
+    </div>
+  ))}
+</div>

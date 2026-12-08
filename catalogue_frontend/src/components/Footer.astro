@@ -1,0 +1,15 @@
+---
+import { R, repoUrl } from '../lib/data';
+const built = R.generated_at.slice(0, 10);
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Release {R.release} · built {built} · {R.counts.launchpad} agents · {R.counts.toolkit} toolkit skills</p>
+    <p>
+      <a href={repoUrl} rel="noopener">GitHub</a>{' · '}
+      <a href={`${repoUrl}/blob/${R.repo.default_branch}/docs/governance.md`} rel="noopener">Governance</a>{' · '}
+      <a href={`${repoUrl}/blob/${R.repo.default_branch}/CONTRIBUTING.md`} rel="noopener">Contributing</a>
+    </p>
+    <p class="notice">For internal use only. Agents assist; humans approve every gate and every deployment. No telemetry.</p>
+  </div>
+</footer>

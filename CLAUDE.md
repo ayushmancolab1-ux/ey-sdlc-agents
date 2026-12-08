@@ -12,7 +12,7 @@ This repo distributes the **SDLC Agent Launchpad** (19 instruction skills) and t
 | `evals/<skill>.yaml` | SOURCE | Trigger evals: at least 5 `should_trigger` and 5 `should_not_trigger`, including sibling skills it could be confused with |
 | `skills/`, `plugins/`, `.claude-plugin/` | GENERATED, committed | **Never hand-edit.** Rebuild with `npm run build` |
 | `toolkits/**/scripts/_ey_*.py`, `ey-coding-standards/references/packs/`, `ey:project-context` marker blocks | GENERATED (vendored) | Edit the `shared/` original, then run `tools/sync.py` |
-| `dist/`, `site/public/downloads/`, `site/src/data/` | GENERATED, gitignored | |
+| `dist/`, `catalogue_frontend/public/downloads/`, `catalogue_frontend/src/data/` | GENERATED, gitignored | |
 
 ## Skill authoring rules (enforced by `tools/validate.py`)
 - `name` equals the folder name (`ey-` prefix; lowercase letters, digits and hyphens; at most 64 characters) and is unique across the repo.
@@ -44,5 +44,5 @@ npm test              # pytest + node --test
 ## Conventions
 - Conventional commits (`feat(agents): …`, `fix(toolkits): …`, `ci: …`). Never push or tag without explicit approval.
 - CLI (`cli/`): plain ESM, Node ≥ 18, zero dependencies, no build step.
-- Site (`site/`): Astro static. EY tokens live only in `styles/tokens.css`. Never draw or approximate the EY logo or vendor logos; use only the files in `planning/reference/brand/`.
+- Catalogue site (`catalogue_frontend/`, called "site" in `planning/`): Astro static. EY tokens live only in `styles/tokens.css`. Never draw or approximate the EY logo or vendor logos; use only the files in `planning/reference/brand/`.
 - `.ghenv` holds a token. It is gitignored. Never print or commit it.

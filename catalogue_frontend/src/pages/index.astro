@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolPicker from '../components/ToolPicker.astro';
+import InstallAccordion from '../components/InstallAccordion.astro';
+import AgentCard from '../components/AgentCard.astro';
+import Icon from '../components/Icon.astro';
+import { R, launchpad, toolkit, u } from '../lib/data';
+const n = launchpad.length;
+const m = toolkit.length;
+let index = 0;
+const phases = R.phases.map((p) => ({ ...p, skills: launchpad.filter((s) => s.phase === p.id).sort((a, b) => a.order - b.order) }));
+---
+<Base>
+  <section class="wrap hero">
+    <h1>{R.brand.product}</h1>
+    <p><strong>{n} agents</strong> and <strong>{m} accelerator toolkit skills</strong>, configurable to HCL coding guidelines, your project's tech stack and industry best practice. Pick your coding agent, choose agents, install.</p>
+  </section>
+  <div class="wrap" style="margin-top:28px"><InstallAccordion /></div>
+  <ToolPicker />
+  <div class="wrap">
+    <label class="search">
+      <Icon name="search" size={20} />
+      <span class="sr-only">Search agents and toolkits</span>
+      <input id="search" type="search" placeholder={`Search all ${n + m} agents and toolkits`} autocomplete="off" />
+    </label>
+    <p class="empty" data-search-empty hidden>No agents or toolkits match your search.</p>
+
+    <section class="block" aria-labelledby="launchpad-h" data-search-section>
+      <h2 class="section-title" id="launchpad-h">{R.brand.product}</h2>
+      <p class="section-sub">Instruction-only agents for every phase of the delivery journey, each ending at a human gate.</p>
+      {phases.map((p) => (
+        <div class="phase" data-search-group>
+          <div class="phase-head"><span class="phase-num">{p.id.slice(0, 2)}</span><h3>{p.title}</h3></div>
+          <div class="grid">{p.skills.map((s) => <AgentCard skill={s} index={++index} />)}</div>
+          <span class="outcome">{p.outcome}</span>
+        </div>
+      ))}
+    </section>
+
+    <section class="block" aria-labelledby="toolkits-h" data-search-section>
+      <h2 class="section-title" id="toolkits-h">{R.brand.toolkits_name}</h2>
+      <p class="section-sub">Skills that ship executable Python scripts for deterministic scans, audits and reports. Requires Python 3.10+.</p>
+      <div class="tiles">
+        {R.kits.map((k) => {
+          const ks = toolkit.filter((s) => s.kit === k.id);
+          return (
+            <a class="tile" href={u(`toolkits/${k.id}`)} data-search={[k.title, k.explainer, ...ks.flatMap((s) => [s.name, s.display, s.card])].join(' ').toLowerCase()}>
+              <span><strong><Icon name={k.icon} />{k.title}</strong><small>{k.explainer}</small></span>
+              <span class="count" aria-label={`${ks.length} skills`}>{ks.length}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="bundles-h">
+      <h2 class="section-title" id="bundles-h">Bundles</h2>
+      <p class="section-sub">Ready-made sets. Add one to the tray, then download a single zip or copy one install command.</p>
+      <div class="bundles">
+        {R.bundles.filter((b) => b.skills.length).map((b) => (
+          <div class="bundle">
+            <h3>{b.title}</h3>
+            <p>{b.description} ({b.skills.length} skills)</p>
+            <button type="button" class="btn btn-ghost btn-sm" data-add-many={b.skills.join(',')} aria-label={`Add bundle ${b.title}`}><Icon name="plus" size={16} /> Add bundle</button>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

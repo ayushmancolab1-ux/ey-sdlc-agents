@@ -1,0 +1,24 @@
+---
+import { DEFAULT_TOOL, groupLabel, invoke, searchText, u, type Skill } from '../lib/data';
+import Icon from './Icon.astro';
+import Badges from './Badges.astro';
+import DownloadButton from './DownloadButton.astro';
+import AddToBundle from './AddToBundle.astro';
+interface Props { skill: Skill; index: number }
+const { skill, index } = Astro.props;
+---
+<article class="card" data-search={searchText(skill)} data-card={skill.name}>
+  <div class="card-top">
+    <span class="num">{String(index).padStart(2, '0')}</span>
+    <span class="tag">{groupLabel(skill)}</span>
+  </div>
+  <h3><span class="ico"><Icon name={skill.icon} /></span><a href={u(`agents/${skill.name}`)}>{skill.display}</a></h3>
+  <code class="pill" data-invoke={skill.name}>{invoke(DEFAULT_TOOL, skill.name)}</code>
+  <p class="desc">{skill.card}</p>
+  <Badges skill={skill} />
+  <slot />
+  <div class="actions">
+    <DownloadButton skill={skill} />
+    <AddToBundle name={skill.name} display={skill.display} />
+  </div>
+</article>

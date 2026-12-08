@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Cmd from '../components/Cmd.astro';
+import ToolMark from '../components/ToolMark.astro';
+import { R, npx } from '../lib/data';
+const VERIFY: Record<string, string> = {
+  'claude-code': 'Run /skills in Claude Code; the ey- skills are listed. Invoke one with /ey-code-review.',
+  'github-copilot': 'Run /skills in Copilot CLI, or open the Copilot chat skills list in VS Code. Invoke with /ey-code-review.',
+  codex: 'Run /skills in Codex, or type $ to see skills. Invoke with $ey-code-review.',
+  antigravity: 'Open the Customizations panel; skills load from the folder automatically and trigger on their description.',
+  'agentforce-vibes': 'Open the Skills panel in Agentforce Vibes; skills trigger on their description.',
+};
+---
+<Base title="Install guide">
+  <div class="wrap prose">
+    <h1 style="margin-top:32px">Install guide</h1>
+    <p>Skills are plain folders with a <code>SKILL.md</code>. Install them with the CLI (Node 18+, uses your own git credentials) or unzip a download at your repository root. Toolkit skills also need <strong>Python 3.10+</strong> (<code>python3</code>, or <code>py -3</code> on Windows).</p>
+    <h2>1. Set up the project profile (once per repository)</h2>
+    <Cmd tpl="" initial={`${npx} init`} />
+    <p>Creates <code>.ey-agents/profile.yaml</code> with your stack, standards packs, gates and output paths. Every agent reads it. Add <code>--markers</code> to add a short pointer block to <code>AGENTS.md</code>, <code>CLAUDE.md</code> and <code>.github/copilot-instructions.md</code>.</p>
+    <h2>2. Install for your coding agent</h2>
+    <table class="simple">
+      <thead><tr><th>Tool</th><th>Project folder</th><th>Global folder (<code>--global</code>)</th><th>Also reads</th></tr></thead>
+      <tbody>
+        {R.tools.map((t) => (
+          <tr><td><ToolMark id={t.id} /></td><td><code>{t.project}/</code></td><td>{t.global ? <code>{t.global}/</code> : 'not supported in v1'}</td><td>{[...(t.reads_project ?? []), ...(t.reads_global ?? [])].map((d) => <code>{d}/ </code>)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    {R.tools.map((t) => (
+      <>
+        <h3 id={t.id}>{t.label}</h3>
+        <Cmd tpl="" initial={`${npx} add ey-code-review ey-test-case-generation --tool ${t.id}`} />
+        <p><strong>Verify:</strong> {VERIFY[t.id] ?? 'Ask naturally; skills trigger on their description.'}</p>
+      </>
+    ))}
+    <h2>Several tools in one repository</h2>
+    <p>The CLI writes each skill once where tools share a folder: <code>--tool claude-code,github-copilot</code> writes only <code>.claude/skills/</code> (Copilot reads it), and Codex, Antigravity and Copilot share <code>.agents/skills/</code>. Use <code>--layout per-tool</code> to write every tool's own folder.</p>
+    <h2>Update and remove</h2>
+    <Cmd tpl="" initial={`${npx} update\n${npx} remove ey-code-review`} />
+    <p>The CLI records installs in <code>.ey-agents/lock.json</code> and never overwrites a skill you changed locally without asking.</p>
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>A skill appears twice:</strong> it is installed in two folders one tool reads. Run <code>{npx} doctor</code> and remove one copy.</li>
+      <li><strong>Python not found:</strong> install Python 3.10+; on Windows use <code>py -3</code>. Toolkit scripts use only the standard library.</li>
+      <li><strong>Skill doesn't trigger:</strong> invoke it by name (where the tool supports it) or restart the tool so it rescans skill folders.</li>
+      <li><strong>Private repository:</strong> <code>npx github:…</code> uses your git credentials; run <code>gh auth login</code> or set up SSH first.</li>
+    </ul>
+  </div>
+</Base>
