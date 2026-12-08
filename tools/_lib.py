@@ -13,7 +13,9 @@ from _ey_common import YamlError, parse_yaml, split_frontmatter  # noqa: E402
 __all__ = ["ROOT", "YamlError", "parse_yaml", "split_frontmatter", "SourceSkill",
            "load_catalog", "source_skills", "bundle_members", "skill_files", "SKIP_NAMES"]
 
-SKIP_NAMES = {".gitkeep", ".DS_Store", "__pycache__", ".pytest_cache"}
+# Local tool caches never ship (they are gitignored, so counting them would make hashes machine-specific).
+SKIP_NAMES = {".gitkeep", ".DS_Store", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache",
+              "node_modules", ".venv"}
 LAYOUT = {"agents": "launchpad", "toolkits": "toolkit"}
 
 

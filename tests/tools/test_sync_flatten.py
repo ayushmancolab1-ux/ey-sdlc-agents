@@ -45,3 +45,15 @@ def test_mains(tmp_path, capsys):
     assert sync.main(["--root", str(tmp_path)]) == 0
     assert flatten.main(["--root", str(tmp_path)]) == 0
     assert "flatten: 0 skill(s)" in capsys.readouterr().out
+
+
+def test_skip_names_match_cli():
+    import re
+
+    from _lib import SKIP_NAMES
+
+    from tests.conftest import ROOT
+
+    js = (ROOT / "cli/src/fsutil.js").read_text()
+    cli = set(re.findall(r"'([^']+)'", re.search(r"const SKIP = new Set\(\[(.*?)\]\)", js).group(1)))
+    assert cli == SKIP_NAMES

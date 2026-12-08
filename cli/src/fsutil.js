@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SKIP = new Set(['.gitkeep', '.DS_Store', '__pycache__', '.pytest_cache']);
+// Must match tools/_lib.py SKIP_NAMES so tree hashes agree with cli/catalog.json.
+const SKIP = new Set(['.gitkeep', '.DS_Store', '__pycache__', '.pytest_cache', '.ruff_cache', '.mypy_cache', 'node_modules', '.venv']);
 
 export const exists = (p) => fs.existsSync(p);
 

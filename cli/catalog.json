@@ -450,8 +450,6 @@
         "assets/stacks/node-ts/eslint.config.mjs",
         "assets/stacks/python/.editorconfig",
         "assets/stacks/python/.pre-commit-config.yaml",
-        "assets/stacks/python/.ruff_cache/.gitignore",
-        "assets/stacks/python/.ruff_cache/CACHEDIR.TAG",
         "assets/stacks/python/README.md",
         "assets/stacks/python/ci-azure-devops.yml",
         "assets/stacks/python/ci-github-actions.yml",
@@ -472,8 +470,8 @@
         "assets/stacks/salesforce-dx/pmd-ruleset.xml",
         "references/scaffold-checklist.md"
       ],
-      "size": 54136,
-      "sha256": "3f8311f3e3a865cae9171d37fcfaaef074e6167a203ca3056d1aa67b2149d0a1",
+      "size": 54058,
+      "sha256": "e0a39adc4b56ec3f01ee4f149836fdee9da88eb93487db02720fa4325473239c",
       "source": "agents/01-discovery-design/ey-project-scaffolder"
     },
     {
