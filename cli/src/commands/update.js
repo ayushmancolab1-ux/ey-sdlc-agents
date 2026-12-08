@@ -2,7 +2,7 @@ import path from 'node:path';
 import { copyDir, diffDirs, exists, removeDir, treeSha } from '../fsutil.js';
 import { lockPath, readLock, recordInstall, writeLock } from '../lockfile.js';
 import { confirm } from '../prompt.js';
-import { expandDir } from '../context.js';
+import { skillDest } from '../context.js';
 
 export async function update(ctx) {
   const { flags, names, source, log } = ctx;
@@ -29,7 +29,7 @@ export async function update(ctx) {
     }
     if (s.deprecated) log.warn(`${name} is deprecated: ${s.deprecated}`);
     for (const { dir, tools } of entry.installs) {
-      const dest = path.join(expandDir(dir, ctx.cwd), name);
+      const dest = skillDest(dir, name, ctx.cwd, Boolean(flags.global));
       const src = path.join(source.skillsDir, name);
       if (exists(dest) && treeSha(dest) === s.sha256) continue;
       const modified = exists(dest) && treeSha(dest) !== entry.sha256;

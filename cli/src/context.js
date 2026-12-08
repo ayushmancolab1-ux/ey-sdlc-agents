@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { list, UsageError } from './args.js';
@@ -8,6 +9,28 @@ import { ask, interactive } from './prompt.js';
 export function expandDir(dir, cwd) {
   if (dir === '~' || dir.startsWith('~/')) return path.join(os.homedir(), ...dir.slice(2).split('/').filter(Boolean));
   return path.join(cwd, ...dir.split('/'));
+}
+
+// <dir>/<name> for a write or delete. In project scope every existing segment below the project root
+// must be a real directory, not a symlink: a cloned repo could otherwise point .claude/skills elsewhere.
+// Global scope allows symlinks (dotfile managers often link ~/.claude) because home is not repo-controlled.
+export function skillDest(dir, name, cwd, global = false) {
+  const dest = path.join(expandDir(dir, cwd), name);
+  if (global) return dest;
+  const rel = path.relative(cwd, dest);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) throw new Error(`${dest} is outside the project`);
+  let cur = cwd;
+  for (const seg of rel.split(path.sep)) {
+    cur = path.join(cur, seg);
+    let st;
+    try {
+      st = fs.lstatSync(cur);
+    } catch {
+      break; // not created yet
+    }
+    if (st.isSymbolicLink()) throw new Error(`${path.relative(cwd, cur)} is a symlink; refusing to write through it`);
+  }
+  return dest;
 }
 
 export async function selectTools(ctx) {

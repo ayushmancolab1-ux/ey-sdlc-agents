@@ -219,3 +219,17 @@ test('a hostile lock.json cannot steer update/remove outside skill folders', () 
   assert.equal(run(['init', '--yes', '--markers'], e).code, 1);
   assert.equal(fs.readFileSync(path.join(victim, 'ey-alpha', 'keep.txt'), 'utf8'), 'keep');
 });
+
+test('project installs refuse to write or delete through a symlinked skills folder', () => {
+  const e = env();
+  const elsewhere = tmp('ey-elsewhere-');
+  fs.mkdirSync(path.join(elsewhere, 'ey-alpha'));
+  fs.writeFileSync(path.join(elsewhere, 'ey-alpha', 'keep.txt'), 'keep');
+  fs.mkdirSync(path.join(e.cwd, '.claude'));
+  fs.symlinkSync(elsewhere, path.join(e.cwd, '.claude', 'skills'), 'dir');
+  const r = run(['add', 'ey-alpha', '--tool', 'claude-code', '--force'], e);
+  assert.equal(r.code, 1);
+  assert.match(r.err, /symlink; refusing/);
+  assert.equal(run(['remove', 'ey-alpha', '--tool', 'claude-code', '--force'], e).code, 1);
+  assert.deepEqual(fs.readdirSync(path.join(elsewhere, 'ey-alpha')), ['keep.txt']);
+});

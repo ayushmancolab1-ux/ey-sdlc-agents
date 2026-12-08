@@ -5,7 +5,7 @@ import { lockPath, readLock, recordInstall, writeLock } from '../lockfile.js';
 import { confirm } from '../prompt.js';
 import { resolveSkills } from '../registry.js';
 import { invocation, plan, toolById } from '../targets.js';
-import { expandDir, findPython, selectTools } from '../context.js';
+import { skillDest, findPython, selectTools } from '../context.js';
 
 export async function add(ctx) {
   const { flags, names, source, log } = ctx;
@@ -27,7 +27,7 @@ export async function add(ctx) {
     for (const s of skills) {
       const src = path.join(source.skillsDir, s.name);
       if (!exists(src)) throw new Error(`source is missing skills/${s.name}; rebuild the source repo`);
-      const dest = path.join(expandDir(dir, ctx.cwd), s.name);
+      const dest = skillDest(dir, s.name, ctx.cwd, Boolean(flags.global));
       if (exists(dest)) {
         const current = treeSha(dest);
         if (current === s.sha256) {

@@ -4,7 +4,7 @@ import { exists, removeDir, treeSha } from '../fsutil.js';
 import { lockPath, readLock, recordRemove, writeLock } from '../lockfile.js';
 import { confirm } from '../prompt.js';
 import { plan } from '../targets.js';
-import { expandDir } from '../context.js';
+import { skillDest } from '../context.js';
 
 export async function remove(ctx) {
   const { flags, names, source, log } = ctx;
@@ -22,7 +22,7 @@ export async function remove(ctx) {
     const dirs = toolDirs ?? entry?.installs.map((i) => i.dir) ?? [];
     if (!dirs.length) log.warn(`${name} is not in ${path.basename(lockFile)}; pass --tool to remove it from a tool's folder`);
     for (const dir of dirs) {
-      const dest = path.join(expandDir(dir, ctx.cwd), name);
+      const dest = skillDest(dir, name, ctx.cwd, Boolean(flags.global));
       if (!exists(dest)) {
         recordRemove(lock, name, dir);
         continue;
