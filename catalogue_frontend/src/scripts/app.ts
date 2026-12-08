@@ -60,3 +60,24 @@ document.querySelectorAll<HTMLElement>('[data-pager]').forEach((nav) => {
   nav.hidden = false;
   show(0);
 });
+
+// Dock: icons grow from 40px to 60px as the pointer nears them (within 100px), like a macOS dock.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
+  const [BASE, MAG, DIST] = [40, 60, 100];
+  document.querySelectorAll<HTMLElement>('.circles').forEach((dock) => {
+    const icons = [...dock.querySelectorAll<HTMLElement>('.circle')];
+    let frame = 0;
+    dock.addEventListener('mousemove', (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => icons.forEach((icon) => {
+        const r = icon.getBoundingClientRect();
+        const d = Math.abs(e.clientX - (r.left + r.width / 2));
+        icon.style.setProperty('--s', `${d >= DIST ? BASE : BASE + (MAG - BASE) * (1 - d / DIST)}px`);
+      }));
+    });
+    dock.addEventListener('mouseleave', () => {
+      cancelAnimationFrame(frame);
+      icons.forEach((icon) => icon.style.removeProperty('--s'));
+    });
+  });
+}
