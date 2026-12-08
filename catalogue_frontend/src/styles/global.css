@@ -6,11 +6,8 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--ey-charcoal);
-  /* Soft EY-yellow wash behind the content; cards stay white. */
-  background:
-    radial-gradient(1100px 560px at 8% -8%, rgba(255, 230, 0, .34), transparent 62%),
-    radial-gradient(900px 520px at 100% 18%, rgba(255, 230, 0, .20), transparent 60%),
-    linear-gradient(180deg, #fffbe3 0%, var(--ey-white) 70%);
+  /* EY-yellow wash running diagonally from bottom left to top right; cards stay white. */
+  background: linear-gradient(to top right, rgba(255, 230, 0, .38) 0%, #fffbe3 38%, #fffef6 55%, rgba(255, 230, 0, .32) 100%);
   background-attachment: fixed;
   line-height: 1.5;
 }
