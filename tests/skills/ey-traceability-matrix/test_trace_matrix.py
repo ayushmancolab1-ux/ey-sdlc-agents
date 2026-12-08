@@ -184,11 +184,11 @@ def test_markdown_csv_and_save(tmp_path):
     md = r.stdout
     assert md.startswith("# Traceability matrix\n") and "- Stories: 5 total, 3 with tests, 2 without tests" in md
     assert "## Matrix" in md and re.search(r"\| STORY-99 \| Export orders to CSV \| untested \| — \|", md)
-    lines = out.read_text().splitlines()
+    lines = out.read_text(encoding="utf-8").splitlines()
     assert lines[0] == "story_id,title,source,status,tests,commits,files" and len(lines) == 6
     saved = repo / ".ey-agents/reports/ey-traceability-matrix"
-    assert (saved / "traceability.csv").read_text() == out.read_text()
-    assert (saved / "traceability.md").read_text() == md
+    assert (saved / "traceability.csv").read_text(encoding="utf-8") == out.read_text(encoding="utf-8")
+    assert (saved / "traceability.md").read_text(encoding="utf-8") == md
     assert len(list(saved.glob("*-*.md"))) == 1  # the timestamped report from --save
 
 

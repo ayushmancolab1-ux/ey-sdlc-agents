@@ -3,6 +3,7 @@ import json
 import sys
 
 import jsonschema
+import pytest
 
 from tests.conftest import ROOT
 from tests.skills.conftest import call, load_script, run_cli
@@ -145,6 +146,7 @@ def test_rerun_timeout_and_copy_results(tmp_path):
     assert r["timeouts"] == 1 and r["exit_codes"][1] is None and out["summary"]["files_parsed"] == 3
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows cannot execute shebang scripts directly")
 def test_rerun_relative_executable_and_no_output(tmp_path):
     (tmp_path / "bin").mkdir()
     script = tmp_path / "bin/noop.py"
@@ -152,6 +154,15 @@ def test_rerun_relative_executable_and_no_output(tmp_path):
     script.chmod(0o755)
     r = call(S, "--path", tmp_path, "--rerun", "bin/noop.py", "--times", "1")
     assert r.returncode == 2 and "{output_dir}" in r.stderr
+
+
+def test_rerun_unexecutable_command_is_usage_error(tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise OSError(193, "%1 is not a valid Win32 application")
+
+    monkeypatch.setattr(S.subprocess, "run", boom)
+    r = call(S, "--path", tmp_path, "--rerun", f"{sys.executable} -c pass", "--times", "1")
+    assert r.returncode == 2 and "cannot execute" in r.stderr
 
 
 def test_rerun_missing_command(tmp_path):

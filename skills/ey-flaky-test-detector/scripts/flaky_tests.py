@@ -137,6 +137,9 @@ def rerun(command: str, times: int, timeout: int, root: Path, copy_globs: list[s
         except subprocess.TimeoutExpired:
             codes.append(None)
             timeouts += 1
+        except OSError as e:  # e.g. a shebang script on Windows (WinError 193)
+            raise ey.UsageError(f"cannot execute '{tokens[0]}': {e}. Run scripts through their interpreter, "
+                                f"e.g. 'python {tokens[0]}'") from e
         for j, f in enumerate(expand(copy_globs)):
             shutil.copy2(f, out_dir / f"copied-{j}-{f.name}")
     return {"command": command, "times": times, "exit_codes": codes, "timeouts": timeouts}
