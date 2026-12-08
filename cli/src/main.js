@@ -62,7 +62,7 @@ export async function main(argv, { cwd = process.cwd() } = {}) {
   try {
     const source = resolveSource({ ref: args.flags.ref });
     const sourceInfo = { repo: source.catalog.repo.github, ref: args.flags.ref ?? 'package', release: source.catalog.release };
-    const lock = readLock(lockPath(cwd, args.flags.global));
+    const lock = readLock(lockPath(cwd, args.flags.global), { catalog: source.catalog, global: Boolean(args.flags.global) });
     return await fn({ ...args, flags: args.flags, names: args.names, source, sourceInfo, log, cwd, lock });
   } catch (e) {
     log.error(e.message);

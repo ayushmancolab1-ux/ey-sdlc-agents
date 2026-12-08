@@ -14,7 +14,7 @@ export async function doctor(ctx) {
   else log.ok('profile: .ey-agents/profile.yaml');
 
   for (const global of [false, true]) {
-    const lock = readLock(lockPath(cwd, global));
+    const lock = readLock(lockPath(cwd, global), { catalog: source.catalog, global, onDrop: (m) => problems.push(m) });
     for (const [name, e] of Object.entries(lock.skills)) {
       for (const { dir } of e.installs) {
         const d = path.join(expandDir(dir, cwd), name);

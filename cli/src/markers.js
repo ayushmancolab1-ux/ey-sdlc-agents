@@ -6,6 +6,7 @@ const END = '<!-- ey-agents:end -->';
 
 // Insert or replace one marker block; idempotent. Returns true when the file changed.
 export function upsertBlock(file, body) {
+  if (fs.existsSync(file) && fs.lstatSync(file).isSymbolicLink()) throw new Error(`${file} is a symlink; not editing it`);
   const block = `${START}\n${body.trim()}\n${END}`;
   const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   const re = new RegExp(`${START}[\\s\\S]*?${END}`);

@@ -3,7 +3,7 @@ import { groupLabel } from '../registry.js';
 
 export async function listCmd(ctx) {
   const { flags, source, log } = ctx;
-  const lock = readLock(lockPath(ctx.cwd, flags.global));
+  const lock = readLock(lockPath(ctx.cwd, flags.global), { catalog: source.catalog, global: Boolean(flags.global) });
   const skills = source.catalog.skills.filter(
     (s) =>
       (!flags.catalog || s.catalog === flags.catalog) &&

@@ -7,7 +7,7 @@ import { expandDir } from '../context.js';
 export async function update(ctx) {
   const { flags, names, source, log } = ctx;
   const lockFile = lockPath(ctx.cwd, flags.global);
-  const lock = readLock(lockFile);
+  const lock = readLock(lockFile, { catalog: source.catalog, global: Boolean(flags.global), onDrop: log.warn });
   const targets = names.length ? names : Object.keys(lock.skills);
   if (!targets.length) {
     log.info('nothing installed (no entries in lock.json)');

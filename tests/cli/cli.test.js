@@ -196,3 +196,26 @@ test('real source: ey-code-review installs into .github/skills for Copilot, and 
   assert.deepEqual(installed(cwd2, '.claude/skills'), ['ey-code-review']);
   assert.ok(!fs.existsSync(path.join(cwd2, '.github')));
 });
+
+test('a hostile lock.json cannot steer update/remove outside skill folders', () => {
+  const e = env();
+  const victim = path.join(e.cwd, 'victim');
+  fs.mkdirSync(path.join(victim, 'ey-alpha'), { recursive: true });
+  fs.writeFileSync(path.join(victim, 'ey-alpha', 'keep.txt'), 'keep');
+  fs.mkdirSync(path.join(e.cwd, '.ey-agents'), { recursive: true });
+  fs.writeFileSync(path.join(e.cwd, '.ey-agents', 'lock.json'), JSON.stringify({
+    skills: {
+      'ey-alpha': { version: '0.1.0', sha256: 'x', installs: [{ dir: 'victim', tools: ['claude-code'] }] },
+      '../escape': { version: '0.1.0', sha256: 'x', installs: [{ dir: '.claude/skills', tools: ['claude-code'] }] },
+    },
+  }));
+  const u = run(['update', '--force'], e);
+  assert.match(u.err, /ignored lock folder 'victim'/);
+  assert.match(u.err, /ignored lock entry '\.\.\/escape'/);
+  assert.equal(run(['remove', 'ey-alpha', '--force'], e).code, 0);
+  assert.equal(fs.readFileSync(path.join(victim, 'ey-alpha', 'keep.txt'), 'utf8'), 'keep');
+  assert.equal(run(['remove', '../victim', '--force'], e).code, 2);
+  fs.symlinkSync(path.join(victim, 'ey-alpha', 'keep.txt'), path.join(e.cwd, 'AGENTS.md'));
+  assert.equal(run(['init', '--yes', '--markers'], e).code, 1);
+  assert.equal(fs.readFileSync(path.join(victim, 'ey-alpha', 'keep.txt'), 'utf8'), 'keep');
+});

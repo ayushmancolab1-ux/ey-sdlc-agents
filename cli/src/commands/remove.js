@@ -10,13 +10,14 @@ export async function remove(ctx) {
   const { flags, names, source, log } = ctx;
   if (!names.length) throw new UsageError('remove: name at least one installed skill');
   const lockFile = lockPath(ctx.cwd, flags.global);
-  const lock = readLock(lockFile);
+  const lock = readLock(lockFile, { catalog: source.catalog, global: Boolean(flags.global), onDrop: log.warn });
   const toolDirs = flags.tool
     ? plan(source.catalog, String(flags.tool).split(','), { global: Boolean(flags.global), layout: flags.layout ?? 'dedupe' }).dirs.map((d) => d.dir)
     : null;
   let removed = 0;
   let kept = 0;
   for (const name of names) {
+    if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(name)) throw new UsageError(`'${name}' is not a skill name`);
     const entry = lock.skills[name];
     const dirs = toolDirs ?? entry?.installs.map((i) => i.dir) ?? [];
     if (!dirs.length) log.warn(`${name} is not in ${path.basename(lockFile)}; pass --tool to remove it from a tool's folder`);

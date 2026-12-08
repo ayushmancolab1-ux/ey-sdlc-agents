@@ -20,7 +20,7 @@ export async function add(ctx) {
   if (!p.dirs.length) throw new UsageError('nothing to install for the chosen tools');
 
   const lockFile = lockPath(ctx.cwd, flags.global);
-  const lock = readLock(lockFile);
+  const lock = readLock(lockFile, { catalog: source.catalog, global: Boolean(flags.global), onDrop: log.warn });
   let installed = 0;
   let kept = 0;
   for (const { dir, tools: ids } of p.dirs) {

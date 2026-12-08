@@ -7,9 +7,29 @@ export function lockPath(cwd, global) {
   return path.join(global ? os.homedir() : cwd, '.ey-agents', 'lock.json');
 }
 
-export function readLock(file) {
-  const lock = readJson(file, null) ?? { schema_version: 1, skills: {} };
-  lock.skills ??= {};
+const SKILL_NAME = /^[a-z0-9][a-z0-9-]{0,63}$/;
+
+// lock.json is committed to repositories, so it is untrusted input: keep only entries whose folder is
+// a catalogue tool folder for this scope and whose key is a plain skill name. Anything else could make
+// update/remove write or delete outside the skill folders.
+export function readLock(file, { catalog, global = false, onDrop = () => {} } = {}) {
+  const raw = readJson(file, null);
+  const lock = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : { schema_version: 1 };
+  const skills = lock.skills && typeof lock.skills === 'object' ? lock.skills : {};
+  const allowed = new Set((catalog?.tools ?? []).map((t) => (global ? t.global : t.project)).filter(Boolean));
+  lock.skills = {};
+  for (const [name, e] of Object.entries(skills)) {
+    if (!SKILL_NAME.test(name) || !Array.isArray(e?.installs)) {
+      onDrop(`ignored lock entry '${name}'`);
+      continue;
+    }
+    const installs = e.installs.filter((i) => {
+      const ok = typeof i?.dir === 'string' && allowed.has(i.dir);
+      if (!ok) onDrop(`ignored lock folder '${i?.dir}' for ${name} (not a known skills folder)`);
+      return ok;
+    });
+    if (installs.length) lock.skills[name] = { ...e, installs };
+  }
   return lock;
 }
 
