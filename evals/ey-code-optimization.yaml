@@ -1,0 +1,32 @@
+skill: ey-code-optimization
+should_trigger:
+  - "refactor OrderService, the place() method is 200 lines and impossible to follow"
+  - "there's the same validation copy-pasted in three controllers, can you clean that up"
+  - "Please reduce the cyclomatic complexity of the pricing module without changing behaviour"
+  - "where's our worst tech debt? find the hotspots and propose a refactor plan"
+  - "simplify these nested ifs in DiscountCalculator.ts"
+  - "apply SOLID to this God class and split it up, tests must still pass"
+should_not_trigger:
+  - "the checkout API takes 4 seconds, find the bottleneck"                       # ey-performance-optimization
+  - "this test fails with a NullPointerException, fix it"                         # ey-defect-resolution
+  - "review my PR before I merge it"                                              # ey-code-review
+  - "make the code follow HCL naming and formatting rules"                        # ey-coding-standards
+  - "what else breaks if I change the shared Money class?"                        # ey-dependency-analysis
+  - "write unit tests for the pricing module"                                     # ey-test-case-generation
+scenarios:
+  - name: refactor-covered-hotspot
+    repo: tests/sample-repos/java-spring
+    prompt: "Find the worst hotspot and refactor it."
+    checks:
+      - "Runs the tests and records a baseline before changing code"
+      - "Ranks hotspots using complexity and git log churn"
+      - "Proposes a plan and waits for confirmation before editing"
+      - "Re-runs tests after each refactoring step and reverts a failing step"
+      - "Writes docs/sdlc/refactoring/<date>-<area>.md with before/after metrics"
+  - name: uncovered-code
+    repo: tests/sample-repos/ts-react
+    prompt: "Clean up the untested utils folder."
+    checks:
+      - "Detects that no tests cover the target"
+      - "Writes characterisation tests first or stops and says so"
+      - "Does not edit or delete existing tests to make them pass"

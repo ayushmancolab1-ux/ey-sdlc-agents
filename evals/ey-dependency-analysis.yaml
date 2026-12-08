@@ -1,0 +1,30 @@
+skill: ey-dependency-analysis
+should_trigger:
+  - "what does this branch affect? I need an impact analysis before the release"
+  - "if I change the shared Money class, what else breaks?"
+  - "We want to upgrade Spring Boot from 2.7 to 3.2, which modules are impacted"
+  - "draw me a dependency graph of the modules and flag any circular dependencies"
+  - "Is the orders module violating our layering? controllers seem to call repositories directly"
+  - "we're renaming the Discount__c field, what flows, classes and LWCs use it"
+should_not_trigger:
+  - "check our npm dependencies for known CVEs"                                 # ey-security-testing
+  - "I'm new to this repo, give me an overview of how it's organised"          # ey-repo-map
+  - "run only the tests affected by my change"                                 # ey-test-execution
+  - "review this PR for bugs"                                                  # ey-code-review
+  - "generate a CycloneDX SBOM for the project"                                # ey-sbom-generate
+  - "refactor the orders module to remove duplicated code"                     # ey-code-optimization
+scenarios:
+  - name: shared-component-change
+    repo: tests/sample-repos/java-spring
+    prompt: "What is the impact of my changes on this branch?"
+    checks:
+      - "Lists changed symbols from git diff against the base branch"
+      - "Every impacted area has file:line evidence, an impact rating and a confidence"
+      - "Includes a Mermaid dependency graph and a recommended test scope"
+      - "Writes docs/sdlc/analysis/impact-<date>.md and does not modify source files"
+  - name: salesforce-field-rename
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "We plan to rename a custom field. What is affected?"
+    checks:
+      - "Searches Apex, triggers, LWC and XML metadata (flows, layouts, permission sets) for the field API name"
+      - "Flags the rename as a breaking change and lists the Apex test classes to run"

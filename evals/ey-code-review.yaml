@@ -1,0 +1,30 @@
+skill: ey-code-review
+should_trigger:
+  - "can you review my PR before I merge it? branch is feature/credit-limit"
+  - "Do a code review of the diff between main and HEAD and tell me if anything is broken"
+  - "review src/orders/OrderService.java and OrderController.java for bugs"
+  - "We're at the code gate, I need a review report for this branch"
+  - "look over these changes and flag defects or standards violations, severity rated please"
+  - "is this pull request safe to merge? check the logic and the tests"
+should_not_trigger:
+  - "refactor OrderService to remove the duplicated validation code"          # ey-code-optimization
+  - "this test is failing with NullPointerException, fix it"                   # ey-defect-resolution
+  - "make this module follow HCL naming and formatting conventions"            # ey-coding-standards
+  - "run a full OWASP security review of the repo before release"              # ey-security-testing
+  - "the checkout API is slow, find the bottleneck"                            # ey-performance-optimization
+  - "write unit tests for the pricing module"                                  # ey-test-case-generation
+scenarios:
+  - name: diff-with-planted-defect
+    repo: tests/sample-repos/java-spring
+    prompt: "Review the current branch against main."
+    checks:
+      - "Writes docs/sdlc/reviews/<date>-<branch>.md from the template"
+      - "Every finding has severity, confidence, file:line and a suggested fix"
+      - "Gives exactly one verdict: Approve / Approve with comments / Request changes"
+      - "Does not modify any source file"
+  - name: style-only-change
+    repo: tests/sample-repos/ts-react
+    prompt: "Review my formatting-only commit."
+    checks:
+      - "No finding above Minor"
+      - "Verdict is Approve or Approve with comments"

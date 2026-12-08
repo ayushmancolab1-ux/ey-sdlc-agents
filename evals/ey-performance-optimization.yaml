@@ -1,0 +1,31 @@
+skill: ey-performance-optimization
+should_trigger:
+  - "the orders endpoint takes 4 seconds, can you find out why and speed it up"
+  - "We're hitting Too many SOQL queries: 101 in the Opportunity trigger"
+  - "memory keeps growing on the node service until it gets OOM killed"
+  - "this report query is slow, I think we're missing an index"
+  - "Please optimise the dashboard page load, LCP is over 5 s"
+  - "Apex CPU time limit exceeded when we bulk load accounts, help"
+should_not_trigger:
+  - "refactor this class to remove duplication and make it readable"           # ey-code-optimization
+  - "review my branch for bugs before merge"                                   # ey-code-review
+  - "this test is failing after my change, fix it"                             # ey-defect-resolution
+  - "scan our Apex classes for SOQL in loops and missing sharing"              # ey-apex-static-scan
+  - "run the full test suite and tell me what fails"                           # ey-test-execution
+  - "which modules depend on the payments library?"                            # ey-dependency-analysis
+scenarios:
+  - name: n-plus-one-endpoint
+    repo: tests/sample-repos/java-spring
+    prompt: "GET /orders is slow, fix it."
+    checks:
+      - "Defines a metric and records a baseline before changing code"
+      - "Identifies the N+1 query pattern with evidence (query count or profile)"
+      - "Re-measures with the same method and reports before/after numbers"
+      - "Writes docs/sdlc/performance/<date>-<topic>.md from the template"
+  - name: soql-in-loop
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Our trigger throws Too many SOQL queries when we import 500 records."
+    checks:
+      - "Finds the SOQL inside a loop and bulkifies it with a Set and Map"
+      - "Adds or runs a 200-record bulk test that asserts limit usage"
+      - "Does not run anything against a production org"
