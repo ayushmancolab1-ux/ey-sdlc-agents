@@ -1,0 +1,53 @@
+{
+  "code": 1,
+  "context": "DeployMetadataValidate",
+  "commandName": "DeployMetadataValidate",
+  "message": "Failed to validate the deployment (0Af5g00000AbCdE). Due To: Test failures",
+  "name": "FailedValidationError",
+  "status": 1,
+  "exitCode": 1,
+  "data": {
+    "id": "0Af5g00000AbCdE",
+    "status": "Failed",
+    "success": false,
+    "checkOnly": true,
+    "numberComponentsDeployed": 3,
+    "numberComponentErrors": 1,
+    "numberTestsCompleted": 2,
+    "numberTestErrors": 1,
+    "details": {
+      "componentFailures": {
+        "componentType": "ApexClass",
+        "fullName": "AccountService",
+        "fileName": "force-app/main/default/classes/AccountService.cls",
+        "lineNumber": "12",
+        "columnNumber": "9",
+        "problem": "Variable does not exist: nme",
+        "problemType": "Error"
+      },
+      "runTestResult": {
+        "numTestsRun": "2",
+        "numFailures": "1",
+        "failures": [
+          {
+            "name": "AccountServiceTest",
+            "methodName": "tiersGold",
+            "message": "System.AssertException: Assertion Failed: Expected: Gold, Actual: Silver",
+            "stackTrace": "Class.AccountServiceTest.tiersGold: line 11, column 1",
+            "type": "Class"
+          }
+        ],
+        "codeCoverage": [
+          { "name": "AccountService", "type": "Class", "numLocations": "10", "numLocationsNotCovered": "4" },
+          { "name": "AccountTrigger", "type": "Trigger", "numLocations": "4", "numLocationsNotCovered": "0" },
+          { "name": "EmptyThing", "type": "Class", "numLocations": "0", "numLocationsNotCovered": "0" }
+        ],
+        "codeCoverageWarnings": {
+          "name": "AccountService",
+          "message": "Test coverage of selected Apex Class is 60%, at least 75% test coverage is required"
+        }
+      }
+    }
+  },
+  "warnings": []
+}

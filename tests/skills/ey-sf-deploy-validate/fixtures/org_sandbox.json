@@ -1,0 +1,15 @@
+{
+  "status": 0,
+  "result": {
+    "id": "00D5g0000012AbCEAU",
+    "apiVersion": "62.0",
+    "accessToken": "__TOKEN__",
+    "instanceUrl": "https://example--qa.sandbox.my.salesforce.com",
+    "username": "qa.user@example.invalid",
+    "clientId": "PlatformCLI",
+    "connectedStatus": "Connected",
+    "alias": "qa",
+    "isSandbox": true
+  },
+  "warnings": []
+}

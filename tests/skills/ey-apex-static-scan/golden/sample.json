@@ -1,0 +1,109 @@
+{
+  "tool": "ey-apex-static-scan",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "engine": "builtin",
+    "files_scanned": {
+      "apex": 3,
+      "lwc": 1
+    },
+    "findings": 7,
+    "by_severity": {
+      "critical": 0,
+      "high": 4,
+      "medium": 1,
+      "low": 2,
+      "info": 0
+    },
+    "by_rule": {
+      "EY-APEX-001": 1,
+      "EY-APEX-002": 1,
+      "EY-APEX-004": 1,
+      "EY-APEX-005": 1,
+      "EY-APEX-006": 2,
+      "EY-APEX-009": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "EY-APEX-001:force-app/main/default/classes/AccountService.cls:5",
+      "rule": "EY-APEX-001",
+      "severity": "high",
+      "message": "SOQL query inside a loop",
+      "file": "force-app/main/default/classes/AccountService.cls",
+      "line": 5,
+      "end_line": 5,
+      "recommendation": "Move the query before the loop and query in bulk (WHERE Id IN :ids), then use a Map.",
+      "confidence": "high"
+    },
+    {
+      "id": "EY-APEX-002:force-app/main/default/classes/AccountService.cls:7",
+      "rule": "EY-APEX-002",
+      "severity": "high",
+      "message": "DML statement inside a loop: update",
+      "file": "force-app/main/default/classes/AccountService.cls",
+      "line": 7,
+      "end_line": 7,
+      "recommendation": "Collect records in a List inside the loop and run one DML statement after it.",
+      "confidence": "high"
+    },
+    {
+      "id": "EY-APEX-005:force-app/main/default/classes/AccountService.cls:12",
+      "rule": "EY-APEX-005",
+      "severity": "high",
+      "message": "Possible SOQL injection in dynamic query",
+      "file": "force-app/main/default/classes/AccountService.cls",
+      "line": 12,
+      "end_line": 12,
+      "recommendation": "Use bind variables (Database.queryWithBinds or :var) or String.escapeSingleQuotes on user input.",
+      "confidence": "medium"
+    },
+    {
+      "id": "EY-APEX-009:force-app/main/default/lwc/accountList/accountList.js:8",
+      "rule": "EY-APEX-009",
+      "severity": "high",
+      "message": "Unsafe DOM manipulation in LWC: innerHTML",
+      "file": "force-app/main/default/lwc/accountList/accountList.js",
+      "line": 8,
+      "end_line": 8,
+      "recommendation": "Render through the template (data binding) or lightning-formatted-rich-text instead of raw HTML.",
+      "confidence": "medium"
+    },
+    {
+      "id": "EY-APEX-004:force-app/main/default/classes/AccountService.cls:1",
+      "rule": "EY-APEX-004",
+      "severity": "medium",
+      "message": "Class without a sharing declaration: AccountService",
+      "file": "force-app/main/default/classes/AccountService.cls",
+      "line": 1,
+      "end_line": 1,
+      "recommendation": "Declare 'with sharing' (or 'inherited sharing'); use 'without sharing' only with a documented reason.",
+      "confidence": "high"
+    },
+    {
+      "id": "EY-APEX-006:force-app/main/default/classes/AccountService.cls:5",
+      "rule": "EY-APEX-006",
+      "severity": "low",
+      "message": "SOQL without CRUD/FLS enforcement",
+      "file": "force-app/main/default/classes/AccountService.cls",
+      "line": 5,
+      "end_line": 5,
+      "recommendation": "Add WITH USER_MODE (or AccessLevel.USER_MODE), or Security.stripInaccessible on the results.",
+      "confidence": "low"
+    },
+    {
+      "id": "EY-APEX-006:force-app/main/default/classes/AccountService.cls:12",
+      "rule": "EY-APEX-006",
+      "severity": "low",
+      "message": "SOQL without CRUD/FLS enforcement",
+      "file": "force-app/main/default/classes/AccountService.cls",
+      "line": 12,
+      "end_line": 12,
+      "recommendation": "Add WITH USER_MODE (or AccessLevel.USER_MODE), or Security.stripInaccessible on the results.",
+      "confidence": "low"
+    }
+  ],
+  "artifacts": {}
+}

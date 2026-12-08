@@ -1,0 +1,4 @@
+{
+  "packageDirectories": [{ "path": "force-app", "default": true }, { "path": "extra\\" }],
+  "sourceApiVersion": "62.0"
+}

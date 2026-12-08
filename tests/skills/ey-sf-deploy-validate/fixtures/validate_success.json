@@ -1,0 +1,26 @@
+{
+  "status": 0,
+  "result": {
+    "id": "0Af5g00000XyZaB",
+    "status": "Succeeded",
+    "success": true,
+    "checkOnly": true,
+    "numberComponentsDeployed": 5,
+    "numberComponentErrors": 0,
+    "numberTestsCompleted": 3,
+    "numberTestErrors": 0,
+    "details": {
+      "componentSuccesses": [{ "componentType": "ApexClass", "fullName": "AccountService", "success": true }],
+      "componentFailures": [
+        { "componentType": "ApexClass", "fullName": "Legacy", "fileName": "", "lineNumber": "0",
+          "problem": "Deprecated API version", "problemType": "Warning" }
+      ],
+      "runTestResult": {
+        "numTestsRun": 3,
+        "numFailures": 0,
+        "codeCoverage": [{ "name": "AccountService", "type": "Class", "numLocations": 10, "numLocationsNotCovered": 1 }]
+      }
+    }
+  },
+  "warnings": []
+}
