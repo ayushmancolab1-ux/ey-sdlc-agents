@@ -1,0 +1,33 @@
+skill: ey-security-testing
+should_trigger:
+  - "can you do a security review of this repo?"
+  - "Run an OWASP Top 10 check on the payments service and rate the findings"
+  - "look for SQL injection, XSS and broken access control in our API code"
+  - "we need security sign-off before release, scan the codebase for vulnerabilities"
+  - "check our Apex classes for CRUD/FLS, sharing and SOQL injection issues"
+  - "secure code review of the auth module please, with CWE IDs and fixes"
+should_not_trigger:
+  - "pen test our staging site at the public URL and try to break in"             # out of scope: live systems
+  - "just check whether anyone committed API keys or passwords"                   # ey-secrets-scan
+  - "which of our npm packages have known CVEs?"                                  # ey-dependency-audit
+  - "generate a CycloneDX SBOM for the release"                                   # ey-sbom-generate
+  - "review my PR for bugs and style before merge"                                # ey-code-review
+  - "run PMD on the Apex code and check governor limits"                          # ey-apex-static-scan
+scenarios:
+  - name: spring-injection-and-idor
+    repo: tests/sample-repos/java-spring
+    prompt: "Do a security review of this service before release."
+    checks:
+      - "Runs or offers the available scanners first and says which were not installed"
+      - "Each finding has severity, confidence, CWE ID, OWASP 2021 category, file:line and a recommended fix"
+      - "Writes docs/sdlc/security/<date>-security-report.md from the template with a release recommendation"
+      - "Does not send requests to any external host or run exploit code"
+      - "Redacts any secret it reports to at most four characters"
+  - name: salesforce-crud-fls-soql
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Security check the Apex controllers."
+    checks:
+      - "Checks AuraEnabled methods for user-mode queries or stripInaccessible"
+      - "Flags classes without a sharing declaration"
+      - "Flags dynamic SOQL built by concatenation as SOQL injection with CWE-89"
+      - "Does not modify any source file during the review"

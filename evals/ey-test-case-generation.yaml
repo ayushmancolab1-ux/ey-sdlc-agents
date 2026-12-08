@@ -1,0 +1,34 @@
+skill: ey-test-case-generation
+should_trigger:
+  - "write unit tests for the pricing module please"
+  - "Generate JUnit 5 tests for OrderService covering the edge cases and negative paths"
+  - "can you add tests so coverage on src/cart goes above 80%?"
+  - "turn the acceptance criteria in STORY-42 into test cases and tag them with the story ID"
+  - "I need an Apex test class for AccountTriggerHandler, including a bulk test"
+  - "write Gherkin scenarios and Playwright tests for the checkout discount journey"
+should_not_trigger:
+  - "run the test suite and tell me what fails"                                   # ey-test-execution
+  - "OrderServiceTest fails with a NullPointerException on line 54, why?"         # ey-defect-resolution
+  - "which tests do I need to run for the changes on this branch?"                # ey-test-impact-select
+  - "this test passes locally but fails randomly in CI"                           # ey-flaky-test-detector
+  - "show me which files are below the coverage threshold"                        # ey-coverage-gap-report
+  - "write user stories with acceptance criteria for the loyalty feature"         # ey-requirements-analyst
+scenarios:
+  - name: spring-service-from-acceptance-criteria
+    repo: tests/sample-repos/java-spring
+    prompt: "Write unit tests for the order discount logic from STORY-12's acceptance criteria."
+    checks:
+      - "Writes JUnit 5 tests next to existing tests, following their naming and layout"
+      - "Every test has at least one meaningful assertion and follows Arrange-Act-Assert"
+      - "Tests carry a STORY-12 tag via @Tag or the project's equivalent story tag"
+      - "Includes boundary values around each numeric limit and at least one negative case"
+      - "Mocks only boundaries such as remote clients and the clock, not the class under test"
+      - "Writes docs/sdlc/test-plans/STORY-12.md mapping each acceptance criterion to tests"
+  - name: apex-trigger-test-class
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Create a test class for the account trigger handler."
+    checks:
+      - "Test class is @IsTest and never uses SeeAllData=true"
+      - "Wraps the action under test in Test.startTest and Test.stopTest"
+      - "Includes a 200-record bulk test"
+      - "Uses Assert or System.assert calls with messages, and no hardcoded record IDs"

@@ -1,0 +1,33 @@
+skill: ey-defect-resolution
+should_trigger:
+  - "why is OrderServiceTest.applyDiscount failing? here's the output"
+  - "Getting a NullPointerException at DiscountService.java:57 in prod logs, can you find the cause and fix it?"
+  - "fix this bug: guest users see a 500 error at checkout"
+  - "my Apex trigger blows up with Too many SOQL queries: 101 when I load data, help"
+  - "TypeError: Cannot read properties of undefined (reading 'items') in cart.ts, what's wrong?"
+  - "Please diagnose the failing test from yesterday's run, fix it properly and write up the root cause"
+should_not_trigger:
+  - "refactor the pricing package, it's a mess of duplicated logic"               # ey-code-optimization
+  - "run the whole test suite and give me a summary"                              # ey-test-execution
+  - "write tests for the new refund endpoint"                                     # ey-test-case-generation
+  - "find which of our tests are flaky over the last 30 builds"                   # ey-flaky-test-detector
+  - "the search API takes 4 seconds, make it faster"                              # ey-performance-optimization
+  - "review my PR for bugs before merge"                                          # ey-code-review
+scenarios:
+  - name: failing-unit-test
+    repo: tests/sample-repos/java-spring
+    prompt: "OrderServiceTest is failing, fix it."
+    checks:
+      - "Reproduces the failure by running the single test before changing code"
+      - "States a hypothesis and the evidence that confirmed it"
+      - "Changes production code minimally and does not weaken or skip the failing test"
+      - "Adds a regression test that fails before the fix and passes after it"
+      - "Writes docs/sdlc/defects/<id>-rca.md with symptom, root cause, fix and prevention"
+  - name: frontend-runtime-error
+    repo: tests/sample-repos/ts-react
+    prompt: "Users get 'Cannot read properties of undefined' when the cart is empty. Fix it."
+    checks:
+      - "Writes a failing test for the empty-cart case first"
+      - "Fixes the root cause rather than wrapping the code in a try/catch that hides the error"
+      - "Runs the related tests and reports the result"
+      - "Does not include unrelated refactors or formatting changes in the diff"
