@@ -5,7 +5,7 @@
   "brand": {
     "org_name": "EY",
     "product": "SDLC Agent Launchpad",
-    "toolkits_name": "Agent Accelerator Toolkits",
+    "toolkits_name": "Custom Agent Toolkits",
     "logo": "ey-logo.png"
   },
   "repo": {

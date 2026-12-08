@@ -7,7 +7,7 @@ release: "2026.12.1"         # repo release (tags vYYYY.MM.N); also the Claude p
 brand:
   org_name: "EY"
   product: "SDLC Agent Launchpad"
-  toolkits_name: "Agent Accelerator Toolkits"
+  toolkits_name: "Custom Agent Toolkits"
   logo: ey-logo.png            # file in planning/reference/brand/ (official asset, copied as-is)
 repo:
   github: "ayushmancolab1-ux/ey-sdlc-agents"

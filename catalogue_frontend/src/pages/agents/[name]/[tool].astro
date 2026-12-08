@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SkillDetail from '../../../components/SkillDetail.astro';
+import { R, skills, type Skill } from '../../../lib/data';
+import { crumbs } from '../../../lib/route';
+export function getStaticPaths() {
+  return skills.flatMap((skill) => R.tools.map((tool) => ({ params: { name: skill.name, tool: tool.id }, props: { skill, tool } })));
+}
+const { skill, tool } = Astro.props as { skill: Skill; tool: (typeof R.tools)[number] };
+---
+<Base title={`${skill.display} for ${tool.label}`} description={`Install ${skill.display} for ${tool.label}: zip, command or agent instructions.`}>
+  <SkillDetail skill={skill} tool={tool} {...crumbs(skill)} />
+</Base>

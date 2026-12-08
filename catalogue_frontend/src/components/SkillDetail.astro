@@ -1,21 +1,41 @@
 ---
+// Agent overview (no tool) or the install page for one coding agent (tool set).
 import Icon from './Icon.astro';
 import Badges from './Badges.astro';
-import DownloadButton from './DownloadButton.astro';
-import AddToBundle from './AddToBundle.astro';
-import InstallTabs from './InstallTabs.astro';
+import AgentCircles from './AgentCircles.astro';
 import FileTree from './FileTree.astro';
-import { byName, u, type Skill } from '../lib/data';
+import Cmd from './Cmd.astro';
+import { BRAND, R, byName, invoke, npx, skillZip, u, type Skill } from '../lib/data';
 import { render } from '../lib/md.js';
-interface Props { skill: Skill; group: string; groupHref: string; root: string; rootHref: string }
-const { skill, group, groupHref, root, rootHref } = Astro.props;
+type Tool = (typeof R.tools)[number];
+interface Props { skill: Skill; tool?: Tool; group: string; groupHref: string; root: string; rootHref: string }
+const { skill, tool, group, groupHref, root, rootHref } = Astro.props;
 const s = skill as any;
 const sec = s.sections ?? {};
 const link = (h: string) => (/^[a-z]+:|^#|^\//i.test(h) ? h : u(`downloads/skills/${s.name}/${h}`));
 const md = (t?: string) => render(t ?? '', link);
+const zip = tool ? skillZip(tool.id, s.name) : '';
+// With SITE_URL set (Pages build) the link is absolute at build time; otherwise app.ts fills {ORIGIN} in the browser.
+const zipUrl = tool ? (Astro.site ? new URL(zip, Astro.site).href : `{ORIGIN}${zip}`) : '';
+const cmd = tool ? `${npx} add ${s.name} --tool ${tool.id}` : '';
+const isToolkit = s.catalog === 'toolkit';
+// A prompt the user pastes into their coding agent so it installs the skill itself.
+const agentPrompt = tool ? [
+  `Install the "${s.display}" skill (${s.name}) for ${tool.label} in this repository.`,
+  `1. From the repository root, run: ${cmd}`,
+  `   (needs Node 18+ and git access to github.com/${R.repo.github}).`,
+  `2. If that command can't run, download ${zipUrl} and unzip it at the repository root so the skill ends up in ${tool.project}/${s.name}/.`,
+  `3. Check that ${tool.project}/${s.name}/SKILL.md exists${isToolkit ? ' and that Python 3.10+ is available (python3 --version, or py -3 --version on Windows)' : ''}.`,
+  `4. If .ey-agents/profile.yaml does not exist, run: ${npx} init --yes`,
+  `5. Tell me what you installed and how to use it${tool.invoke ? ` (invoke it with ${invoke(tool, s.name)})` : ' (it triggers from its description)'}.`,
+  `Don't change any other files.`,
+].join('\n') : '';
 ---
 <div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href={rootHref}>{root}</a> / <a href={groupHref}>{group}</a> / <span aria-current="page">{s.display}</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={rootHref}>{root}</a>{' / '}<a href={groupHref}>{group}</a>{' / '}
+    {tool ? <><a href={u(`agents/${s.name}`)}>{s.display}</a>{' / '}<span aria-current="page">{tool.label}</span></> : <span aria-current="page">{s.display}</span>}
+  </nav>
   <div class="detail-head">
     <div>
       <h1><span class="ico"><Icon name={s.icon} size={22} /></span>{s.display}</h1>
@@ -24,20 +44,50 @@ const md = (t?: string) => render(t ?? '', link);
       <Badges skill={skill} />
       {s.deprecated && <p class="badge warn">Deprecated: {s.deprecated}</p>}
     </div>
-    <div class="actions" style="min-width:260px">
-      <DownloadButton skill={skill} />
-      <AddToBundle name={s.name} display={s.display} />
+    <div class="pick">
+      <p class="pick-label">{tool ? 'Coding agent' : 'Choose your coding agent'}</p>
+      <AgentCircles name={s.name} display={s.display} current={tool?.id} />
     </div>
   </div>
+
+  {tool && (
+    <section class="install" aria-labelledby="install-h">
+      <h2 id="install-h">
+        {BRAND.icons[tool.id] && <img src={u(BRAND.icons[tool.id]!)} alt="" width="28" height="28" />}
+        Install for {tool.label}
+      </h2>
+      <div class="options">
+        <div class="option">
+          <h3>1. Download the zip</h3>
+          <a class="btn btn-primary" href={zip} download><Icon name="download" size={18} /> Download {s.name}.zip</a>
+          <p>Unzip it at your repository root. It creates <code>{tool.project}/{s.name}/</code>{isToolkit && ' (scripts need Python 3.10+)'}.</p>
+        </div>
+        <div class="option">
+          <h3>2. Run the install command</h3>
+          <Cmd initial={cmd} />
+          {tool.global
+            ? <p>For every project on this machine, add <code>--global</code> (installs to <code>{tool.global}/{s.name}/</code>).</p>
+            : <p>{tool.label} reads skills per project only.</p>}
+        </div>
+        <div class="option wide">
+          <h3>3. Or ask {tool.label} to install it</h3>
+          <p>Copy this into {tool.label} and it will run the install for you:</p>
+          <Cmd initial={agentPrompt} label="Copy instructions for the coding agent" />
+        </div>
+      </div>
+      <p class="use"><strong>Use it:</strong> {tool.invoke ? <><code>{invoke(tool, s.name)}</code>, or just ask; it also triggers from its description.</> : 'ask naturally; it triggers from its description.'}</p>
+    </section>
+  )}
+
   <div class="cols">
     <div class="prose">
       <h2>What it does</h2>
       {sec.purpose && <p>{sec.purpose}</p>}
       <p>{s.description}</p>
       {s.requires && <p><strong>Requirements:</strong> {s.requires}</p>}
-      <h2>When it triggers</h2>
+      <h2>When to use it</h2>
       <Fragment set:html={md(sec['When to use'])} />
-      <h2>When not to use</h2>
+      <h2>When not to use it</h2>
       <Fragment set:html={md(sec['When not to use'])} />
       {s.scripts?.length > 0 && (
         <>
@@ -59,13 +109,11 @@ const md = (t?: string) => render(t ?? '', link);
       {sec['Human gate'] && (<><h2>Human gate</h2><Fragment set:html={md(sec['Human gate'])} /></>)}
       <h2>Guardrails</h2>
       <Fragment set:html={md(sec.Guardrails)} />
-      <h2>Install</h2>
-      <InstallTabs names={[s.name]} id="install" />
     </div>
     <aside>
       <div class="prose"><h2>Works with</h2></div>
       <div class="chips">
-        {(s.works_with ?? []).filter((n: string) => byName.has(n)).map((n: string) => <a href={u(`agents/${n}`)}>{byName.get(n)!.display}</a>)}
+        {(s.works_with ?? []).filter((n: string) => byName.has(n)).map((n: string) => <a href={u(tool ? `agents/${n}/${tool.id}` : `agents/${n}`)}>{byName.get(n)!.display}</a>)}
       </div>
       <div class="prose"><h2>Files</h2></div>
       <FileTree skill={skill} />

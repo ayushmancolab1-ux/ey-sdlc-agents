@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ToolPicker from '../../components/ToolPicker.astro';
 import AgentCard from '../../components/AgentCard.astro';
 import Icon from '../../components/Icon.astro';
 import { R, toolkit, u } from '../../lib/data';
@@ -11,7 +10,6 @@ const { kit } = Astro.props as { kit: (typeof R.kits)[number] };
 const ks = toolkit.filter((s) => s.kit === kit.id).sort((a, b) => a.order - b.order);
 ---
 <Base title={kit.title} description={kit.explainer}>
-  <ToolPicker />
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href={u('#toolkits-h')}>{R.brand.toolkits_name}</a> / <span aria-current="page">{kit.title}</span></nav>
     <div class="detail-head">
@@ -19,13 +17,13 @@ const ks = toolkit.filter((s) => s.kit === kit.id).sort((a, b) => a.order - b.or
         <h1><span class="ico"><Icon name={kit.icon} size={22} /></span>{kit.title}</h1>
         <p>{kit.explainer}</p>
       </div>
-      {ks.length > 0 && <button type="button" class="btn btn-primary" data-add-many={ks.map((s) => s.name).join(',')}><Icon name="plus" size={18} /> Add whole kit</button>}
     </div>
     <div class="prose">
       <h2>Requirements</h2>
       <ul>{ks.filter((s) => (s as any).requires).map((s) => <li><strong>{s.display}:</strong> {(s as any).requires}</li>)}</ul>
     </div>
     {ks.length === 0 && <p class="empty">Skills for this kit are on their way.</p>}
+    {ks.length > 0 && <p>Install the whole kit: <code>{`npx github:${R.repo.github} add bundle:toolkit-${kit.id} --tool <tool-id>`}</code></p>}
     <div class="grid" style="margin-top:24px">
       {ks.map((s, i) => (
         <AgentCard skill={s} index={i + 1}>

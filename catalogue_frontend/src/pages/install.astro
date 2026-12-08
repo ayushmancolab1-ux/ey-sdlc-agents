@@ -16,7 +16,7 @@ const VERIFY: Record<string, string> = {
     <h1 style="margin-top:32px">Install guide</h1>
     <p>Skills are plain folders with a <code>SKILL.md</code>. Install them with the CLI (Node 18+, uses your own git credentials) or unzip a download at your repository root. Toolkit skills also need <strong>Python 3.10+</strong> (<code>python3</code>, or <code>py -3</code> on Windows).</p>
     <h2>1. Set up the project profile (once per repository)</h2>
-    <Cmd tpl="" initial={`${npx} init`} />
+    <Cmd initial={`${npx} init`} />
     <p>Creates <code>.ey-agents/profile.yaml</code> with your stack, standards packs, gates and output paths. Every agent reads it. Add <code>--markers</code> to add a short pointer block to <code>AGENTS.md</code>, <code>CLAUDE.md</code> and <code>.github/copilot-instructions.md</code>.</p>
     <h2>2. Install for your coding agent</h2>
     <table class="simple">
@@ -30,14 +30,14 @@ const VERIFY: Record<string, string> = {
     {R.tools.map((t) => (
       <>
         <h3 id={t.id}>{t.label}</h3>
-        <Cmd tpl="" initial={`${npx} add ey-code-review ey-test-case-generation --tool ${t.id}`} />
+        <Cmd initial={`${npx} add ey-code-review ey-test-case-generation --tool ${t.id}`} />
         <p><strong>Verify:</strong> {VERIFY[t.id] ?? 'Ask naturally; skills trigger on their description.'}</p>
       </>
     ))}
     <h2>Several tools in one repository</h2>
     <p>The CLI writes each skill once where tools share a folder: <code>--tool claude-code,github-copilot</code> writes only <code>.claude/skills/</code> (Copilot reads it), and Codex, Antigravity and Copilot share <code>.agents/skills/</code>. Use <code>--layout per-tool</code> to write every tool's own folder.</p>
     <h2>Update and remove</h2>
-    <Cmd tpl="" initial={`${npx} update\n${npx} remove ey-code-review`} />
+    <Cmd initial={`${npx} update\n${npx} remove ey-code-review`} />
     <p>The CLI records installs in <code>.ey-agents/lock.json</code> and never overwrites a skill you changed locally without asking.</p>
     <h2>Troubleshooting</h2>
     <ul>

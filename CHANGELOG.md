@@ -9,5 +9,5 @@ All notable changes to this repository. Releases are tagged `vYYYY.MM.N`; each s
 - Standards packs (industry defaults, marked `REPLACE WITH HCL OFFICIAL`): general, Java/Spring, .NET, JavaScript/TypeScript, Python, Salesforce Apex/LWC, security/OWASP.
 - Build pipeline: sync, flatten, strict validation, registry, deterministic zips per skill, bundle and tool, Claude plugin marketplace, drift check.
 - `ey-agents` CLI (Node 18+, no dependencies): init, list, add, remove, update, doctor, bundle, with tool-folder dedupe and a sha256 lock file.
-- Catalogue site (`catalogue_frontend/`): tool picker, search, agent and toolkit pages, install guide, in-browser bundle zips.
+- Catalogue site (`catalogue_frontend/`): agent cards with a circle per coding agent, per-agent install pages (zip download, CLI command, instructions to paste into the coding agent), toolkit pages and an install guide.
 - CI on Linux, macOS and Windows; release and GitHub Pages workflows.

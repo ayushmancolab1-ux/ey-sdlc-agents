@@ -6,6 +6,4 @@ export default defineConfig({
   base: process.env.SITE_BASE || '/',
   trailingSlash: 'ignore',
   build: { format: 'directory', inlineStylesheets: 'always' },
-  // The CLI's pure modules (tool map, dedupe, README template) are shared with the site.
-  vite: { server: { fs: { allow: ['..'] } } },
 });

@@ -1,0 +1,18 @@
+---
+// One circle per coding agent; each opens that agent's install page for this skill.
+import { BRAND, R, u } from '../lib/data';
+interface Props { name: string; display: string; current?: string }
+const { name, display, current } = Astro.props;
+---
+<ul class="circles" aria-label={`Install ${display} for`}>
+  {R.tools.map((t) => (
+    <li>
+      <a class="circle" href={u(`agents/${name}/${t.id}`)} aria-current={t.id === current ? 'page' : undefined}
+         aria-label={`Install ${display} for ${t.label}`} title={t.label}>
+        {BRAND.icons[t.id]
+          ? <img src={u(BRAND.icons[t.id]!)} alt="" width="24" height="24" loading="lazy" />
+          : <span class="chip" aria-hidden="true">{t.label.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
+      </a>
+    </li>
+  ))}
+</ul>

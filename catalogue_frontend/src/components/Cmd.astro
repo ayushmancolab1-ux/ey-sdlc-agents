@@ -1,7 +1,7 @@
 ---
-// A copyable command. `tpl` may contain {tool}, {dir} and {invoke}, which app.ts fills from the picked tool.
+// A copyable command or instruction block.
 import Icon from './Icon.astro';
-interface Props { tpl: string; initial: string; label?: string }
-const { tpl, initial, label = 'Copy command' } = Astro.props;
+interface Props { initial: string; label?: string }
+const { initial, label = 'Copy' } = Astro.props;
 ---
-<pre class="cmd"><code data-tpl={tpl}>{initial}</code><button class="copy" type="button" data-copy aria-label={label}><Icon name="copy" size={16} /></button></pre>
+<pre class="cmd"><code>{initial}</code><button class="copy" type="button" data-copy aria-label={label}><Icon name="copy" size={16} /><span class="copied-msg" aria-hidden="true">Copied</span></button></pre>

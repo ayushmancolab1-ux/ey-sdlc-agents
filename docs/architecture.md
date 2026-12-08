@@ -27,7 +27,7 @@ agents/<phase>/<skill>/      toolkits/<kit>/<skill>/      catalog.yaml      shar
 | Toolkit scripts | Python 3.10+, standard library | Shared `_ey_common.py` (flags, JSON envelope, SARIF, exit codes, safe subprocess/XML/paths) and `_ey_parsers.py` (manifest and lockfile parsers) are vendored into each skill so a skill folder works on its own. |
 | Build tools | Python, standard library | One YAML-subset parser in `shared/python/_ey_common.py`; PyYAML is used when present. |
 | CLI `ey-agents` | Node 18+ ESM, no dependencies | Reads `cli/catalog.json` (tool path map, bundles, sha256 per skill). Installs from its own package copy or a `--ref` sparse clone. |
-| Site | Astro static, vanilla TS island | Reads `dist/registry.json`; zips are prebuilt per skill or built in the browser for bundles (JSZip, lazy-loaded). |
+| Site (`catalogue_frontend/`) | Astro static, one tiny script (copy buttons) | Reads `dist/registry.json`. Each agent card has one circle per coding agent; each opens `/agents/<skill>/<tool>/` with the prebuilt zip, the CLI command and a ready-to-paste instruction for that coding agent. |
 | Claude plugins | `.claude-plugin/marketplace.json` | One plugin per bundle, each with copied skills (a root-sourced plugin would also scan `agents/` as subagents). |
 
 ## Tool folders and dedupe

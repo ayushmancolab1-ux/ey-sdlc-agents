@@ -3,23 +3,10 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import BundleTray from '../components/BundleTray.astro';
-import { BRAND, R, skills, u } from '../lib/data';
+import { BRAND, R, u } from '../lib/data';
 interface Props { title?: string; description?: string }
 const { title, description = `${R.counts.launchpad} SDLC agents and ${R.counts.toolkit} accelerator toolkit skills for your coding agent.` } = Astro.props;
 const pageTitle = title ? `${title} · ${R.brand.product}` : R.brand.product;
-// Everything the browser islands need, embedded once (no runtime fetch of the registry).
-const clientData = {
-  base: u(),
-  repo: R.repo,
-  release: R.release,
-  prefix: R.prefix,
-  tools: R.tools,
-  templates: R.templates,
-  bundles: R.bundles.map(({ id, title, skills }) => ({ id, title, skills })),
-  skills: Object.fromEntries(skills.map((s) => [s.name, { display: s.display, version: s.version, files: s.files, catalog: s.catalog }])),
-};
-const json = JSON.stringify(clientData).replace(/</g, '\\u003c');
 const fontFaces = BRAND.fonts
   .map((f) => `@font-face{font-family:'EYInterstate';src:url('${u(f)}');font-display:swap;font-weight:${/bold/i.test(f) ? 700 : /light/i.test(f) ? 300 : 400}}`)
   .join('');
@@ -40,9 +27,7 @@ const fontFaces = BRAND.fonts
     <Header />
     <main id="main"><slot /></main>
     <Footer />
-    <BundleTray />
     <div id="live" class="sr-only" aria-live="polite"></div>
-    <script id="ey-data" type="application/json" set:html={json} />
     <script>
       import '../scripts/app';
     </script>

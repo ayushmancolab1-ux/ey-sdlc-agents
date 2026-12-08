@@ -3,7 +3,7 @@
   "owner": {
     "name": "EY SDLC Agents maintainers"
   },
-  "description": "SDLC Agent Launchpad and Agent Accelerator Toolkits: SDLC agents packaged as Agent Skills.",
+  "description": "SDLC Agent Launchpad and Custom Agent Toolkits: SDLC agents packaged as Agent Skills.",
   "metadata": {
     "version": "2026.12.1"
   },
