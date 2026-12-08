@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Cmd from '../components/Cmd.astro';
 import ToolMark from '../components/ToolMark.astro';
+import BackLink from '../components/BackLink.astro';
 import { R, npx } from '../lib/data';
 const VERIFY: Record<string, string> = {
   'claude-code': 'Run /skills in Claude Code; the ey- skills are listed. Invoke one with /ey-code-review.',
@@ -13,7 +14,8 @@ const VERIFY: Record<string, string> = {
 ---
 <Base title="Install guide">
   <div class="wrap prose">
-    <h1 style="margin-top:32px">Install guide</h1>
+    <BackLink />
+    <h1 style="margin-top:12px">Install guide</h1>
     <p>Skills are plain folders with a <code>SKILL.md</code>. Install them with the CLI (Node 18+, uses your own git credentials) or unzip a download at your repository root. Toolkit skills also need <strong>Python 3.10+</strong> (<code>python3</code>, or <code>py -3</code> on Windows).</p>
     <h2>1. Set up the project profile (once per repository)</h2>
     <Cmd initial={`${npx} init`} />

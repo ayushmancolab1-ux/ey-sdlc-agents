@@ -1,0 +1,8 @@
+---
+// Back arrow: history.back() when the visitor came from this site (app.ts), otherwise the catalogue home.
+import Icon from './Icon.astro';
+import { u } from '../lib/data';
+interface Props { href?: string; label?: string }
+const { href = u(), label = 'Back' } = Astro.props;
+---
+<a class="back" href={href} data-back><Icon name="arrow-left" size={18} /><span>{label}</span></a>

@@ -127,3 +127,8 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 .copy { display: inline-flex; align-items: center; gap: 4px; }
 .copy .copied-msg { display: none; font-size: .75rem; line-height: 1; }
 .copy.copied .copied-msg { display: inline; }
+
+/* Back arrow */
+.back { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; padding: 6px 12px 6px 8px; border: 1px solid var(--ey-grey-200); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .92rem; }
+.back:hover { border-color: var(--ey-charcoal); background: var(--ey-grey-50); }
+.back + .crumbs { margin-top: 12px; }

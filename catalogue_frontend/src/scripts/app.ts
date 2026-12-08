@@ -19,3 +19,17 @@ document.addEventListener('click', async (e) => {
     if (live()) live()!.textContent = 'Copy failed; select the text and copy it manually';
   }
 });
+
+// Back arrow: return to the previous page if it was on this site, otherwise follow the link (home).
+document.addEventListener('click', (e) => {
+  const back = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-back]');
+  if (!back || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  let sameSite = false;
+  try {
+    sameSite = document.referrer !== '' && new URL(document.referrer).origin === location.origin;
+  } catch { /* no referrer */ }
+  if (sameSite && history.length > 1) {
+    e.preventDefault();
+    history.back();
+  }
+});
