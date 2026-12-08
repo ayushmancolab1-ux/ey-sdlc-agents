@@ -1,0 +1,112 @@
+{
+  "tool": "ey-openapi-diff",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "mode": "diff",
+    "old": "openapi-v1.json",
+    "new": "openapi-v2.json",
+    "old_version": "1.0.0",
+    "new_version": "2.0.0",
+    "breaking": 5,
+    "non_breaking": 1,
+    "findings": 6,
+    "by_severity": {
+      "critical": 0,
+      "high": 5,
+      "medium": 0,
+      "low": 0,
+      "info": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "EY-OAS-101:/orders:",
+      "rule": "EY-OAS-101",
+      "severity": "high",
+      "message": "Path removed: /orders",
+      "file": "openapi-v1.json",
+      "line": 16,
+      "end_line": 16,
+      "recommendation": "Restore it, or version the API (new major version / path) and tell consumers.",
+      "confidence": "high",
+      "change": "breaking",
+      "operation": "/orders"
+    },
+    {
+      "id": "EY-OAS-103:GET /orders/{id}:query parameter 'region'",
+      "rule": "EY-OAS-103",
+      "severity": "high",
+      "message": "New required parameter: GET /orders/{id} (query parameter 'region')",
+      "file": "openapi-v2.json",
+      "line": 5,
+      "end_line": 5,
+      "recommendation": "Restore it, or version the API (new major version / path) and tell consumers.",
+      "confidence": "high",
+      "change": "breaking",
+      "operation": "GET /orders/{id}"
+    },
+    {
+      "id": "EY-OAS-105:GET /orders/{id}:404",
+      "rule": "EY-OAS-105",
+      "severity": "high",
+      "message": "Response code removed: GET /orders/{id} (404)",
+      "file": "openapi-v2.json",
+      "line": 5,
+      "end_line": 5,
+      "recommendation": "Restore it, or version the API (new major version / path) and tell consumers.",
+      "confidence": "high",
+      "change": "breaking",
+      "operation": "GET /orders/{id}"
+    },
+    {
+      "id": "EY-OAS-106:GET /orders/{id}:response 200.status",
+      "rule": "EY-OAS-106",
+      "severity": "high",
+      "message": "Response property removed: GET /orders/{id} (response 200.status)",
+      "file": "openapi-v2.json",
+      "line": 5,
+      "end_line": 5,
+      "recommendation": "Restore it, or version the API (new major version / path) and tell consumers.",
+      "confidence": "high",
+      "change": "breaking",
+      "operation": "GET /orders/{id}"
+    },
+    {
+      "id": "EY-OAS-107:GET /orders/{id}:response 200.amount: type number -> string",
+      "rule": "EY-OAS-107",
+      "severity": "high",
+      "message": "Property type changed: GET /orders/{id} (response 200.amount: type number -> string)",
+      "file": "openapi-v2.json",
+      "line": 5,
+      "end_line": 5,
+      "recommendation": "Restore it, or version the API (new major version / path) and tell consumers.",
+      "confidence": "high",
+      "change": "breaking",
+      "operation": "GET /orders/{id}"
+    },
+    {
+      "id": "EY-OAS-120:/customers:",
+      "rule": "EY-OAS-120",
+      "severity": "info",
+      "message": "Path added: /customers",
+      "file": "openapi-v2.json",
+      "line": 18,
+      "end_line": 18,
+      "recommendation": "No action needed; mention it in the changelog.",
+      "confidence": "high",
+      "change": "non-breaking",
+      "operation": "/customers"
+    }
+  ],
+  "artifacts": {
+    "removed_operations": [
+      "POST /orders"
+    ],
+    "added_operations": [
+      "GET /customers"
+    ],
+    "unresolved_refs": []
+  }
+}

@@ -1,0 +1,48 @@
+openapi: 3.0.3
+info:
+  title: Inventory API
+  version: 0.9.0
+paths:
+  /stockItems/{id}:
+    get:
+      operationId: getItem
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+  /stock_levels:
+    get:
+      operationId: getItem
+      summary: Stock levels
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json: {}
+        "404":
+          description: Not found
+  /warehouses:
+    post:
+      summary: Add a warehouse
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Missing'
+      responses:
+        "201":
+          description: Created
+        "400":
+          description: Bad request
+components:
+  schemas:
+    Category:
+      type: object
+      properties:
+        name:
+          type: string
+        parent:
+          $ref: '#/components/schemas/Category'

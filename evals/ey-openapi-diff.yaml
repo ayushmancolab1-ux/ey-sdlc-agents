@@ -1,0 +1,29 @@
+skill: "ey-openapi-diff"
+should_trigger:
+  - "lint our openapi.yaml and tell me what is missing"
+  - "does the new version of the Orders API spec introduce breaking changes?"
+  - "compare openapi-v1.json and openapi-v2.json"
+  - "validate this Swagger spec before we publish it"
+  - "review the API contract change in this PR for backward compatibility"
+  - "add a CI gate that fails when the OpenAPI spec has a breaking change"
+should_not_trigger:
+  - "implement the endpoints described in this OpenAPI spec in Spring Boot"   # ey-api-development
+  - "map the structure and modules of this repository"                      # ey-repo-map
+  - "run a security test against our REST API for OWASP issues"              # ey-security-testing
+  - "which npm packages have breaking changes in their latest major version?" # ey-dependency-audit
+  - "generate release notes from the commits since the last tag"             # ey-release-notes
+  - "review this controller code for bugs"                                   # ey-code-review
+scenarios:
+  - name: "breaking-change-diff"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "Compare api/openapi-v1.json with api/openapi-v2.json. Can we ship v2?"
+    checks:
+      - "Runs scripts/openapi_diff.py diff with --format json"
+      - "Reports the removed /orders path, the new required region parameter, the removed 404, the removed status field and the amount type change as breaking"
+      - "Recommends restoring compatibility or a major version bump with a deprecation window"
+  - name: "lint-spec"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "Lint api/openapi-v2.json."
+    checks:
+      - "Runs scripts/openapi_diff.py lint and reports the missing operationId, description and response schema on GET /customers"
+      - "Does not edit the spec file"

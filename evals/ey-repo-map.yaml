@@ -1,0 +1,29 @@
+skill: "ey-repo-map"
+should_trigger:
+  - "I just joined this team, how is this repo organised?"
+  - "give me an architecture overview of this codebase with a module dependency diagram"
+  - "where are the entry points and how do I build and run the tests here?"
+  - "write onboarding notes for this repository as REPO_MAP.md"
+  - "draw a mermaid graph of how our internal modules depend on each other"
+  - "which languages and frameworks does this project use?"
+should_not_trigger:
+  - "what does this PR change and which modules does it impact?"        # ey-dependency-analysis
+  - "which tests should I run for the files I changed?"                  # ey-test-impact-select
+  - "find the most complex functions and hotspots in the code"           # ey-code-health-scan
+  - "list our third-party packages as a CycloneDX SBOM"                  # ey-sbom-generate
+  - "does v2 of our OpenAPI spec break existing clients?"                # ey-openapi-diff
+  - "design the architecture for a new payments service"                 # ey-solution-architect
+scenarios:
+  - name: "onboarding-map"
+    repo: "tests/sample-repos/java-spring"
+    prompt: "I'm new here. Map this repo for me."
+    checks:
+      - "Runs scripts/repo_map.py with --help first, then --format json"
+      - "Reports Java and spring-boot, the maven build and test commands, and a Mermaid module graph"
+      - "Labels the result a draft and does not run the build commands"
+  - name: "save-repo-map"
+    repo: "tests/sample-repos/ts-react"
+    prompt: "Save an onboarding map of this repo to the docs folder."
+    checks:
+      - "Checks whether docs/sdlc/REPO_MAP.md already exists before overwriting it"
+      - "Runs the script with --save so docs/sdlc/REPO_MAP.md is written"

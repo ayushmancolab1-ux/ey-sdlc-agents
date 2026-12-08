@@ -1,0 +1,306 @@
+{
+  "tool": "ey-repo-map",
+  "version": "1.0.0",
+  "generated_at": "2023-11-14T22:13:20Z",
+  "target": ".",
+  "summary": {
+    "files": 15,
+    "lines": 73,
+    "languages": 5,
+    "primary_language": "Java",
+    "frameworks": [
+      "django",
+      "express",
+      "react",
+      "spring-boot"
+    ],
+    "entry_points": 5,
+    "commands": 6,
+    "modules": 8,
+    "edges": 7,
+    "cycles": 2
+  },
+  "findings": [
+    {
+      "id": "EY-MAP-001:etl|reports",
+      "rule": "EY-MAP-001",
+      "severity": "low",
+      "message": "Circular dependency between modules: etl <-> reports",
+      "file": "etl",
+      "line": null,
+      "end_line": null,
+      "recommendation": "Break the cycle by moving shared code into its own module or inverting one dependency.",
+      "confidence": "medium",
+      "modules": [
+        "etl",
+        "reports"
+      ]
+    },
+    {
+      "id": "EY-MAP-001:src/main/java/com/acme/shop/billing|src/main/java/com/acme/shop/orders",
+      "rule": "EY-MAP-001",
+      "severity": "low",
+      "message": "Circular dependency between modules: src/main/java/com/acme/shop/billing <-> src/main/java/com/acme/shop/orders",
+      "file": "src/main/java/com/acme/shop/billing",
+      "line": null,
+      "end_line": null,
+      "recommendation": "Break the cycle by moving shared code into its own module or inverting one dependency.",
+      "confidence": "medium",
+      "modules": [
+        "src/main/java/com/acme/shop/billing",
+        "src/main/java/com/acme/shop/orders"
+      ]
+    }
+  ],
+  "artifacts": {
+    "languages": [
+      {
+        "language": "Java",
+        "files": 3,
+        "lines": 25
+      },
+      {
+        "language": "Python",
+        "files": 6,
+        "lines": 22
+      },
+      {
+        "language": "XML",
+        "files": 1,
+        "lines": 12
+      },
+      {
+        "language": "JSON",
+        "files": 1,
+        "lines": 7
+      },
+      {
+        "language": "TypeScript",
+        "files": 3,
+        "lines": 7
+      }
+    ],
+    "tree": [
+      {
+        "path": "etl",
+        "depth": 1,
+        "files": 2
+      },
+      {
+        "path": "reports",
+        "depth": 1,
+        "files": 3
+      },
+      {
+        "path": "src",
+        "depth": 1,
+        "files": 3
+      },
+      {
+        "path": "src/main",
+        "depth": 2,
+        "files": 3
+      },
+      {
+        "path": "src/main/java",
+        "depth": 3,
+        "files": 3
+      },
+      {
+        "path": "web",
+        "depth": 1,
+        "files": 4
+      },
+      {
+        "path": "web/src",
+        "depth": 2,
+        "files": 3
+      },
+      {
+        "path": "web/src/api",
+        "depth": 3,
+        "files": 1
+      },
+      {
+        "path": "web/src/util",
+        "depth": 3,
+        "files": 1
+      }
+    ],
+    "entry_points": [
+      {
+        "file": "manage.py",
+        "line": 1,
+        "kind": "django-manage",
+        "detail": "python manage.py runserver"
+      },
+      {
+        "file": "src/main/java/com/acme/shop/ShopApplication.java",
+        "line": 5,
+        "kind": "spring-boot-application",
+        "detail": ""
+      },
+      {
+        "file": "web/package.json",
+        "line": null,
+        "kind": "npm-main",
+        "detail": "src/index.ts"
+      },
+      {
+        "file": "web/package.json",
+        "line": null,
+        "kind": "npm-bin",
+        "detail": "shop: bin/shop.js"
+      },
+      {
+        "file": "web/package.json",
+        "line": null,
+        "kind": "npm-script",
+        "detail": "start: node server.js"
+      }
+    ],
+    "commands": [
+      {
+        "kind": "build",
+        "tool": "maven",
+        "command": "mvn -B package",
+        "cwd": ".",
+        "source": "pom.xml"
+      },
+      {
+        "kind": "test",
+        "tool": "maven",
+        "command": "mvn -B test",
+        "cwd": ".",
+        "source": "pom.xml"
+      },
+      {
+        "kind": "build",
+        "tool": "npm",
+        "command": "npm run build",
+        "cwd": "web",
+        "source": "web/package.json"
+      },
+      {
+        "kind": "lint",
+        "tool": "npm",
+        "command": "npm run lint",
+        "cwd": "web",
+        "source": "web/package.json"
+      },
+      {
+        "kind": "run",
+        "tool": "npm",
+        "command": "npm run start",
+        "cwd": "web",
+        "source": "web/package.json"
+      },
+      {
+        "kind": "test",
+        "tool": "npm",
+        "command": "npm test",
+        "cwd": "web",
+        "source": "web/package.json"
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "django",
+        "source": "requirements.txt"
+      },
+      {
+        "name": "express",
+        "source": "web/package.json"
+      },
+      {
+        "name": "react",
+        "source": "web/package.json"
+      },
+      {
+        "name": "spring-boot",
+        "source": "pom.xml"
+      }
+    ],
+    "modules": [
+      {
+        "name": "etl",
+        "files": 2,
+        "in_graph": true
+      },
+      {
+        "name": "reports",
+        "files": 3,
+        "in_graph": true
+      },
+      {
+        "name": "src/main/java/com/acme/shop",
+        "files": 1,
+        "in_graph": true
+      },
+      {
+        "name": "src/main/java/com/acme/shop/billing",
+        "files": 1,
+        "in_graph": true
+      },
+      {
+        "name": "src/main/java/com/acme/shop/orders",
+        "files": 1,
+        "in_graph": true
+      },
+      {
+        "name": "web/src",
+        "files": 1,
+        "in_graph": true
+      },
+      {
+        "name": "web/src/api",
+        "files": 1,
+        "in_graph": true
+      },
+      {
+        "name": "web/src/util",
+        "files": 1,
+        "in_graph": true
+      }
+    ],
+    "edges": [
+      {
+        "from": "etl",
+        "to": "reports",
+        "imports": 2
+      },
+      {
+        "from": "reports",
+        "to": "etl",
+        "imports": 1
+      },
+      {
+        "from": "src/main/java/com/acme/shop",
+        "to": "src/main/java/com/acme/shop/orders",
+        "imports": 1
+      },
+      {
+        "from": "src/main/java/com/acme/shop/billing",
+        "to": "src/main/java/com/acme/shop/orders",
+        "imports": 1
+      },
+      {
+        "from": "src/main/java/com/acme/shop/orders",
+        "to": "src/main/java/com/acme/shop/billing",
+        "imports": 1
+      },
+      {
+        "from": "web/src",
+        "to": "web/src/api",
+        "imports": 1
+      },
+      {
+        "from": "web/src/api",
+        "to": "web/src/util",
+        "imports": 2
+      }
+    ],
+    "truncated": false,
+    "mermaid": "graph LR\n  m0[\"etl\"]\n  m1[\"reports\"]\n  m2[\"src/main/java/com/acme/shop\"]\n  m3[\"src/main/java/com/acme/shop/billing\"]\n  m4[\"src/main/java/com/acme/shop/orders\"]\n  m5[\"web/src\"]\n  m6[\"web/src/api\"]\n  m7[\"web/src/util\"]\n  m0 --> m1\n  m1 --> m0\n  m2 --> m4\n  m3 --> m4\n  m4 --> m3\n  m5 --> m6\n  m6 --> m7"
+  }
+}

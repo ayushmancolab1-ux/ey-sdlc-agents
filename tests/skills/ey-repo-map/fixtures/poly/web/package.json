@@ -1,0 +1,7 @@
+{
+  "name": "shop-web",
+  "main": "src/index.ts",
+  "bin": { "shop": "bin/shop.js" },
+  "scripts": { "start": "node server.js", "build": "tsc", "test": "vitest run", "lint": "eslint ." },
+  "dependencies": { "express": "4.19.2", "react": "18.2.0" }
+}
