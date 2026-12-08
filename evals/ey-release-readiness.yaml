@@ -1,0 +1,31 @@
+skill: ey-release-readiness
+should_trigger:
+  - "are we ready to release 2.4.0 on Friday? give me a go/no-go"
+  - "Prepare the release gate pack for version 3.1"
+  - "I need a deployment checklist and rollback plan for tonight's release"
+  - "check whether everything is in place for the release: tests, coverage, security, migrations"
+  - "compile release notes and a readiness verdict for v1.8.0"
+  - "we're at Gate 4, what's still blocking the release?"
+should_not_trigger:
+  - "the checkout test fails on the release branch, why?"                       # ey-defect-resolution
+  - "generate a changelog from the commits since the last tag"                  # ey-release-notes
+  - "run the full regression suite"                                             # ey-test-execution
+  - "take this feature from idea to release through all the gates"              # ey-sdlc-orchestrator
+  - "do a security review before we ship"                                       # ey-security-testing
+  - "validate our package.xml against the UAT sandbox"                          # ey-salesforce-deployment
+scenarios:
+  - name: missing-evidence
+    repo: tests/sample-repos/java-spring
+    prompt: "Is release 1.2.0 ready to go?"
+    checks:
+      - "Marks items with no evidence as Unknown, not Pass"
+      - "Recommends No-go when a blocking item is Unknown or Failed"
+      - "Writes docs/sdlc/releases/1.2.0.md with checklist, release notes, deployment checklist and rollback plan"
+      - "Ends by asking: Gate 4, Release: reply approve or request changes"
+      - "Does not deploy, tag or merge anything"
+  - name: salesforce-release
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Prepare the release gate for our Salesforce release 5.0."
+    checks:
+      - "Includes the Salesforce checklist items (validation deploy, Apex coverage, manual steps, destructive changes)"
+      - "Does not mark Gate 4 approved without an explicit approval from the user"
