@@ -1,0 +1,33 @@
+skill: ey-code-generation
+should_trigger:
+  - "implement STORY-42 from the approved design, including unit tests"
+  - "can you build the credit limit approval logic described in docs/sdlc/design/credit-limit.md"
+  - "write a service class that calculates loyalty points from order history"
+  - "turn this technical design into code please"
+  - "We need a nightly batch job that expires unused vouchers. Here's the spec, go ahead and write it."
+  - "create the OpportunityService Apex class for the discount policy story"
+should_not_trigger:
+  - "build a React form for editing customer details with validation messages"        # ey-ui-development
+  - "create a POST /orders endpoint from this OpenAPI contract"                         # ey-api-development
+  - "make this module follow HCL naming and formatting conventions"                    # ey-coding-standards
+  - "refactor the PricingService to remove duplicated discount code"                  # ey-code-optimization
+  - "this NullPointerException in InvoiceService is breaking prod, fix it"            # ey-defect-resolution
+  - "write the low-level design and data model for the voucher feature"               # ey-technical-design
+scenarios:
+  - name: implement-story-from-design
+    repo: tests/sample-repos/java-spring
+    prompt: "Implement STORY-12 from docs/sdlc/design/credit-limit.md."
+    checks:
+      - "Restates the scope and acceptance criteria before writing code"
+      - "Follows the package layout and constructor injection style of an existing service"
+      - "Adds unit tests tagged with STORY-12 covering happy, edge and negative cases"
+      - "Does not add a new dependency without asking"
+      - "Ends with a change summary mapping each acceptance criterion to a test"
+  - name: apex-bulk-logic
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Write the Apex logic that sets the discount on opportunities based on account tier."
+    checks:
+      - "Has no SOQL or DML inside loops"
+      - "Declares with sharing and enforces user mode or CRUD/FLS"
+      - "Adds an Apex test class with a 200-record bulk test and no SeeAllData=true"
+      - "Has no hardcoded record IDs"

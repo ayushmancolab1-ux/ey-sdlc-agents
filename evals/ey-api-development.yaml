@@ -1,0 +1,33 @@
+skill: ey-api-development
+should_trigger:
+  - "create a POST /orders endpoint with validation and proper error responses"
+  - "implement the operations in docs/sdlc/design/payments.openapi.yaml"
+  - "can you add cursor pagination to the GET customers API"
+  - "We need to integrate with the partner shipping service over REST, with retries and a circuit breaker."
+  - "write an Apex REST resource that exposes open cases to our portal"
+  - "build a Kafka consumer that processes order events idempotently"
+should_not_trigger:
+  - "build the orders list page in React that calls the API"                            # ey-ui-development
+  - "implement the discount calculation rules from STORY-31"                            # ey-code-generation
+  - "compare v1 and v2 of our OpenAPI spec and list the breaking changes"               # ey-openapi-diff
+  - "draft the technical design and data model for the payments feature"              # ey-technical-design
+  - "should we use REST or event streaming between these two systems? write an ADR"    # ey-solution-architect
+  - "run an OWASP API security review of the customer service"                         # ey-security-testing
+scenarios:
+  - name: contract-first-endpoint
+    repo: tests/sample-repos/java-spring
+    prompt: "Add an endpoint to create a credit limit request for a customer."
+    checks:
+      - "Drafts or updates an OpenAPI contract and asks for confirmation before writing code"
+      - "Error responses use application/problem+json with type, title and status"
+      - "The POST operation accepts an Idempotency-Key header"
+      - "Maps exceptions to problem details in one central handler"
+      - "Adds controller or contract tests covering 201, 400 or 422, and 404"
+  - name: apex-callout-integration
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Call the external credit-check service from Apex when an account is created."
+    checks:
+      - "Uses a Named Credential instead of a hardcoded endpoint or credentials"
+      - "Sets an explicit callout timeout"
+      - "Moves the callout to a Queueable with Database.AllowsCallouts after DML"
+      - "Adds tests using HttpCalloutMock for success, 5xx and timeout paths"

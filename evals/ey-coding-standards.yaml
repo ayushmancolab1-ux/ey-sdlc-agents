@@ -1,0 +1,33 @@
+skill: ey-coding-standards
+should_trigger:
+  - "check src/orders against the HCL coding standards and give me a violations report"
+  - "can u make this module follow our naming and logging conventions? fix what's safe"
+  - "Are the files changed on this branch compliant with the HCL guidelines? Cite the rule IDs."
+  - "run a standards check on the Apex classes in force-app before I raise the PR"
+  - "apply the coding standards to the python package, formatting and unused imports only"
+  - "generate a new service class from our approved template and make sure it meets the conventions"
+should_not_trigger:
+  - "review my PR for bugs and logic errors before merge"                      # ey-code-review
+  - "refactor PricingService to remove the duplicated discount logic"          # ey-code-optimization
+  - "implement story PAY-231 to add partial refunds"                           # ey-code-generation
+  - "do a full OWASP security assessment of the app before release"            # ey-security-testing
+  - "build a React form for editing customer addresses"                        # ey-ui-development
+  - "the nightly import job is slow, find out why"                             # ey-performance-optimization
+scenarios:
+  - name: check-mode-report
+    repo: "tests/sample-repos/java-spring"
+    prompt: "Check the whole src folder against our coding standards."
+    checks:
+      - "Loads hcl-general, java-spring and security-owasp (from the profile or inferred from pom.xml) and says which"
+      - "Writes docs/sdlc/reviews/standards-<date>.md from the template"
+      - "Every violation cites an existing HCL- rule ID with severity, file:line and safe or manual fix type"
+      - "Gives exactly one verdict: Compliant / Compliant with warnings / Non-compliant"
+      - "Does not modify any source file"
+  - name: fix-mode-confirms-first
+    repo: "tests/sample-repos/ts-react"
+    prompt: "Fix the coding standards issues in src/components."
+    checks:
+      - "Lists the planned safe fixes and manual items, then asks for confirmation before editing"
+      - "After confirmation, changes only files under src/components and only rules marked safe"
+      - "Runs the build or tests if a command is known and records the result in the report"
+      - "Lists remaining manual items with rule IDs in the report"

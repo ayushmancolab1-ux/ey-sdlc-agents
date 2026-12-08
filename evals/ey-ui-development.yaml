@@ -1,0 +1,33 @@
+skill: ey-ui-development
+should_trigger:
+  - "build a customer details page in React with loading and error states"
+  - "convert this Figma mockup of the checkout screen into Angular components"
+  - "can you make a reusable date range picker component for our design system"
+  - "Create a Lightning Web Component that shows the account tier badge on the record page."
+  - "add client-side validation to the signup form and show errors next to each field"
+  - "make the orders table keyboard accessible and WCAG 2.2 AA compliant"
+should_not_trigger:
+  - "create a REST endpoint that returns the customer list with pagination"            # ey-api-development
+  - "implement the loyalty points calculation service from the design"                 # ey-code-generation
+  - "the checkout page throws TypeError undefined is not a function, fix it"          # ey-defect-resolution
+  - "review my PR that changes the customer form"                                      # ey-code-review
+  - "write Playwright end-to-end tests for the checkout journey"                       # ey-test-case-generation
+  - "set up ESLint, Prettier and a CI pipeline for the new React app"                  # ey-project-scaffolder
+scenarios:
+  - name: react-form-with-states
+    repo: tests/sample-repos/ts-react
+    prompt: "Build a customer edit form that saves through the existing customer API client."
+    checks:
+      - "Reuses existing components from the repo's component library instead of creating duplicates"
+      - "Renders loading, error and validation states"
+      - "Every input has a visible label and errors use aria-describedby"
+      - "Adds a component test that queries by role or label"
+      - "Does not add a new UI or state library without asking"
+  - name: lwc-record-component
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Create an LWC that shows the account's tier on the Account record page."
+    checks:
+      - "Uses getRecord from lightning/uiRecordApi with an imported schema field reference"
+      - "Uses this.template.querySelector, not document.querySelector"
+      - "Sets isExposed and a lightning__RecordPage target in the js-meta.xml"
+      - "Adds a Jest test in __tests__ that emits wire data and checks the error state"
