@@ -486,7 +486,8 @@ def main(argv: list[str] | None = None) -> int:
                  "This is a draft: confirm it with the team before relying on it"]
         md = render(report, lines, args.depth)
         if args.save:
-            dest = root / ey.profile_get(profile, "paths.docs", "docs/sdlc") / "REPO_MAP.md"
+            docs = str(ey.profile_get(profile, "paths.docs", "docs/sdlc") or "docs/sdlc")
+            dest = ey.inside_repo(root, Path(docs) / "REPO_MAP.md", "paths.docs")
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(md, encoding="utf-8")
             ey.log(args, f"wrote {dest}")

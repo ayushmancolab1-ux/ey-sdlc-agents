@@ -174,3 +174,15 @@ def test_reports_dir_stays_inside_repo(tmp_path):
     for bad in ("../elsewhere", "/tmp/x", "a/../../b"):
         with pytest.raises(c.UsageError):
             c.reports_dir(tmp_path, {"paths": {"reports": bad}})
+
+
+def test_inside_repo_rejects_symlink_escape(tmp_path):
+    repo, outside = tmp_path / "repo", tmp_path / "outside"
+    repo.mkdir()
+    outside.mkdir()
+    (repo / "docs").symlink_to(outside, target_is_directory=True)
+    (repo / "out.json").symlink_to(outside / "x.json")
+    assert c.inside_repo(repo, "a/b.md") == (repo / "a/b.md").resolve()
+    for bad in ("docs/REPO_MAP.md", "out.json"):
+        with pytest.raises(c.UsageError):
+            c.inside_repo(repo, bad)

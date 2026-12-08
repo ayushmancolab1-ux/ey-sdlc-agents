@@ -268,8 +268,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.save:
             dest = ey.reports_dir(root, profile) / TOOL
             dest.mkdir(parents=True, exist_ok=True)
-            (dest / "traceability.csv").write_text(table, encoding="utf-8")
-            (dest / "traceability.md").write_text(md, encoding="utf-8")
+            ey.inside_repo(root, dest / "traceability.csv", "report path").write_text(table, encoding="utf-8")
+            ey.inside_repo(root, dest / "traceability.md", "report path").write_text(md, encoding="utf-8")
             ey.log(args, f"saved {dest / 'traceability.csv'} and traceability.md")
         return ey.emit(args, report, md, None, root, profile)
 

@@ -139,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         bom = build_bom(root, comps, stamp)
         written = None
         if args.cyclonedx is not None or args.save:
-            dest = Path(args.cyclonedx) if args.cyclonedx else root / DEFAULT_FILE
+            dest = Path(args.cyclonedx) if args.cyclonedx else ey.inside_repo(root, DEFAULT_FILE, DEFAULT_FILE)
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(dump(bom), encoding="utf-8")
             try:

@@ -706,14 +706,23 @@ def to_sarif(report: dict, rules: dict[str, str] | None = None, info_uri: str = 
 
 
 
+def inside_repo(root: Path | str | None, rel: str | Path, what: str = "path") -> Path:
+    """Resolve <root>/<rel> (following symlinks) and refuse anything outside the repository.
+
+    Use for every write whose location comes from a scanned repo (profile values, fixed file names).
+    """
+    root_p = Path(root or ".").resolve()
+    dest = (root_p / rel).resolve()
+    if not dest.is_relative_to(root_p):  # also catches absolute paths and symlinks pointing out
+        raise UsageError(f"{what} must stay inside the repository, got {str(rel)!r}")
+    return dest
+
+
 def reports_dir(root: Path | str | None, profile: dict | None) -> Path:
     """<root>/<paths.reports>; refuses a profile value that points outside the repository."""
-    root_p = Path(root or ".").resolve()
     rel = str(profile_get(profile or {}, "paths.reports", ".ey-agents/reports") or ".ey-agents/reports")
-    base = (root_p / rel).resolve()
-    if Path(rel).is_absolute() or not base.is_relative_to(root_p):
-        raise UsageError(f"paths.reports must be a folder inside the repository, got {rel!r}")
-    return base
+    return inside_repo(root, rel, "paths.reports")
+
 
 def emit(args, report: dict, md: str, sarif_rules: dict[str, str] | None = None,
          root: Path | None = None, profile: dict | None = None) -> int:
@@ -733,7 +742,7 @@ def emit(args, report: dict, md: str, sarif_rules: dict[str, str] | None = None,
     if getattr(args, "save", False):
         base = reports_dir(root, profile)
         stamp = now_iso().replace("-", "").replace(":", "")[:13].replace("T", "-")
-        dest = base / report["tool"] / f"{stamp}.{fmt}"
+        dest = inside_repo(root, base / report["tool"] / f"{stamp}.{fmt}", "report path")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8")
         log(args, f"saved {dest}")
