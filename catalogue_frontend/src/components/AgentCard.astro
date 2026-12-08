@@ -2,14 +2,16 @@
 import { groupLabel, searchText, u, type Skill } from '../lib/data';
 import Icon from './Icon.astro';
 import AgentCircles from './AgentCircles.astro';
-interface Props { skill: Skill; index: number }
+interface Props { skill: Skill; index?: number }
 const { skill, index } = Astro.props;
 ---
-<article class="card" data-search={searchText(skill)}>
-  <div class="card-top">
-    <span class="num">{String(index).padStart(2, '0')}</span>
-    <span class="tag">{groupLabel(skill)}</span>
-  </div>
+<article class="card" id={skill.name} data-search={searchText(skill)}>
+  {index !== undefined && (
+    <div class="card-top">
+      <span class="num">{String(index).padStart(2, '0')}</span>
+      <span class="tag">{groupLabel(skill)}</span>
+    </div>
+  )}
   <h3><span class="ico"><Icon name={skill.icon} /></span><a href={u(`agents/${skill.name}`)}>{skill.display}</a></h3>
   <p class="desc">{skill.card}</p>
   <slot />

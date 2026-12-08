@@ -11,7 +11,7 @@ should_not_trigger:
   - "CartTest fails with an assertion error, find the bug and fix it"             # ey-defect-resolution
   - "which tests are flaky across the last 20 CI runs?"                           # ey-flaky-test-detector
   - "list the files and functions below 80% coverage in this lcov report"         # ey-coverage-gap-report
-  - "validate the deployment to the UAT sandbox with RunLocalTests"               # ey-salesforce-deployment
+  - "validate the deployment to the UAT sandbox with RunLocalTests"               # out of scope (Salesforce skills removed)
   - "is release 2.4 ready to go out?"                                             # ey-release-readiness
 scenarios:
   - name: maven-run-with-failure

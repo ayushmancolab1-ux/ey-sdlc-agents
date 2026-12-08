@@ -26,7 +26,7 @@ Runs the right tests for the change, reads the machine-readable results and repo
 - Writing new or missing tests: use **ey-test-case-generation**.
 - Fixing a failure once it's identified: use **ey-defect-resolution**.
 - Analysing many past runs for intermittent failures: use the **ey-flaky-test-detector** toolkit.
-- Deploying Salesforce metadata with tests as a validation deploy: use **ey-salesforce-deployment**.
+- Deploying Salesforce metadata with tests as a validation deploy: a human runs that with the Salesforce CLI.
 
 ## Before you start
 

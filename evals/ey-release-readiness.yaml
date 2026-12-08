@@ -12,7 +12,7 @@ should_not_trigger:
   - "run the full regression suite"                                             # ey-test-execution
   - "take this feature from idea to release through all the gates"              # ey-sdlc-orchestrator
   - "do a security review before we ship"                                       # ey-security-testing
-  - "validate our package.xml against the UAT sandbox"                          # ey-salesforce-deployment
+  - "validate our package.xml against the UAT sandbox"                          # out of scope (Salesforce skills removed)
 scenarios:
   - name: missing-evidence
     repo: tests/sample-repos/java-spring

@@ -10,7 +10,7 @@ should_not_trigger:
   - "are we ready to ship this release? give me a go/no-go"            # ey-release-readiness
   - "build a traceability matrix of stories to tests for the audit"    # ey-traceability-matrix
   - "review the changes in this PR for bugs"                           # ey-code-review
-  - "deploy the release to the Salesforce UAT sandbox"                 # ey-salesforce-deployment
+  - "deploy the release to the Salesforce UAT sandbox"                 # out of scope (Salesforce skills removed)
   - "which tests should I run for the files changed in this branch?"   # ey-test-impact-select
   - "how do I write a good commit message?"
 scenarios:

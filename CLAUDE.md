@@ -1,6 +1,6 @@
 # Working in ey-sdlc-agents
 
-This repo distributes the **SDLC Agent Launchpad** (19 instruction skills) and the **Agent Accelerator Toolkits** (15 script-backed skills) as portable Agent Skills (agentskills.io `SKILL.md`). The full specification is in `planning/`. When this file and the planning pack disagree, `planning/` wins.
+This repo distributes the **SDLC Agent Launchpad** (18 instruction skills) and the **Agent Accelerator Toolkits** (12 script-backed skills) as portable Agent Skills (agentskills.io `SKILL.md`). The full specification is in `planning/`. When this file and the planning pack disagree, `planning/` wins.
 
 ## Layout: source vs generated
 | Path | Kind | Rule |

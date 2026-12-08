@@ -88,7 +88,6 @@ kits:
   - { id: security-compliance, title: "Security & Compliance", icon: shield-check,  explainer: "Secrets, vulnerable dependencies and SBOMs, with SARIF output." }
   - { id: test-intelligence,   title: "Test Intelligence",     icon: flask-conical, explainer: "Coverage gaps, test impact selection and flaky test detection." }
   - { id: architecture-api,    title: "Architecture & API",    icon: network,       explainer: "Repository maps and OpenAPI lint and breaking-change diffs." }
-  - { id: salesforce,          title: "Salesforce",            icon: cloud,         explainer: "Apex and LWC scanning, metadata inventory and check-only validation." }
   - { id: delivery-governance, title: "Delivery & Governance", icon: scroll-text,   explainer: "Release notes and requirements traceability for gate evidence." }
 
 skills:
@@ -111,7 +110,6 @@ skills:
   - { name: ey-defect-resolution,        display: "Defect Resolution Agent",        phase: "04-testing-security",    order: 3, icon: bug-off,          card: "Diagnoses failures and proposes corrective code changes." }
   - { name: ey-security-testing,         display: "Security Testing Agent",         phase: "04-testing-security",    order: 4, icon: shield,           card: "Detects vulnerabilities and recommends secure fixes." }
   - { name: ey-release-readiness,        display: "Release Readiness Agent",        phase: "05-release",             order: 1, icon: rocket,           card: "Checks release gates, compiles release notes and the rollback plan." }
-  - { name: ey-salesforce-deployment,    display: "Salesforce Deployment Agent",    phase: "05-release",             order: 2, icon: cloud-upload,     card: "Validates and prepares Salesforce deployments safely across orgs." }
 
   # ---- Agent Accelerator Toolkits (toolkits/<kit>/<name>/) ----
   - { name: ey-code-health-scan,      display: "Code Health Scanner",                 kit: code-quality,        order: 1, icon: activity,       card: "Measures complexity, size and duplication, then ranks maintainability hotspots." }
@@ -124,28 +122,20 @@ skills:
   - { name: ey-flaky-test-detector,   display: "Flaky Test Detector",                 kit: test-intelligence,   order: 3, icon: shuffle,        card: "Spots tests that flip between pass and fail across runs." }
   - { name: ey-repo-map,              display: "Repository Map",                      kit: architecture-api,    order: 1, icon: map,            card: "Maps structure, entry points and module dependencies for onboarding." }
   - { name: ey-openapi-diff,          display: "OpenAPI Lint & Breaking-Change Diff", kit: architecture-api,    order: 2, icon: git-compare,    card: "Lints OpenAPI specs and flags breaking changes between versions." }
-  - { name: ey-apex-static-scan,      display: "Apex & LWC Static Scan",              kit: salesforce,          order: 1, icon: scan-line,      card: "Flags governor-limit, sharing and injection risks in Apex and LWC." }
-  - { name: ey-sf-metadata-inventory, display: "Salesforce Metadata Inventory",       kit: salesforce,          order: 2, icon: list-tree,      card: "Inventories DX metadata and generates package.xml manifests." }
-  - { name: ey-sf-deploy-validate,    display: "Salesforce Deploy Validator",         kit: salesforce,          order: 3, icon: cloud-cog,      card: "Runs check-only deploys to a sandbox and summarises errors and coverage." }
   - { name: ey-release-notes,         display: "Release Notes Generator",             kit: delivery-governance, order: 1, icon: scroll-text,    card: "Turns conventional commits into grouped release notes and changelogs." }
   - { name: ey-traceability-matrix,   display: "Requirements Traceability Matrix",    kit: delivery-governance, order: 2, icon: link,           card: "Links stories to commits and tests as audit and gate evidence." }
 
 # Bundles: `select` picks by catalog/phase/kit; `skills` adds explicit names.
 # Each bundle becomes a Claude plugin, a site bundle and a zip per tool.
 bundles:
-  - { id: sdlc-full-journey,        title: "Full SDLC Journey",          description: "All 19 Launchpad agents, from discovery to release, with gated orchestration.", select: { catalog: launchpad } }
+  - { id: sdlc-full-journey,        title: "Full SDLC Journey",          description: "All 18 Launchpad agents, from discovery to release, with gated orchestration.", select: { catalog: launchpad } }
   - { id: sdlc-discovery-design,    title: "Discovery & Design",         description: "Requirements, architecture, technical design and scaffolding agents.", select: { phase: "01-discovery-design" }, suggests: [architecture-api] }
   - { id: sdlc-code-development,    title: "Code Development",           description: "Code, UI, API and coding-standards agents.", select: { phase: "02-code-development" }, suggests: [architecture-api] }
   - { id: sdlc-review-optimization, title: "Code Review & Optimization", description: "Review, refactoring, performance and dependency-impact agents.", select: { phase: "03-review-optimization" }, suggests: [code-quality, architecture-api] }
   - { id: sdlc-testing-security,    title: "Testing & Security",         description: "Test generation, execution, defect resolution and security testing agents.", select: { phase: "04-testing-security" }, suggests: [security-compliance, test-intelligence] }
-  - { id: sdlc-release,             title: "Release",                    description: "Release readiness and Salesforce deployment agents.", select: { phase: "05-release" }, suggests: [delivery-governance] }
-  - id: salesforce-delivery-pack
-    title: "Salesforce Delivery Pack"
-    description: "Salesforce deployment, scanning, inventory and validation, plus security and test generation."
-    skills: [ey-salesforce-deployment, ey-apex-static-scan, ey-sf-metadata-inventory, ey-sf-deploy-validate, ey-security-testing, ey-test-case-generation]
+  - { id: sdlc-release,             title: "Release",                    description: "Release readiness agent: gate evidence and go/no-go.", select: { phase: "05-release" }, suggests: [delivery-governance] }
   - { id: toolkit-code-quality,        title: "Code Quality Toolkit",          description: "Code health scan and dead code finder.", select: { kit: code-quality } }
   - { id: toolkit-security-compliance, title: "Security & Compliance Toolkit", description: "Secrets scan, dependency audit and SBOM generator.", select: { kit: security-compliance } }
   - { id: toolkit-test-intelligence,   title: "Test Intelligence Toolkit",     description: "Coverage gaps, test impact selection and flaky test detection.", select: { kit: test-intelligence } }
   - { id: toolkit-architecture-api,    title: "Architecture & API Toolkit",    description: "Repository map and OpenAPI lint and diff.", select: { kit: architecture-api } }
-  - { id: toolkit-salesforce,          title: "Salesforce Toolkit",            description: "Apex static scan, metadata inventory and deploy validation.", select: { kit: salesforce } }
   - { id: toolkit-delivery-governance, title: "Delivery & Governance Toolkit", description: "Release notes and traceability matrix.", select: { kit: delivery-governance } }

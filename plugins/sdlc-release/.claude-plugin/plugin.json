@@ -1,7 +1,7 @@
 {
   "name": "sdlc-release",
   "version": "2026.12.1",
-  "description": "Release readiness and Salesforce deployment agents.",
+  "description": "Release readiness agent: gate evidence and go/no-go.",
   "author": {
     "name": "EY SDLC Agents maintainers"
   },

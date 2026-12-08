@@ -63,6 +63,6 @@ Finds the defects, inconsistencies and standards violations in a change before i
 - Never paste secrets into the report. Reference their location and redact the value.
 
 ## Works with
-- **ey-code-health-scan**, **ey-secrets-scan**, **ey-apex-static-scan** (Accelerator Toolkits): if a skill is available, run its script as that skill describes and include the results. If it isn't, continue with manual review and mention that installing it would add deterministic scanning.
+- **ey-code-health-scan**, **ey-secrets-scan** (Accelerator Toolkits): if a skill is available, run its script as that skill describes and include the results. If it isn't, continue with manual review and mention that installing it would add deterministic scanning.
 - **ey-coding-standards**: its packs supply the rule IDs to cite for standards findings.
 - **ey-sdlc-orchestrator**: consumes the verdict at Gate 3 (Code).

@@ -7,7 +7,7 @@
 | Commit | `<short sha>` on `<branch>` |
 | Stack | <languages, frameworks, platform> |
 | Standards | OWASP Top 10 2021, OWASP ASVS 4.0.3 <+ security-owasp pack rule IDs if loaded> |
-| Scanners run | <ey-secrets-scan, ey-dependency-audit (online/offline), ey-apex-static-scan, or "none installed"> |
+| Scanners run | <ey-secrets-scan, ey-dependency-audit (online/offline), or "none installed"> |
 | Machine reports | `.ey-agents/reports/<skill>/<timestamp>.sarif` … |
 | **Release recommendation** | **No open Critical/High** / **Blocked by N Critical/High findings** |
 

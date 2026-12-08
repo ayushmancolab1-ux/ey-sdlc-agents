@@ -37,7 +37,6 @@ Runs a feature through the delivery journey phase by phase, calling the right EY
 4. Write human artefacts under `paths.docs` from the profile (default `docs/sdlc/`) and toolkit reports under `paths.reports` (default `.ey-agents/reports/`).
 <!-- ey:project-context:end -->
 - Read `gates.enabled` and `gates.approvers` from the profile. With no profile, treat all four gates as enabled and say so.
-- Read `stack.platform`: if it includes `salesforce`, the QA phase uses **ey-salesforce-deployment**.
 
 ## Workflow
 1. **Load or start the journey.** If `docs/sdlc/JOURNEY.md` exists, read it and summarise the feature, current phase and the last gate decision before doing anything else. If it doesn't, ask for the feature name and a one-line goal, then create it from [the journey template](assets/journey-template.md). One journey file tracks one feature; for a second feature, ask whether to archive the current file to `docs/sdlc/journeys/<feature-slug>.md` first.
@@ -50,7 +49,7 @@ Runs a feature through the delivery journey phase by phase, calling the right EY
    | 3. Build | ey-code-generation, ey-ui-development, ey-api-development (pick by the work), ey-coding-standards | — |
    | 4. Code review | ey-code-review | — |
    | 5. Automated tests | ey-test-case-generation, then ey-test-execution (ey-defect-resolution for failures) | Gate 3, Code |
-   | 6. QA | ey-security-testing; ey-salesforce-deployment when `stack.platform` includes salesforce | — |
+   | 6. QA | ey-security-testing | — |
    | 7. Release readiness | ey-release-readiness | Gate 4, Release |
    | 8. Release | A human deploys. Record the outcome only. | — |
 
@@ -89,5 +88,5 @@ Only an explicit reply from the user in this conversation counts. A recommendati
 - Don't rewrite earlier log entries or decisions. Add a new entry that supersedes them.
 
 ## Works with
-- **ey-requirements-analyst**, **ey-solution-architect**, **ey-technical-design**, **ey-project-scaffolder**, **ey-code-generation**, **ey-ui-development**, **ey-api-development**, **ey-coding-standards**, **ey-code-review**, **ey-test-case-generation**, **ey-test-execution**, **ey-defect-resolution**, **ey-security-testing**, **ey-salesforce-deployment**, **ey-release-readiness**: the phase skills it calls.
+- **ey-requirements-analyst**, **ey-solution-architect**, **ey-technical-design**, **ey-project-scaffolder**, **ey-code-generation**, **ey-ui-development**, **ey-api-development**, **ey-coding-standards**, **ey-code-review**, **ey-test-case-generation**, **ey-test-execution**, **ey-defect-resolution**, **ey-security-testing**, **ey-release-readiness**: the phase skills it calls.
 - **ey-traceability-matrix** (Accelerator Toolkit): if the skill is available, run its script as that skill describes and include the results in the Code and Release gate packs. If it isn't, continue with the links in the journey and mention that installing it would add deterministic story-to-test traceability.

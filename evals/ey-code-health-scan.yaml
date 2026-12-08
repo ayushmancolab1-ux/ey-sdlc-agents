@@ -12,7 +12,7 @@ should_not_trigger:
   - "refactor OrderService.decide to reduce its complexity"            # ey-code-optimization
   - "review this pull request for bugs"                                 # ey-code-review
   - "our checkout API is slow, find the bottleneck"                     # ey-performance-optimization
-  - "check our Apex classes for governor-limit risks"                   # ey-apex-static-scan
+  - "check our Apex classes for governor-limit risks"                   # out of scope (Salesforce skills removed)
 scenarios:
   - name: "complexity-baseline"
     repo: "tests/sample-repos/java-spring"

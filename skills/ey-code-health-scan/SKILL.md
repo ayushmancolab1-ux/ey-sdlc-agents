@@ -27,7 +27,6 @@ Measures complexity, size and duplication deterministically, then ranks the func
 - Secrets or credentials in code: use **ey-secrets-scan**. A security review: use **ey-security-testing**.
 - Unused functions, exports or files: use **ey-dead-code-finder**.
 - Slow code or queries: use **ey-performance-optimization**.
-- Apex governor-limit or sharing risks: use **ey-apex-static-scan**.
 
 ## Before you start
 <!-- ey:project-context:start -->

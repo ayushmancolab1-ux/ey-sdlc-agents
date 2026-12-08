@@ -9,7 +9,7 @@ npx github:ayushmancolab1-ux/ey-sdlc-agents add bundle:sdlc-testing-security --t
 npx github:ayushmancolab1-ux/ey-sdlc-agents list --catalog toolkit
 npx github:ayushmancolab1-ux/ey-sdlc-agents update
 npx github:ayushmancolab1-ux/ey-sdlc-agents doctor
-npx github:ayushmancolab1-ux/ey-sdlc-agents bundle bundle:salesforce-delivery-pack --tool agentforce-vibes --out sf.zip
+npx github:ayushmancolab1-ux/ey-sdlc-agents bundle bundle:sdlc-code-development --tool agentforce-vibes --out code-dev.zip
 ```
 
 To pin a version, use `npx github:ayushmancolab1-ux/ey-sdlc-agents#v2026.12.1 …`. Alternatively, pass `--ref <tag>`, which makes a sparse clone into `~/.cache/ey-agents`.

@@ -59,3 +59,7 @@ All five tools read the same `SKILL.md` format (the open Agent Skills specificat
 | 4 | `ey-agents` CLI | Integration tests install into a temp repo for all 5 targets |
 | 5 | Launchpad website | Builds statically; Lighthouse accessibility ≥ 95; bundle builder works |
 | 6 | CI/CD, docs, first release | Workflows green on a PR; v1.0.0 tag ready; push only after your approval |
+
+## Scope changes after the planning pack
+
+- 2026-12-09, product owner decision: the Salesforce Deployment Agent (`ey-salesforce-deployment`), the `salesforce` toolkit kit (`ey-apex-static-scan`, `ey-sf-metadata-inventory`, `ey-sf-deploy-validate`) and the `salesforce-delivery-pack` bundle are out of scope and removed. The specs for them in 01 to 03 are kept for reference only and override nothing. Agentforce Vibes stays a supported install target, and the Salesforce DX scaffold stack and Apex/LWC standards pack stay.

@@ -10,7 +10,7 @@ should_not_trigger:
   - "implement the order cancellation story in the new service"                # ey-code-generation
   - "fix all the checkstyle violations in OrderService"                         # ey-coding-standards
   - "should the new service be Spring Boot or .NET? write an ADR"               # ey-solution-architect
-  - "validate our Salesforce deployment against the UAT sandbox"                # ey-salesforce-deployment
+  - "validate our Salesforce deployment against the UAT sandbox"                # out of scope (Salesforce skills removed)
   - "build the login page component in Angular"                                 # ey-ui-development
   - "run the test suite and tell me what fails"                                  # ey-test-execution
 scenarios:

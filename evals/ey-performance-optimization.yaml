@@ -10,7 +10,7 @@ should_not_trigger:
   - "refactor this class to remove duplication and make it readable"           # ey-code-optimization
   - "review my branch for bugs before merge"                                   # ey-code-review
   - "this test is failing after my change, fix it"                             # ey-defect-resolution
-  - "scan our Apex classes for SOQL in loops and missing sharing"              # ey-apex-static-scan
+  - "scan our Apex classes for SOQL in loops and missing sharing"              # out of scope (Salesforce skills removed)
   - "run the full test suite and tell me what fails"                           # ey-test-execution
   - "which modules depend on the payments library?"                            # ey-dependency-analysis
 scenarios:

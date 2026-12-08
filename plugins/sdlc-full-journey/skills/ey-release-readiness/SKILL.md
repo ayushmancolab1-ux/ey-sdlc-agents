@@ -23,7 +23,7 @@ Gathers the evidence for a release, gives a go/no-go recommendation, and prepare
 - The SDLC orchestrator reaches **Gate 4, Release** and needs a gate pack.
 
 ## When not to use
-- Deploying, promoting or tagging the release: a human does that. For Salesforce validation-only runs use **ey-salesforce-deployment**.
+- Deploying, promoting or tagging the release: a human does that.
 - Only a changelog from git history: the **ey-release-notes** toolkit.
 - Running the test suites: use **ey-test-execution**. A security assessment: use **ey-security-testing**.
 - Driving the whole journey across phases: use **ey-sdlc-orchestrator**.
@@ -80,4 +80,4 @@ Record the reply verbatim with a timestamp in the release document's gate sectio
 - **ey-release-notes** (Accelerator Toolkit): if the `ey-release-notes` skill is available, run its script as that skill describes for the release range and include the results as the base of the notes. If it isn't, continue with `git log --oneline <previous tag>..HEAD` and mention that installing it would add deterministic changelog generation.
 - **ey-traceability-matrix** (Accelerator Toolkit): if available, run its script as that skill describes and include the stories-without-tests count as checklist evidence. If it isn't, continue with a manual check of story IDs against test tags and mention that installing it would add a deterministic traceability matrix.
 - **ey-sdlc-orchestrator**: calls this agent at Gate 4 (Release) and records the decision in the journey.
-- **ey-test-execution**, **ey-security-testing**, **ey-salesforce-deployment**: produce the evidence this agent checks; hand back to them for missing or failed items.
+- **ey-test-execution**, **ey-security-testing**: produce the evidence this agent checks; hand back to them for missing or failed items.

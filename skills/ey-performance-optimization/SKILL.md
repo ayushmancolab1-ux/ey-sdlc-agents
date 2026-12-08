@@ -27,7 +27,6 @@ Finds the real bottleneck by measuring first, fixes the biggest win, and proves 
 - Readability, duplication or complexity clean-up with no speed problem: use **ey-code-optimization**.
 - A functional bug or failing test: use **ey-defect-resolution**.
 - A pre-merge review that happens to mention performance: use **ey-code-review**.
-- Apex static scanning only (SOQL in loops etc.) with no fix requested: the **ey-apex-static-scan** toolkit.
 
 ## Before you start
 
@@ -62,7 +61,6 @@ Finds the real bottleneck by measuring first, fixes the biggest win, and proves 
 - Never put real customer data from logs or query results in the report; summarise or mask it.
 
 ## Works with
-- **ey-apex-static-scan** (Accelerator Toolkit): if the `ey-apex-static-scan` skill is available, run its script as that skill describes and include its SOQL/DML-in-loop findings as leads. If it isn't, continue with manual review against [governor limits](references/salesforce-governor-limits.md) and mention that installing it would add deterministic Apex scanning.
 - **ey-code-health-scan** (Accelerator Toolkit): if available, run its script as that skill describes to spot very complex hot functions. If it isn't, continue with the profiler output and mention that installing it would add deterministic complexity metrics.
 - **ey-test-execution**: run the related test suites after each change.
 - **ey-code-optimization**: for readability clean-up found along the way.

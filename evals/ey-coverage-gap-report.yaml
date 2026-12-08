@@ -11,7 +11,7 @@ should_not_trigger:
   - "which tests do I need to run for this change?"                    # ey-test-impact-select
   - "write unit tests for OrderService"                                # ey-test-case-generation
   - "this test sometimes fails in CI and passes on retry"              # ey-flaky-test-detector
-  - "validate the deployment to the UAT sandbox"                       # ey-sf-deploy-validate
+  - "validate the deployment to the UAT sandbox"                       # out of scope (Salesforce skills removed)
   - "find the most complex functions in the codebase"                  # ey-code-health-scan
 scenarios:
   - name: "lcov-gaps"

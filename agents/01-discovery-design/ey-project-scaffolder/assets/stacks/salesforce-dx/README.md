@@ -38,13 +38,12 @@ If the project was generated with ESLint 9 and an `eslint.config.js`, keep that 
 ## Apex static analysis
 - Locally and in CI: Salesforce Code Analyzer (`sf plugins install code-analyzer`, then `sf code-analyzer run`). CI fails on High or Critical violations (`--severity-threshold 2`). Flags differ between major versions, so check `sf code-analyzer run --help` for the installed one.
 - `config/pmd-ruleset.xml` can be run with the PMD CLI (`pmd check --dir force-app --rulesets config/pmd-ruleset.xml`) or registered as a custom ruleset in the Code Analyzer config.
-- If the **ey-apex-static-scan** toolkit skill is installed, it covers the same risks with EY rule IDs.
 
 ## Pre-commit hook
 `npm install` runs `prepare`, which installs Husky. Create `.husky/pre-commit` containing `npx lint-staged`.
 
 ## Not included on purpose
-- No org authentication or deploy step. Validation deploys need an org credential held in the CI secret store and are prepared by **ey-salesforce-deployment**; never commit an auth URL or access token.
+- No org authentication or deploy step. Validation deploys need an org credential held in the CI secret store and are run by a human; never commit an auth URL or access token.
 
 ## Adjust before copying
 - `sourceApiVersion` in `sfdx-project.json` to `stack.salesforce.api_version` from the profile.

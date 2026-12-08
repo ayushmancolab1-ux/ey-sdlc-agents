@@ -78,7 +78,6 @@ Checks code against the HCL standards packs and applies the safe, mechanical fix
 ## Works with
 - **ey-code-health-scan** (Accelerator Toolkits): if the skill is available, run its script as that skill describes and use its function length and complexity metrics as evidence for `HCL-GEN-006`. If it isn't, continue with manual review and mention that installing it would add deterministic complexity measurement.
 - **ey-secrets-scan**: if the skill is available, run its script as that skill describes and cite its findings under `HCL-GEN-020` and `HCL-SEC-018`. If it isn't, continue with manual review and mention that installing it would add deterministic secret scanning.
-- **ey-apex-static-scan**: if the skill is available and the project includes Salesforce, run its script as that skill describes and map its findings to `HCL-SF-` rules. If it isn't, continue with manual review and mention that installing it would add deterministic Apex and LWC scanning.
 - **ey-code-review**: cites these rule IDs for standards findings in its review report.
 - **ey-code-generation**, **ey-ui-development**, **ey-api-development**: load these packs when writing new code.
 - **ey-code-optimization**: takes the manual structural items (long functions, deep nesting) when the user wants them refactored.

@@ -12,7 +12,7 @@ should_not_trigger:
   - "which of our npm packages have known CVEs?"                                  # ey-dependency-audit
   - "generate a CycloneDX SBOM for the release"                                   # ey-sbom-generate
   - "review my PR for bugs and style before merge"                                # ey-code-review
-  - "run PMD on the Apex code and check governor limits"                          # ey-apex-static-scan
+  - "run PMD on the Apex code and check governor limits"                          # out of scope (Salesforce skills removed)
 scenarios:
   - name: spring-injection-and-idor
     repo: tests/sample-repos/java-spring

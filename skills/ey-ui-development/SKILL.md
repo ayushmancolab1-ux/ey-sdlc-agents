@@ -70,4 +70,3 @@ Builds accessible, reusable components and screens that reuse the project's desi
 - **ey-code-generation**: builds business logic that sits behind the UI.
 - **ey-test-case-generation**: adds end-to-end tests (Playwright) for the full journey.
 - **ey-code-review**: reviews the change before the code gate.
-- **ey-apex-static-scan** (Accelerator Toolkit): for LWC work, if the `ey-apex-static-scan` skill is available, run its script as that skill describes and include the results. If it isn't, continue with the LWC guidelines and mention that installing it would add deterministic scanning for unsafe LWC DOM usage.

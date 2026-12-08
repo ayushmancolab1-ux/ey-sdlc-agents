@@ -11,7 +11,7 @@ should_not_trigger:
   - "what should we upgrade to fix the vulnerable libraries?"              # ey-dependency-audit
   - "scan the codebase for leaked credentials before we release"           # ey-secrets-scan
   - "write release notes for version 2.3"                                  # ey-release-notes
-  - "inventory the Salesforce metadata and generate a package.xml"         # ey-sf-metadata-inventory
+  - "inventory the Salesforce metadata and generate a package.xml"         # out of scope (Salesforce skills removed)
   - "what is an SBOM and why do regulators care?"
 scenarios:
   - name: "release-sbom"

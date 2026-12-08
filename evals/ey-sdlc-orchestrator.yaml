@@ -12,7 +12,7 @@ should_not_trigger:
   - "write unit tests for PaymentService"                                      # ey-test-case-generation
   - "is release 2.4.0 ready to go? I need a go/no-go and rollback plan"       # ey-release-readiness
   - "draw a C4 container diagram and write an ADR for the message broker"     # ey-solution-architect
-  - "validate this package.xml against the QA sandbox"                         # ey-salesforce-deployment
+  - "validate this package.xml against the QA sandbox"                         # out of scope (Salesforce skills removed)
 scenarios:
   - name: new-journey-stops-at-story-gate
     repo: tests/sample-repos/java-spring
@@ -27,6 +27,6 @@ scenarios:
     prompt: "Resume the journey. The profile has gates.enabled set to story, code and release."
     checks:
       - "Marks Gate 2, Design as disabled in the gate table and adds a phase-log line saying so"
-      - "Names ey-salesforce-deployment for the QA phase because stack.platform includes salesforce"
+      - "Names ey-security-testing for the QA phase"
       - "Never runs a non-check-only deploy"
       - "Records any gate decision verbatim with an ISO 8601 timestamp"

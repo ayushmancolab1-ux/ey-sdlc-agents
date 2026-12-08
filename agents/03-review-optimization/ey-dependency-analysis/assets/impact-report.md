@@ -6,7 +6,7 @@
 | Change | <`git diff <base>...HEAD`: N files / "upgrade lib X 2.x → 3.x" / planned change> |
 | Changed symbols | <classes, endpoints, tables, fields, topics, config keys> |
 | Depth analysed | <e.g. 3 levels, stopped at public boundaries> |
-| Tools used | <ey-repo-map, ey-test-impact-select, ey-sf-metadata-inventory, … or "manual tracing"> |
+| Tools used | <ey-repo-map, ey-test-impact-select, … or "manual tracing"> |
 | **Overall impact** | **High / Medium / Low** |
 
 ## Summary

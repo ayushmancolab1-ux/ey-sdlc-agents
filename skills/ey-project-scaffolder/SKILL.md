@@ -26,7 +26,7 @@ Sets up a new repository or module, or aligns an existing one, with the approved
 - Writing feature or business code: use **ey-code-generation** (or **ey-ui-development**, **ey-api-development**).
 - Fixing existing code to meet conventions: use **ey-coding-standards**.
 - Deciding the architecture or technology: use **ey-solution-architect** first.
-- Deploying Salesforce metadata: use **ey-salesforce-deployment**.
+- Deploying Salesforce metadata: a human does that with the Salesforce CLI.
 
 ## Before you start
 <!-- ey:project-context:start -->

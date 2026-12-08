@@ -11,7 +11,7 @@ should_not_trigger:
   - "give me a licence inventory of all third-party components"            # ey-sbom-generate
   - "did anyone commit an API key or password in this repo?"               # ey-secrets-scan
   - "do a full OWASP Top 10 security review of the app"                    # ey-security-testing
-  - "scan our Apex classes for SOQL injection and sharing issues"          # ey-apex-static-scan
+  - "scan our Apex classes for SOQL injection and sharing issues"          # out of scope (Salesforce skills removed)
   - "how do I add a new npm package to the project?"
 scenarios:
   - name: "online-audit"

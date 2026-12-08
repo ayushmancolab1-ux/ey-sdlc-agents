@@ -53,11 +53,11 @@ Profile settings override defaults (for example `testing.coverage_threshold`, `g
 
 | ID | Item | Blocks | Evidence | Pass when |
 |---|---|---|---|---|
-| E1 | Check-only validation succeeded against the target | Yes | `ey-salesforce-deployment` runbook, `ey-sf-deploy-validate` result | Validation succeeded on the release manifest; job ID recorded |
+| E1 | Check-only validation succeeded against the target | Yes | Check-only `sf project deploy validate` result | Validation succeeded on the release manifest; job ID recorded |
 | E2 | Apex tests and coverage | Yes | Validation result | Specified/local tests pass; each class and trigger in the deployment ≥ 75% |
-| E3 | Manual pre/post steps documented | Yes | Runbook | Permission set assignments, data loads, settings listed with owners |
+| E3 | Manual pre/post steps documented | Yes | Release runbook | Permission set assignments, data loads, settings listed with owners |
 | E4 | Destructive changes reviewed | Yes (if any) | `destructiveChanges*.xml` | Every deletion confirmed by a human; dependent metadata removed first |
-| E5 | Static scan clean | No | `ey-apex-static-scan` | No High findings open |
+| E5 | Static scan clean | No | Code Analyzer / PMD report | No High findings open |
 
 ## F. Operations and communication
 

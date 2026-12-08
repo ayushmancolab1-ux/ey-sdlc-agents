@@ -27,7 +27,6 @@ Turns a coverage report into a ranked list of untested files, classes, functions
 - Running the test suite or producing the coverage report: use **ey-test-execution** (or the project's own test command).
 - Choosing which tests a change affects: use **ey-test-impact-select**.
 - Writing the missing tests: use **ey-test-case-generation**.
-- Org-level Apex coverage during a deployment: use **ey-sf-deploy-validate**.
 
 ## Before you start
 <!-- ey:project-context:start -->
@@ -73,4 +72,4 @@ python3 scripts/coverage_gaps.py --path <repo> --report apex.json --threshold 75
 ## Works with
 - **ey-test-execution** produces the coverage reports this skill reads.
 - **ey-test-case-generation** writes the tests for the gaps found here.
-- **ey-test-impact-select** picks the tests to run for a change; **ey-sf-deploy-validate** covers org-level Apex coverage gates.
+- **ey-test-impact-select** picks the tests to run for a change Apex coverage gates.

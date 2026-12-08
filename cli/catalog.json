@@ -134,12 +134,6 @@
       "explainer": "Repository maps and OpenAPI lint and breaking-change diffs."
     },
     {
-      "id": "salesforce",
-      "title": "Salesforce",
-      "icon": "cloud",
-      "explainer": "Apex and LWC scanning, metadata inventory and check-only validation."
-    },
-    {
       "id": "delivery-governance",
       "title": "Delivery & Governance",
       "icon": "scroll-text",
@@ -150,7 +144,7 @@
     {
       "id": "sdlc-full-journey",
       "title": "Full SDLC Journey",
-      "description": "All 19 Launchpad agents, from discovery to release, with gated orchestration.",
+      "description": "All 18 Launchpad agents, from discovery to release, with gated orchestration.",
       "skills": [
         "ey-sdlc-orchestrator",
         "ey-requirements-analyst",
@@ -169,8 +163,7 @@
         "ey-test-execution",
         "ey-defect-resolution",
         "ey-security-testing",
-        "ey-release-readiness",
-        "ey-salesforce-deployment"
+        "ey-release-readiness"
       ],
       "suggests": []
     },
@@ -235,28 +228,13 @@
     {
       "id": "sdlc-release",
       "title": "Release",
-      "description": "Release readiness and Salesforce deployment agents.",
+      "description": "Release readiness agent: gate evidence and go/no-go.",
       "skills": [
-        "ey-release-readiness",
-        "ey-salesforce-deployment"
+        "ey-release-readiness"
       ],
       "suggests": [
         "delivery-governance"
       ]
-    },
-    {
-      "id": "salesforce-delivery-pack",
-      "title": "Salesforce Delivery Pack",
-      "description": "Salesforce deployment, scanning, inventory and validation, plus security and test generation.",
-      "skills": [
-        "ey-test-case-generation",
-        "ey-security-testing",
-        "ey-salesforce-deployment",
-        "ey-apex-static-scan",
-        "ey-sf-metadata-inventory",
-        "ey-sf-deploy-validate"
-      ],
-      "suggests": []
     },
     {
       "id": "toolkit-code-quality",
@@ -301,17 +279,6 @@
       "suggests": []
     },
     {
-      "id": "toolkit-salesforce",
-      "title": "Salesforce Toolkit",
-      "description": "Apex static scan, metadata inventory and deploy validation.",
-      "skills": [
-        "ey-apex-static-scan",
-        "ey-sf-metadata-inventory",
-        "ey-sf-deploy-validate"
-      ],
-      "suggests": []
-    },
-    {
       "id": "toolkit-delivery-governance",
       "title": "Delivery & Governance Toolkit",
       "description": "Release notes and traceability matrix.",
@@ -340,8 +307,8 @@
         "assets/journey-template.md",
         "references/gate-checklists.md"
       ],
-      "size": 16620,
-      "sha256": "6e8b661921f13852206683a5202ab6237ede008de5e1d5b73241ba2c7c3ff37e",
+      "size": 16420,
+      "sha256": "d91e1ec7f9bf1d1b79c67d5836a3601a6a1d2aa89d71969da3f56652fd3384dd",
       "source": "agents/00-orchestration/ey-sdlc-orchestrator"
     },
     {
@@ -470,8 +437,8 @@
         "assets/stacks/salesforce-dx/pmd-ruleset.xml",
         "references/scaffold-checklist.md"
       ],
-      "size": 54067,
-      "sha256": "368523d374a4cdc112acead96fb5556570685178edc7b7a07ea6559ab3bd9b33",
+      "size": 53946,
+      "sha256": "6ef1bf862450512303a82ef769f4296073bf490625d89d110e77e06b15027e07",
       "source": "agents/01-discovery-design/ey-project-scaffolder"
     },
     {
@@ -515,8 +482,8 @@
         "references/component-checklist.md",
         "references/lwc-guidelines.md"
       ],
-      "size": 33994,
-      "sha256": "a80b3ad56ecdc78c9cdb307a6c0fba493ad0cbb950664e7fb57f53c6b0141250",
+      "size": 33682,
+      "sha256": "ca5a12459348ce68e18f506ceeea79c659215f024ccdf8f3533a596c155db9e4",
       "source": "agents/02-code-development/ey-ui-development"
     },
     {
@@ -565,8 +532,8 @@
         "references/packs/salesforce-apex-lwc.md",
         "references/packs/security-owasp.md"
       ],
-      "size": 114225,
-      "sha256": "433938399fd538b7822b9554fefbd9b73d3cdf8e29cef2d2786fe2d573204f72",
+      "size": 113936,
+      "sha256": "52f910b9acf4bb87772eb2fb349f76b31cd618f2400e7d9d7bb4dd8bc2cdfc9a",
       "source": "agents/02-code-development/ey-coding-standards"
     },
     {
@@ -587,8 +554,8 @@
         "references/review-checklist.md",
         "references/severity-guide.md"
       ],
-      "size": 10200,
-      "sha256": "450c626068285cfbed80234ee7632fecd6fcaa0ae6c14fbfe492cc63f13b4ba8",
+      "size": 10175,
+      "sha256": "b10bc5ea0602107adbcd3a563d8eddca530bcc29976bc23618d63ab622963ae0",
       "source": "agents/03-review-optimization/ey-code-review"
     },
     {
@@ -632,8 +599,8 @@
         "references/query-antipatterns.md",
         "references/salesforce-governor-limits.md"
       ],
-      "size": 27908,
-      "sha256": "c9ab376667094ccf7e182b3f03e0c65881cd377df34c6da764f1277df5e0741a",
+      "size": 27431,
+      "sha256": "2520a0e69b93bcf66cf422443794d5cf92a17fceabe9b766dc2b434cd2eb1738",
       "source": "agents/03-review-optimization/ey-performance-optimization"
     },
     {
@@ -653,8 +620,8 @@
         "assets/impact-report.md",
         "references/impact-analysis-method.md"
       ],
-      "size": 18013,
-      "sha256": "e4c82c2e18c27c051ee59e0544ac85d8dcf36b0022b5441c45337a0920cd7f0c",
+      "size": 17663,
+      "sha256": "540941443c8a815353662e8345eff6dda0f25ed391f01094cc99e764b3f85005",
       "source": "agents/03-review-optimization/ey-dependency-analysis"
     },
     {
@@ -696,8 +663,8 @@
         "assets/test-run-report.md",
         "references/test-commands-by-stack.md"
       ],
-      "size": 20326,
-      "sha256": "3ac7624d9d0fa94523da6dfdc85c86f4893acaf03577327802ee54c3bb535204",
+      "size": 20335,
+      "sha256": "7a925eacf36ff974d12e722e6a23da0a80f3ccd546ef59ce8192577b5e561361",
       "source": "agents/04-testing-security/ey-test-execution"
     },
     {
@@ -739,8 +706,8 @@
         "references/owasp-asvs-checklist.md",
         "references/severity-rating.md"
       ],
-      "size": 31843,
-      "sha256": "676f58116b0597353cf9731e700c4009a9a6eb02c5afb09154ab2e7f2994bf2a",
+      "size": 31465,
+      "sha256": "ded23958d8c59ad2411f145117e95d1d2d3e918cdb77b7cb374d2eb88abe6f58",
       "source": "agents/04-testing-security/ey-security-testing"
     },
     {
@@ -760,31 +727,9 @@
         "assets/release-template.md",
         "references/readiness-checklist.md"
       ],
-      "size": 18306,
-      "sha256": "8920794ddc284378964f5ca947eb22275dea8457c7bb9248048ef6314e3d4081",
+      "size": 18199,
+      "sha256": "b428f819fb2d934a52bb5b9f5ddef98fcfe5f44b6d3bf2762a126de42e0dc28a",
       "source": "agents/05-release/ey-release-readiness"
-    },
-    {
-      "name": "ey-salesforce-deployment",
-      "display": "Salesforce Deployment Agent",
-      "card": "Validates and prepares Salesforce deployments safely across orgs.",
-      "catalog": "launchpad",
-      "phase": "05-release",
-      "order": 2,
-      "icon": "cloud-upload",
-      "version": "1.0.0",
-      "description": "Prepares and validates Salesforce DX deployments: builds package.xml manifests, checks metadata dependencies, runs check-only validation deploys with the specified Apex tests against a sandbox or scratch org, interprets deployment and test errors, and produces a deployment runbook. Use when the user works with Salesforce metadata, Apex, LWC, sf CLI deployments, sandboxes, scratch orgs, package.xml, or QA in Salesforce. Not for production deployment execution, which a human performs.",
-      "requires": "",
-      "deprecated": "",
-      "files": [
-        "SKILL.md",
-        "assets/deployment-runbook.md",
-        "references/apex-lwc-deploy-pitfalls.md",
-        "references/sf-cli-cheatsheet.md"
-      ],
-      "size": 26934,
-      "sha256": "c0d3c071f7c301af6573f0b1147007bae4173334aa77a5acb3e035e75f3374e8",
-      "source": "agents/05-release/ey-salesforce-deployment"
     },
     {
       "name": "ey-code-health-scan",
@@ -805,8 +750,8 @@
         "scripts/_ey_parsers.py",
         "scripts/code_health.py"
       ],
-      "size": 76054,
-      "sha256": "48a28182f43488cb6ee20a77c56beb669dccdaf2498887df155fe4e19060ac37",
+      "size": 75985,
+      "sha256": "61d157db8b586581ece65cb22d30b48662027704d01e8472eb14931735c09cdb",
       "source": "toolkits/code-quality/ey-code-health-scan"
     },
     {
@@ -920,8 +865,8 @@
         "scripts/_ey_parsers.py",
         "scripts/coverage_gaps.py"
       ],
-      "size": 75447,
-      "sha256": "b17d1d692bccb7d6b593f2f6f4cb6023841cbc14463ffbec353cfcbf83db4f8e",
+      "size": 75325,
+      "sha256": "0998f5ba41a7c3bbe6770ee338b4963bd8fcaad650fd471aa53a1c383fe5c110",
       "source": "toolkits/test-intelligence/ey-coverage-gap-report"
     },
     {
@@ -1015,75 +960,6 @@
       "size": 76818,
       "sha256": "d2e094a06f2c1e452012eedc914b517a3549449d07fb578db805127066b9ad9d",
       "source": "toolkits/architecture-api/ey-openapi-diff"
-    },
-    {
-      "name": "ey-apex-static-scan",
-      "display": "Apex & LWC Static Scan",
-      "card": "Flags governor-limit, sharing and injection risks in Apex and LWC.",
-      "catalog": "toolkit",
-      "kit": "salesforce",
-      "order": 1,
-      "icon": "scan-line",
-      "version": "1.0.0",
-      "description": "Scans Salesforce Apex, triggers and Lightning Web Components for security and governor-limit risks: SOQL or DML inside loops, hardcoded record IDs, missing sharing declarations, SOQL injection, missing CRUD/FLS enforcement, test classes without assertions or using SeeAllData, and unsafe LWC DOM usage. Uses Salesforce Code Analyzer when available and built-in rules otherwise. Use when the user asks to scan Apex, review Salesforce code quality or security, check governor limits, or run PMD on Apex. Not for deploying metadata (use ey-sf-deploy-validate).",
-      "requires": "Requires Python 3.10+ (standard library only). Optional: the sf CLI with the code-analyzer plugin (Salesforce Code Analyzer v5); without it the built-in rules run. No network access.",
-      "deprecated": "",
-      "files": [
-        "SKILL.md",
-        "references/apex-rules.md",
-        "scripts/_ey_common.py",
-        "scripts/_ey_parsers.py",
-        "scripts/apex_scan.py"
-      ],
-      "size": 72214,
-      "sha256": "2ea8599643a48e167f31d04ec28188d1b7486583cdd57ffbf49aaaf6024a06f4",
-      "source": "toolkits/salesforce/ey-apex-static-scan"
-    },
-    {
-      "name": "ey-sf-metadata-inventory",
-      "display": "Salesforce Metadata Inventory",
-      "card": "Inventories DX metadata and generates package.xml manifests.",
-      "catalog": "toolkit",
-      "kit": "salesforce",
-      "order": 2,
-      "icon": "list-tree",
-      "version": "1.0.0",
-      "description": "Inventories a Salesforce DX project (sfdx-project.json and source-format metadata): counts by metadata type, Apex class-to-test and trigger mapping, LWC component dependencies, custom objects and fields, API-version consistency, and generates package.xml manifests for selected or changed components. Use when the user asks what is in a Salesforce project, needs a package.xml, wants changed metadata since a branch, or checks Apex test mapping. Not for running deployments.",
-      "requires": "Requires Python 3.10+ (standard library only). Optional: git, for --changed-since. Pure file parsing: no sf CLI, no org access, no network.",
-      "deprecated": "",
-      "files": [
-        "SKILL.md",
-        "references/metadata-types.md",
-        "scripts/_ey_common.py",
-        "scripts/_ey_parsers.py",
-        "scripts/sf_inventory.py"
-      ],
-      "size": 74133,
-      "sha256": "e67382000190a10bb1f364956a1a98317f1eaf4d26b36ea0f7721651d09379a0",
-      "source": "toolkits/salesforce/ey-sf-metadata-inventory"
-    },
-    {
-      "name": "ey-sf-deploy-validate",
-      "display": "Salesforce Deploy Validator",
-      "card": "Runs check-only deploys to a sandbox and summarises errors and coverage.",
-      "catalog": "toolkit",
-      "kit": "salesforce",
-      "order": 3,
-      "icon": "cloud-cog",
-      "version": "1.0.0",
-      "description": "Runs a check-only (validation) deployment of Salesforce DX metadata to a sandbox or scratch org with the sf CLI, runs the specified Apex tests, and reports component errors, test failures and code coverage in a readable summary. It never performs a real deployment. Use when the user asks to validate a Salesforce deployment, check-only deploy, test a package.xml against an org, or run QA validation in a sandbox. Not for production releases.",
-      "requires": "Requires Python 3.10+ (standard library only) and the Salesforce sf CLI, already authorised to the target org. Connects to that org through sf only; no other network access.",
-      "deprecated": "",
-      "files": [
-        "SKILL.md",
-        "references/validate-output.md",
-        "scripts/_ey_common.py",
-        "scripts/_ey_parsers.py",
-        "scripts/sf_validate.py"
-      ],
-      "size": 68629,
-      "sha256": "dda080047cd850ff80c00ada089a1b58f0c9f1eb949923c274ce0871f1cffb0e",
-      "source": "toolkits/salesforce/ey-sf-deploy-validate"
     },
     {
       "name": "ey-release-notes",
