@@ -120,14 +120,13 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 /* Install panel on per-tool pages */
 .install { margin: 28px 0 8px; border: 1px solid var(--ey-grey-200); border-radius: var(--radius); padding: 20px; background: var(--ey-white); }
 .install h2 { margin: 0 0 16px; display: flex; align-items: center; gap: 10px; font-size: 1.4rem; }
-.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.options { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .option { border: 1px solid var(--ey-grey-200); border-radius: var(--radius); padding: 16px; background: var(--ey-grey-50); }
 .option.wide { grid-column: 1 / -1; }
 .option h3 { margin: 0 0 10px; font-size: 1.05rem; }
 .option p { margin: 8px 0 0; font-size: .92rem; color: var(--ey-grey-700); }
 .option pre.cmd { background: var(--ey-white); }
 .use { margin: 14px 0 0; }
-@media (max-width: 760px) { .options { grid-template-columns: 1fr; } }
 .copy { display: inline-flex; align-items: center; gap: 4px; }
 .copy .copied-msg { display: none; font-size: .75rem; line-height: 1; }
 .copy.copied .copied-msg { display: inline; }
@@ -153,6 +152,12 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 .domain-open { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-weight: 700; font-size: .92rem; }
 .domain-card:hover .domain-open { text-decoration: underline; }
 .card { scroll-margin-top: 16px; }
-.domain-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 1100px) { .domain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .domain-grid { grid-template-columns: 1fr; } }
+
+/* Install page: install panel on the left, SKILL.md preview on the right */
+.install-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; margin: 28px 0 8px; }
+.install-split .install { margin: 0; }
+.skill-preview { position: relative; display: flex; flex-direction: column; min-height: 360px; border: 1px solid var(--ey-grey-200); border-radius: var(--radius); padding: 20px; background: var(--ey-white); }
+.skill-preview h2 { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 1.4rem; }
+.skill-preview h2 code { font-size: .8rem; font-weight: 500; color: var(--ey-grey-700); overflow-wrap: anywhere; }
+.skill-preview pre { position: absolute; inset: 68px 20px 20px; margin: 0; overflow: auto; background: var(--ey-grey-50); border: 1px solid var(--ey-grey-200); border-radius: 8px; padding: 12px; font-size: .8rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 980px) { .install-split { grid-template-columns: 1fr; } .skill-preview pre { position: static; max-height: 420px; } }

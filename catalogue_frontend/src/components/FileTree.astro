@@ -1,8 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { u, type Skill } from '../lib/data';
-interface Props { skill: Skill }
+interface Props { skill: Skill; preview?: boolean }
 const s = Astro.props.skill as any;
+const { preview = true } = Astro.props;
 const kb = (n: number) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`);
 ---
 <ul class="tree">
@@ -14,7 +15,9 @@ const kb = (n: number) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`);
     </li>
   ))}
 </ul>
-<details class="code">
-  <summary>SKILL.md</summary>
-  <pre><code>{s.skill_md}</code></pre>
-</details>
+{preview && (
+  <details class="code">
+    <summary>SKILL.md</summary>
+    <pre><code>{s.skill_md}</code></pre>
+  </details>
+)}

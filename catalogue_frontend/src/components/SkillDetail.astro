@@ -53,6 +53,7 @@ const agentPrompt = tool ? [
   </div>
 
   {tool && (
+    <div class="install-split">
     <section class="install" aria-labelledby="install-h">
       <h2 id="install-h">
         {BRAND.icons[tool.id] && <img src={u(BRAND.icons[tool.id]!)} alt="" width="28" height="28" />}
@@ -79,6 +80,11 @@ const agentPrompt = tool ? [
       </div>
       <p class="use"><strong>Use it:</strong> {tool.invoke ? <><code>{invoke(tool, s.name)}</code>, or just ask; it also triggers from its description.</> : 'ask naturally; it triggers from its description.'}</p>
     </section>
+    <section class="skill-preview" aria-labelledby="preview-h">
+      <h2 id="preview-h">SKILL.md <code>{tool.project}/{s.name}/SKILL.md</code></h2>
+      <pre tabindex="0"><code>{s.skill_md}</code></pre>
+    </section>
+    </div>
   )}
 
   <div class="cols">
@@ -118,7 +124,7 @@ const agentPrompt = tool ? [
         {(s.works_with ?? []).filter((n: string) => byName.has(n)).map((n: string) => <a href={u(tool ? `agents/${n}/${tool.id}` : `agents/${n}`)}>{byName.get(n)!.display}</a>)}
       </div>
       <div class="prose"><h2>Files</h2></div>
-      <FileTree skill={skill} />
+      <FileTree skill={skill} preview={!tool} />
       <div class="prose"><h2>Changelog</h2></div>
       {(s.changelog ?? []).length
         ? <ul class="tree">{s.changelog.map((c: any) => <li><strong>v{c.version}</strong>&nbsp;{c.date} · {c.subject}</li>)}</ul>

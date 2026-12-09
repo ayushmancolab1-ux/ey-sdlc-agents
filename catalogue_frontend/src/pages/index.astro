@@ -1,15 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import DomainCard from '../components/DomainCard.astro';
-import { R, launchpad, toolkit, u } from '../lib/data';
-import { agentDomains, kitDomains } from '../lib/groups';
+import { R, toolkit, u } from '../lib/data';
+import { agentDomains as allAgentDomains, kitDomains } from '../lib/groups';
+const agentDomains = allAgentDomains.filter((d) => !d.hidden);
+const agentCount = agentDomains.reduce((n, d) => n + d.skills.length, 0);
 ---
 <Base>
   <div class="wrap">
     <h1 class="sr-only">{R.brand.product}: agents and toolkits</h1>
     <section class="block" aria-labelledby="launchpad-h">
       <h2 class="section-title" id="launchpad-h">{R.brand.product}</h2>
-      <p class="section-sub">{launchpad.length} SDLC agents in {agentDomains.length} domains. Open a domain to see its agents and install them for your coding agent.</p>
+      <p class="section-sub">{agentCount} SDLC agents in {agentDomains.length} domains. Open a domain to see its agents and install them for your coding agent.</p>
       <div class="grid domain-grid">{agentDomains.map((d) => <DomainCard domain={d} noun="agent" />)}</div>
     </section>
     <section class="block" aria-labelledby="toolkits-h">
