@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import BackLink from '../components/BackLink.astro';
+import { R, skills, u } from '../lib/data';
+import { domainOf } from '../lib/groups';
+const meta = {
+  skills: skills.map((s) => ({ name: s.name, display: s.display, kind: s.catalog, domain: domainOf(s)?.title ?? '' })),
+  tools: R.tools.map((t) => ({ id: t.id, label: t.label })),
+};
+---
+<Base title="Agent Review Cockpit" description="How often the SDLC agents are installed and invoked, by agent, domain and coding tool.">
+  <div class="wrap cockpit" id="cockpit" data-api={import.meta.env.PUBLIC_ANALYTICS ? u('api/stats') : ''}>
+    <BackLink />
+    <h1 class="section-title" style="margin-top:12px">Agent Review Cockpit</h1>
+    <p class="section-sub">Which agents are installed, how often they are called, and by which coding tool.</p>
+
+    <div id="banner" class="banner" role="status">SAMPLE DATA. Live usage reporting is not connected yet, so every number below is illustrative.</div>
+
+    <section aria-labelledby="kpi-h">
+      <h2 id="kpi-h" class="sr-only">Summary</h2>
+      <div id="kpis" class="kpis">
+        {['Invocations', 'Installs', 'Active installs', 'Agents used', 'Most used'].map((l) => (
+          <div class="kpi"><p class="kpi-label">{l}</p><p class="kpi-value">-</p><p class="kpi-sub">&nbsp;</p></div>
+        ))}
+      </div>
+    </section>
+
+    <div class="cockpit-row">
+      <section class="panel" aria-labelledby="daily-h">
+        <h2 id="daily-h">Last 30 days</h2>
+        <div id="daily"></div>
+        <p class="legend"><span class="sw sw-invoke"></span> Invocations <span class="sw sw-install"></span> Installs</p>
+      </section>
+      <section class="panel" aria-labelledby="tools-h">
+        <h2 id="tools-h">By coding agent</h2>
+        <div id="tools"></div>
+        <p class="note">Invocations are detected automatically for Claude Code. GitHub Copilot and Antigravity are best effort. Codex and Agentforce Vibes report installs only.</p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="agents-h">
+      <h2 id="agents-h">Agent review</h2>
+      <div class="table-wrap">
+        <table class="simple cockpit-table">
+          <thead><tr><th scope="col">Agent</th><th scope="col">Domain</th><th scope="col" class="num">Installs</th><th scope="col">Invocations</th><th scope="col" class="num">Per install</th><th scope="col">Last used</th><th scope="col">Status</th></tr></thead>
+          <tbody id="agent-rows">
+            {meta.skills.map((m) => (
+              <tr><th scope="row">{m.display}</th><td>{m.domain}</td><td class="num">-</td><td>-</td><td class="num">-</td><td>-</td><td>-</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="feed-h">
+      <h2 id="feed-h">Recent activity</h2>
+      <ul id="feed" class="feed"></ul>
+    </section>
+
+    <script type="application/json" id="cockpit-meta" set:html={JSON.stringify(meta)} />
+  </div>
+  <script>
+    import '../scripts/dashboard';
+  </script>
+</Base>
