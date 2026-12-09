@@ -156,10 +156,7 @@ function feed(s: Stats, meta: Meta) {
   }) : [h('li', undefined, 'No activity yet.')]));
 }
 
-function render(s: Stats, meta: Meta, banner?: string) {
-  const b = $('banner');
-  b.style.visibility = banner ? 'visible' : 'hidden';
-  if (banner) b.textContent = banner;
+function render(s: Stats, meta: Meta) {
   kpis(s, meta); daily(s); tools(s, meta); table(s, meta); feed(s, meta);
 }
 
@@ -178,7 +175,7 @@ async function main(el: HTMLElement) {
     render(live, meta);
     setInterval(() => void fetch(el.dataset.api!).then((r) => r.json()).then((j) => j.configured && render(j, meta)).catch(() => {}), 30_000);
   } else {
-    render(sample(meta), meta, 'SAMPLE DATA. Live usage reporting is not connected yet, so every number below is illustrative.');
+    render(sample(meta), meta);
   }
 }
 

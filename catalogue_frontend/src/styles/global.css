@@ -175,7 +175,6 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 
 /* Agent Review Cockpit */
 .cockpit { padding-bottom: 40px; }
-.banner { background: var(--ey-warning-bg); color: var(--ey-warning-text); border: 1px solid var(--ey-warning); border-radius: var(--radius); padding: 10px 14px; font-weight: 700; margin: 0 0 16px; }
 .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
 .kpi { background: var(--ey-white); border: 1px solid var(--ey-grey-200); border-radius: var(--radius); padding: 16px 18px; }
 .kpi p { margin: 0; }
@@ -225,4 +224,3 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 #daily { aspect-ratio: 600 / 250; }
 #tools { min-height: 300px; }
 .feed { min-height: 440px; }
-.banner { min-height: 44px; }
