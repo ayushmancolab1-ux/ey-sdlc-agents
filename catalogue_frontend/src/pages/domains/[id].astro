@@ -16,11 +16,11 @@ const { domain: d } = Astro.props as { domain: Domain };
     <nav class="crumbs" aria-label="Breadcrumb"><a href={u('#launchpad-h')}>{R.brand.product}</a> / <span aria-current="page">{d.title}</span></nav>
     <div class="detail-head">
       <div>
-        <h1><span class="ico"><Icon name={d.icon} size={22} /></span>{d.num && `${d.num} `}{d.title}</h1>
+        <h1><span class="ico"><Icon name={d.icon} size={22} /></span>{d.title}</h1>
         <p>{d.sub}</p>
       </div>
     </div>
     <h2 class="sr-only">Agents</h2>
-    <div class="grid" style="margin-top:24px">{d.skills.map((s, i) => <AgentCard skill={s} index={i + 1} />)}</div>
+    <div class="grid" style="margin-top:24px">{d.skills.map((s) => <AgentCard skill={s} />)}</div>
   </div>
 </Base>

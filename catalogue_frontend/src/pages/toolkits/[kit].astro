@@ -27,8 +27,8 @@ const ks = toolkit.filter((s) => s.kit === kit.id).sort((a, b) => a.order - b.or
     {ks.length === 0 && <p class="empty">Skills for this kit are on their way.</p>}
     {ks.length > 0 && <p>Install the whole kit: <code>{`npx github:${R.repo.github} add bundle:toolkit-${kit.id} --tool <tool-id>`}</code></p>}
     <div class="grid" style="margin-top:24px">
-      {ks.map((s, i) => (
-        <AgentCard skill={s} index={i + 1}>
+      {ks.map((s) => (
+        <AgentCard skill={s}>
           <ul class="tree">{((s as any).scripts ?? []).map((x: any) => <li><Icon name="terminal" size={14} /><code>{x.name}</code></li>)}</ul>
         </AgentCard>
       ))}
