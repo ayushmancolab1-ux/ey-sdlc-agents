@@ -104,9 +104,14 @@ test('stats: each persona sees only what its role allows', async () => {
   const pm = await (await stats.GET(req('/api/stats?view=portfolio', { cookie: (await signIn('alex.rivera')).cookie }))).json();
   assert.deepEqual(pm.projects.map((p) => p.code), ['CRM', 'MOB', 'PAY']);
   assert.equal(pm.projects[0].spark.length, 30);
-  const it = await (await stats.GET(req('/api/stats?view=it', { cookie: (await signIn('it.admin')).cookie }))).json();
+  const it = await (await stats.GET(req('/api/stats?view=it&days=90', { cookie: (await signIn('it.admin')).cookie }))).json();
   assert.equal(it.trend.length, 90);
-  assert.ok(it.kpi.invokes30 > 0 && it.agents.length === it.kpi.agents_total);
+  assert.ok(it.kpi.invokes > 0 && it.agents.length === it.kpi.agents_total);
+  const week = await (await stats.GET(req('/api/stats?view=it&days=7', { cookie: (await signIn('it.admin')).cookie }))).json();
+  assert.equal(week.trend.length, 7);
+  assert.ok(week.kpi.invokes < it.kpi.invokes);
+  const odd = await (await stats.GET(req('/api/stats?view=it&days=1;drop', { cookie: (await signIn('it.admin')).cookie }))).json();
+  assert.equal(odd.days, 30); // anything but 7, 30 or 90 falls back to 30
 });
 
 test('download: signed-out users go to sign-in; signed-in downloads are recorded then redirected', async () => {

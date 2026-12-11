@@ -70,3 +70,53 @@ function personaMenu(enabled: boolean) {
     if (menu.dataset.open === 'true' && !$('persona').contains(e.target as Node)) setOpen(false);
   });
 }
+
+// Time period (7, 30 or 90 days): from ?days=, else the last choice, else 30. Changing it re-renders in place.
+const KEY = 'ey-cockpit-days';
+export function range(onChange: (days: number) => void) {
+  const box = $('range');
+  const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-days]')];
+  const valid = (d: number) => [7, 30, 90].includes(d);
+  const fromUrl = Number(new URLSearchParams(location.search).get('days'));
+  let stored = 0;
+  try { stored = Number(localStorage.getItem(KEY)); } catch { /* storage blocked */ }
+  let days = valid(fromUrl) ? fromUrl : valid(stored) ? stored : 30;
+  const paint = () => buttons.forEach((b) => {
+    const on = Number(b.dataset.days) === days;
+    b.setAttribute('aria-checked', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  const choose = (d: number, focus = false) => {
+    if (d === days) return;
+    days = d;
+    paint();
+    if (focus) buttons.find((b) => Number(b.dataset.days) === d)?.focus();
+    try { localStorage.setItem(KEY, String(d)); } catch { /* ignore */ }
+    const url = new URL(location.href);
+    url.searchParams.set('days', String(d));
+    history.replaceState(null, '', url);
+    onChange(d);
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => choose(Number(b.dataset.days))));
+  box.addEventListener('keydown', (e) => {
+    const i = buttons.findIndex((b) => Number(b.dataset.days) === days);
+    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    choose(Number(buttons[(i + step + buttons.length) % buttons.length].dataset.days), true);
+  });
+  paint();
+  return days;
+}
+
+export const span = (days: number) => `last ${days} days`;
+
+// Keep the old view on screen, dimmed, while the next period loads.
+export async function reload(body: HTMLElement, work: () => Promise<void>) {
+  body.setAttribute('aria-busy', 'true');
+  body.classList.add('loading');
+  try { await work(); } finally {
+    body.classList.remove('loading');
+    body.setAttribute('aria-busy', 'false');
+  }
+}

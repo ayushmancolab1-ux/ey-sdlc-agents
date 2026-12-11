@@ -56,8 +56,8 @@ export function kpi(label: string, value: string, sub = '', delta?: number) {
 export const change = (now: number, prev: number) => (prev ? (now - prev) / prev : now ? 1 : 0);
 
 // Area chart of one or two daily series.
-export function trendChart(rows: { d: string; [k: string]: any }[], series: { key: string; label: string; cls: string }[], height = 220) {
-  const W = 720, H = height, L = 36, B = H - 26, T = 10;
+export function trendChart(rows: { d: string; [k: string]: any }[], series: { key: string; label: string; cls: string }[], height = 260, width = 1200) {
+  const W = width, H = height, L = 36, B = H - 26, T = 10;
   const max = Math.max(1, ...rows.flatMap((r) => series.map((x) => r[x.key] ?? 0)));
   const step = Math.pow(10, Math.floor(Math.log10(max)));
   const top = Math.ceil(max / step) * step;

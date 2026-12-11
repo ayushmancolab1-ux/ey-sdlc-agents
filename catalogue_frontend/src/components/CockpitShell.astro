@@ -41,6 +41,9 @@ const current = tabs.find((t) => t.id === persona)!;
             </div>
           </div>
           {persona === 'project' && <label class="picker" hidden><span>Project</span> <select id="project-picker"></select></label>}
+            <div class="range" id="range" role="radiogroup" aria-label="Time period">
+              {[7, 30, 90].map((d) => <button type="button" role="radio" data-days={d} aria-checked={d === 30 ? 'true' : 'false'} tabindex={d === 30 ? 0 : -1}>{d}D</button>)}
+            </div>
         </div>
       </div>
     </div>

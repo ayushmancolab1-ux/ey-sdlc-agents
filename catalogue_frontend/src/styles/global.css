@@ -384,3 +384,16 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 .heat-sw.lv2 { background: #fff07a; }
 .heat-sw.lv3 { background: var(--ey-yellow); }
 .heat-sw.lv4 { background: var(--ey-charcoal); }
+
+/* Dashboards use the full width; the period control sits beside "View as" */
+.wrap.cockpit { max-width: 1440px; padding-left: 32px; padding-right: 32px; }
+.cockpit-body > .panel, .cockpit-body > .kpis, .cockpit-body > .project-cards { margin-bottom: 18px; }
+.cockpit-body.loading { opacity: .55; transition: opacity 150ms ease; }
+.range { display: inline-flex; gap: 2px; padding: 3px; min-height: 44px; align-items: center; background: var(--ey-white); border: 1px solid var(--ey-grey-200); border-radius: 10px; box-shadow: 0 1px 2px rgba(46,46,56,.05); }
+.range button { font: inherit; font-weight: 700; font-size: .88rem; padding: 0 12px; height: 36px; border: 0; border-radius: 7px; background: transparent; color: var(--ey-grey-700); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
+.range button:active { transform: scale(0.96); }
+.range button[aria-checked="true"] { background: var(--ey-charcoal); color: var(--ey-white); }
+.range button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255,230,0,.7); }
+@media (hover: hover) and (pointer: fine) { .range button[aria-checked="false"]:hover { background: var(--ey-grey-50); color: var(--ey-charcoal); } }
+@media (max-width: 860px) { .wrap.cockpit { padding-left: 20px; padding-right: 20px; } }
+.cockpit-body .grid-2 { align-items: stretch; }
