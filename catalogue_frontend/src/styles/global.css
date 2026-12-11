@@ -314,7 +314,11 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 
 /* "View as" persona dropdown */
 :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
-.cockpit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 22px; }
+.cockpit-top { margin-bottom: 22px; }
+.cockpit-top .section-sub { margin-bottom: 0; }
+.cockpit-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+.cockpit-side .who { margin: 0; }
+.cockpit-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px; }
 .persona { position: relative; }
 .persona-trigger, .picker select {
   font: inherit; color: var(--ey-charcoal); background: var(--ey-white); border: 1px solid var(--ey-grey-200); border-radius: 10px;
@@ -333,10 +337,10 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 .persona-trigger.static .persona-chev { display: none; }
 .persona-trigger.static:active { transform: none; }
 .persona-menu {
-  position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; width: 300px; padding: 6px;
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 40; width: 300px; padding: 6px;
   background: var(--ey-white); border: 1px solid var(--ey-grey-200); border-radius: 12px;
   box-shadow: 0 14px 34px rgba(46,46,56,.14), 0 2px 6px rgba(46,46,56,.06);
-  transform-origin: top left; opacity: 0; transform: scale(0.96) translateY(-4px); visibility: hidden; pointer-events: none;
+  transform-origin: top right; opacity: 0; transform: scale(0.96) translateY(-4px); visibility: hidden; pointer-events: none;
   /* closing: quicker than opening */
   transition: opacity 120ms ease, transform 120ms var(--ease-out), visibility 0s linear 120ms;
 }
@@ -363,4 +367,10 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
   .persona-menu, .persona-menu[data-open="true"] { transform: none; }
   .persona-chev, .persona-trigger { transition: none; }
 }
+@media (max-width: 860px) {
+  .cockpit-side { align-items: flex-start; }
+  .cockpit-controls { justify-content: flex-start; }
+  .persona-menu { right: auto; left: 0; transform-origin: top left; }
+}
 @media (max-width: 640px) { .persona-menu { width: min(300px, calc(100vw - 40px)); } }
+.cockpit-controls .picker { order: -1; }
