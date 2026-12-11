@@ -53,6 +53,8 @@ jobs:
           bandit -q -r shared/python toolkits -c pyproject.toml
       - name: Python tests
         run: python -m pytest -q --cov=toolkits --cov=shared/python --cov=tools --cov-report=term --cov-fail-under=85
+      - name: Install Node packages (PGlite for the API tests)
+        run: npm ci --no-audit --no-fund
       - name: CLI and site unit tests
         run: node --test tests/cli/targets.test.js tests/cli/cli.test.js tests/cli/login.test.js tests/api/api.test.js tests/site/md.test.js
 
