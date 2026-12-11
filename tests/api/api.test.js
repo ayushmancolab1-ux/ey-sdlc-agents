@@ -48,6 +48,11 @@ test('login: wrong password is refused, right one sets an HttpOnly cookie, repea
 test('login rejects non-JSON bodies (CSRF guard)', async () => {
   const r = await auth.POST(new Request('http://local/api/auth?action=login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'username=a&password=b' }));
   assert.equal(r.status, 415);
+  // a CORS-safelisted type that merely mentions application/json in a parameter
+  const sneaky = await auth.POST(new Request('http://local/api/auth?action=login', { method: 'POST', headers: { 'content-type': 'text/plain; x=application/json' }, body: '{}' }));
+  assert.equal(sneaky.status, 415);
+  const cross = await auth.POST(new Request('http://local/api/auth?action=logout', { method: 'POST', headers: { 'content-type': 'application/json', 'sec-fetch-site': 'cross-site' }, body: '{}' }));
+  assert.equal(cross.status, 403);
 });
 
 test('device flow: approve on the site, poll once for a token, codes are single use', async () => {

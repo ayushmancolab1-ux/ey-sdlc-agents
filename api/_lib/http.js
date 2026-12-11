@@ -13,9 +13,12 @@ export function redirect(location, headers = {}) {
   return new Response(null, { status: 302, headers: { location, 'cache-control': 'no-store', ...headers } });
 }
 
-// JSON bodies only: a cross-site <form> cannot send application/json without a CORS preflight, which blocks CSRF.
+// CSRF guard for every state-changing request: browsers mark cross-site requests with Sec-Fetch-Site, and an exact
+// application/json type cannot be sent cross-site without a CORS preflight (which this API never grants).
 export async function body(req, limit = 16_384) {
-  if (!(req.headers.get('content-type') ?? '').includes('application/json')) throw new HttpError(415, 'send application/json');
+  if (req.headers.get('sec-fetch-site') === 'cross-site') throw new HttpError(403, 'cross-site request refused');
+  const type = (req.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+  if (type !== 'application/json') throw new HttpError(415, 'send application/json');
   const text = await req.text();
   if (text.length > limit) throw new HttpError(413, 'body too large');
   try {
