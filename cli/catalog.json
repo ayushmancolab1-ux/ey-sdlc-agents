@@ -10,7 +10,8 @@
   },
   "repo": {
     "github": "ayushmancolab1-ux/ey-sdlc-agents",
-    "default_branch": "main"
+    "default_branch": "main",
+    "site_url": "https://ey-sdlc-agents.vercel.app"
   },
   "license": "Proprietary. See LICENSE in the source repository.",
   "tools": [
@@ -78,6 +79,12 @@
       "outcome": "Predictable delivery with a human approval at every gate"
     },
     {
+      "id": "06-planning-estimation",
+      "title": "Planning & Estimation",
+      "short": "PLANNING & ESTIMATION",
+      "outcome": "Prioritised, sized and sequenced work with risks visible before commitment"
+    },
+    {
       "id": "01-discovery-design",
       "title": "Discovery & Design",
       "short": "DISCOVERY & DESIGN",
@@ -106,6 +113,12 @@
       "title": "Release",
       "short": "RELEASE",
       "outcome": "Confident, reversible releases backed by complete gate evidence"
+    },
+    {
+      "id": "07-operations",
+      "title": "Operations & Maintenance",
+      "short": "OPERATIONS",
+      "outcome": "Faster recovery, clearer signals and fewer repeat incidents in production"
     }
   ],
   "kits": [
@@ -144,7 +157,7 @@
     {
       "id": "sdlc-full-journey",
       "title": "Full SDLC Journey",
-      "description": "All 18 Launchpad agents, from discovery to release, with gated orchestration.",
+      "description": "All 40 Launchpad agents, from planning to operations, with gated orchestration.",
       "skills": [
         "ey-sdlc-orchestrator",
         "ey-requirements-analyst",
@@ -163,19 +176,56 @@
         "ey-test-execution",
         "ey-defect-resolution",
         "ey-security-testing",
-        "ey-release-readiness"
+        "ey-release-readiness",
+        "ey-backlog-prioritization",
+        "ey-estimation",
+        "ey-sprint-planning",
+        "ey-raid-log",
+        "ey-ux-wireframing",
+        "ey-data-modeling",
+        "ey-threat-modeling",
+        "ey-database-migration",
+        "ey-infrastructure-as-code",
+        "ey-technical-documentation",
+        "ey-accessibility-review",
+        "ey-tech-debt-assessment",
+        "ey-test-data-generation",
+        "ey-performance-testing",
+        "ey-contract-testing",
+        "ey-cicd-pipeline",
+        "ey-deployment-strategy",
+        "ey-change-management",
+        "ey-incident-triage",
+        "ey-observability",
+        "ey-runbook-authoring",
+        "ey-post-incident-review"
+      ],
+      "suggests": []
+    },
+    {
+      "id": "sdlc-planning-estimation",
+      "title": "Planning & Estimation",
+      "description": "Backlog prioritisation, estimation, sprint planning and RAID log agents.",
+      "skills": [
+        "ey-backlog-prioritization",
+        "ey-estimation",
+        "ey-sprint-planning",
+        "ey-raid-log"
       ],
       "suggests": []
     },
     {
       "id": "sdlc-discovery-design",
       "title": "Discovery & Design",
-      "description": "Requirements, architecture, technical design and scaffolding agents.",
+      "description": "Requirements, architecture, design, UX, data modelling, threat modelling and scaffolding agents.",
       "skills": [
         "ey-requirements-analyst",
         "ey-solution-architect",
         "ey-technical-design",
-        "ey-project-scaffolder"
+        "ey-project-scaffolder",
+        "ey-ux-wireframing",
+        "ey-data-modeling",
+        "ey-threat-modeling"
       ],
       "suggests": [
         "architecture-api"
@@ -184,12 +234,15 @@
     {
       "id": "sdlc-code-development",
       "title": "Code Development",
-      "description": "Code, UI, API and coding-standards agents.",
+      "description": "Code, UI, API, standards, database migration, infrastructure and documentation agents.",
       "skills": [
         "ey-code-generation",
         "ey-ui-development",
         "ey-api-development",
-        "ey-coding-standards"
+        "ey-coding-standards",
+        "ey-database-migration",
+        "ey-infrastructure-as-code",
+        "ey-technical-documentation"
       ],
       "suggests": [
         "architecture-api"
@@ -198,12 +251,14 @@
     {
       "id": "sdlc-review-optimization",
       "title": "Code Review & Optimization",
-      "description": "Review, refactoring, performance and dependency-impact agents.",
+      "description": "Review, refactoring, performance, dependency, accessibility and tech-debt agents.",
       "skills": [
         "ey-code-review",
         "ey-code-optimization",
         "ey-performance-optimization",
-        "ey-dependency-analysis"
+        "ey-dependency-analysis",
+        "ey-accessibility-review",
+        "ey-tech-debt-assessment"
       ],
       "suggests": [
         "code-quality",
@@ -213,12 +268,15 @@
     {
       "id": "sdlc-testing-security",
       "title": "Testing & Security",
-      "description": "Test generation, execution, defect resolution and security testing agents.",
+      "description": "Test generation, execution, defects, security, test data, performance and contract testing agents.",
       "skills": [
         "ey-test-case-generation",
         "ey-test-execution",
         "ey-defect-resolution",
-        "ey-security-testing"
+        "ey-security-testing",
+        "ey-test-data-generation",
+        "ey-performance-testing",
+        "ey-contract-testing"
       ],
       "suggests": [
         "security-compliance",
@@ -228,13 +286,28 @@
     {
       "id": "sdlc-release",
       "title": "Release",
-      "description": "Release readiness agent: gate evidence and go/no-go.",
+      "description": "Release readiness, CI/CD, deployment strategy and change management agents.",
       "skills": [
-        "ey-release-readiness"
+        "ey-release-readiness",
+        "ey-cicd-pipeline",
+        "ey-deployment-strategy",
+        "ey-change-management"
       ],
       "suggests": [
         "delivery-governance"
       ]
+    },
+    {
+      "id": "sdlc-operations",
+      "title": "Operations & Maintenance",
+      "description": "Incident triage, observability, runbooks and post-incident review agents.",
+      "skills": [
+        "ey-incident-triage",
+        "ey-observability",
+        "ey-runbook-authoring",
+        "ey-post-incident-review"
+      ],
+      "suggests": []
     },
     {
       "id": "toolkit-code-quality",
@@ -298,7 +371,7 @@
       "phase": "00-orchestration",
       "order": 1,
       "icon": "route",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Orchestrates an end-to-end, gated software delivery journey (Discovery → Story gate → Design and Architecture → Design gate → Build → Code review → Automated tests → Code gate → QA → Release gate → Release) by calling the right EY SDLC skills in order and recording progress in docs/sdlc/JOURNEY.md. Use when the user asks to take a feature from idea to release, run the SDLC, \"start the delivery journey\", resume a journey, or check which gate a feature is at. Not for a single task such as only writing tests or only reviewing code (use the specific ey- skill).",
       "requires": "",
       "deprecated": "",
@@ -307,8 +380,8 @@
         "assets/journey-template.md",
         "references/gate-checklists.md"
       ],
-      "size": 16420,
-      "sha256": "d91e1ec7f9bf1d1b79c67d5836a3601a6a1d2aa89d71969da3f56652fd3384dd",
+      "size": 18539,
+      "sha256": "535532ff446c9454a2fcda0e5ff4e9b8214ef73bed66af35df9f5c0303ee4b15",
       "source": "agents/00-orchestration/ey-sdlc-orchestrator"
     },
     {
@@ -330,8 +403,8 @@
         "references/gherkin-guide.md",
         "references/invest-checklist.md"
       ],
-      "size": 17377,
-      "sha256": "b41aa15616deaf83f9bebf145ea4d1d7d384da35996e6ce6614b1ef0a275fd30",
+      "size": 17962,
+      "sha256": "94a19bd91f9de4a6b1899d31789bf58b9285d7e760a5cfd04eee6e4bc5ac0500",
       "source": "agents/01-discovery-design/ey-requirements-analyst"
     },
     {
@@ -353,8 +426,8 @@
         "references/c4-mermaid-guide.md",
         "references/integration-patterns.md"
       ],
-      "size": 23359,
-      "sha256": "2307674cd85cf1aa6372267e002815dabe7510739c4bc6df72b7ae17b817a6fe",
+      "size": 23944,
+      "sha256": "a70ec7eea0428abd74e6d2c4bfe40fcdf532d44421ad5436769cade9dedff6c1",
       "source": "agents/01-discovery-design/ey-solution-architect"
     },
     {
@@ -375,8 +448,8 @@
         "assets/openapi-skeleton.yaml",
         "references/design-checklist.md"
       ],
-      "size": 24165,
-      "sha256": "455a19b44d019827a24c8ed11bbb57d7b7b615ed78912cb037c3056afadb4bb4",
+      "size": 24750,
+      "sha256": "2fbbafbd7a8738e8d3bae1fbff27d81ddeeffbff7fdfdb30ff23903a7766566b",
       "source": "agents/01-discovery-design/ey-technical-design"
     },
     {
@@ -437,8 +510,8 @@
         "assets/stacks/salesforce-dx/pmd-ruleset.xml",
         "references/scaffold-checklist.md"
       ],
-      "size": 53946,
-      "sha256": "6ef1bf862450512303a82ef769f4296073bf490625d89d110e77e06b15027e07",
+      "size": 54531,
+      "sha256": "3ffe534f763cca190df91a0af7787bfe219517cb6206c7a99d1cf88e27918af8",
       "source": "agents/01-discovery-design/ey-project-scaffolder"
     },
     {
@@ -459,8 +532,8 @@
         "references/approved-patterns.md",
         "references/implementation-checklist.md"
       ],
-      "size": 22700,
-      "sha256": "1745f7b55aa3cbf125eb5a1858cf63151d1bd9e9d0f5e4533ec8d0f2ae960501",
+      "size": 23285,
+      "sha256": "94507c2a61377e04e8bd0c116c9cc886bf8c95d872b01cfeed926cddc8d44916",
       "source": "agents/02-code-development/ey-code-generation"
     },
     {
@@ -482,8 +555,8 @@
         "references/component-checklist.md",
         "references/lwc-guidelines.md"
       ],
-      "size": 33682,
-      "sha256": "ca5a12459348ce68e18f506ceeea79c659215f024ccdf8f3533a596c155db9e4",
+      "size": 34267,
+      "sha256": "56ad48d75a75cc862a4c5e39c160bfc2fb502513ae62b0805100f3479a621b7c",
       "source": "agents/02-code-development/ey-ui-development"
     },
     {
@@ -504,8 +577,8 @@
         "references/api-guidelines.md",
         "references/integration-resilience.md"
       ],
-      "size": 40164,
-      "sha256": "f75f4de49544905a8b7dc5e8651caaae626b8dcc887bd95ef5fec90078a2d719",
+      "size": 40749,
+      "sha256": "f57f08bf7aab0e5632351e6d0a22d39b8a420e281543747a1dde40a1c988fad2",
       "source": "agents/02-code-development/ey-api-development"
     },
     {
@@ -532,8 +605,8 @@
         "references/packs/salesforce-apex-lwc.md",
         "references/packs/security-owasp.md"
       ],
-      "size": 113470,
-      "sha256": "8b56ed6789d1a726db38ea9e8f1176100387264ee39580427148b76d07ec1657",
+      "size": 114055,
+      "sha256": "ed628cf9238e09f2db3eac40cbdf1f57b402bc1c62244e45a1b83755ff627821",
       "source": "agents/02-code-development/ey-coding-standards"
     },
     {
@@ -554,8 +627,8 @@
         "references/review-checklist.md",
         "references/severity-guide.md"
       ],
-      "size": 10173,
-      "sha256": "b73b54e2a9613c9758467f8c6c20939941e0f58985bd26c6de4fe4589ab1f287",
+      "size": 10758,
+      "sha256": "3a3eedb8ee221dff4ff584e5b0b64f492d3cc749fc715afe625842c17c16d686",
       "source": "agents/03-review-optimization/ey-code-review"
     },
     {
@@ -576,8 +649,8 @@
         "references/hotspot-ranking.md",
         "references/refactoring-catalog.md"
       ],
-      "size": 20576,
-      "sha256": "91f4faaecd2489fbae49b7e2aab8bf33467546a207b928503daae008bd025275",
+      "size": 21161,
+      "sha256": "cd233fe9496b42d78b3866c41d5fa1b4ff9960c483dcf1397576a1c9e286c8a4",
       "source": "agents/03-review-optimization/ey-code-optimization"
     },
     {
@@ -599,8 +672,8 @@
         "references/query-antipatterns.md",
         "references/salesforce-governor-limits.md"
       ],
-      "size": 27431,
-      "sha256": "2520a0e69b93bcf66cf422443794d5cf92a17fceabe9b766dc2b434cd2eb1738",
+      "size": 28016,
+      "sha256": "dde3834d539abdccc67c3ac9b4f2e847a31083c295918803d26aa7503a08821e",
       "source": "agents/03-review-optimization/ey-performance-optimization"
     },
     {
@@ -620,8 +693,8 @@
         "assets/impact-report.md",
         "references/impact-analysis-method.md"
       ],
-      "size": 17663,
-      "sha256": "540941443c8a815353662e8345eff6dda0f25ed391f01094cc99e764b3f85005",
+      "size": 18248,
+      "sha256": "d8b587f25b3b5e042aa8e8663eefd5b40ea4fce4ff49a4aaaa96a65c01131804",
       "source": "agents/03-review-optimization/ey-dependency-analysis"
     },
     {
@@ -642,8 +715,8 @@
         "references/test-design-techniques.md",
         "references/test-patterns-by-framework.md"
       ],
-      "size": 29685,
-      "sha256": "359b99c01ec86fd9fd34a48cfcf2b59b9ef23106efa2f81e3152379d95a6648c",
+      "size": 30270,
+      "sha256": "8efbcbcfd5083582f709ee7b898fb9d2fe0afab5c1e061621505be775e907bbd",
       "source": "agents/04-testing-security/ey-test-case-generation"
     },
     {
@@ -663,8 +736,8 @@
         "assets/test-run-report.md",
         "references/test-commands-by-stack.md"
       ],
-      "size": 20335,
-      "sha256": "7a925eacf36ff974d12e722e6a23da0a80f3ccd546ef59ce8192577b5e561361",
+      "size": 20920,
+      "sha256": "6279c272bee4a4b473ac3668982b05c31eb6f76c092ea95962f865422475073f",
       "source": "agents/04-testing-security/ey-test-execution"
     },
     {
@@ -684,8 +757,8 @@
         "assets/rca-template.md",
         "references/debugging-playbook.md"
       ],
-      "size": 18053,
-      "sha256": "1af7c4a63a277870a3ec3d62f5b9daa34e8e85e76e9f834ac4b9d20eb6e45a30",
+      "size": 18638,
+      "sha256": "2891999f2ce88e9865be27aeec4d1a5d5f5e0c2d704fb13d277f88455930bd2f",
       "source": "agents/04-testing-security/ey-defect-resolution"
     },
     {
@@ -706,8 +779,8 @@
         "references/owasp-asvs-checklist.md",
         "references/severity-rating.md"
       ],
-      "size": 31465,
-      "sha256": "ded23958d8c59ad2411f145117e95d1d2d3e918cdb77b7cb374d2eb88abe6f58",
+      "size": 32050,
+      "sha256": "2b949ecec1a01ac59ef8b80f1eca90fc725f8f79f90e956e7fbd74511c993d39",
       "source": "agents/04-testing-security/ey-security-testing"
     },
     {
@@ -727,9 +800,463 @@
         "assets/release-template.md",
         "references/readiness-checklist.md"
       ],
-      "size": 18199,
-      "sha256": "b428f819fb2d934a52bb5b9f5ddef98fcfe5f44b6d3bf2762a126de42e0dc28a",
+      "size": 18784,
+      "sha256": "f8b26444103c422698d19aff3cfa41198dd1bd82e909e90dea009a91387e1c41",
       "source": "agents/05-release/ey-release-readiness"
+    },
+    {
+      "name": "ey-backlog-prioritization",
+      "display": "Backlog Prioritization Agent",
+      "card": "Orders and splits the backlog with WSJF or MoSCoW and clear rationale.",
+      "catalog": "launchpad",
+      "phase": "06-planning-estimation",
+      "order": 1,
+      "icon": "list-ordered",
+      "version": "1.0.0",
+      "description": "Orders and splits a product backlog using WSJF (cost of delay divided by job size) or MoSCoW, with a written rationale for every rank and a sequence that respects dependencies. Splits oversized epics and stories with standard splitting patterns (workflow steps, business rules, data variations, happy path first). Use when the user asks to prioritise or rank the backlog, score items with WSJF, apply MoSCoW, decide what comes next, re-order after priorities change, or split a story that is too big. Works on markdown backlogs in docs/sdlc/requirements/, CSV exports and Jira or Azure DevOps lists. Not for sizing items (use ey-estimation), choosing what fits in a sprint (use ey-sprint-planning) or writing stories from a brief (use ey-requirements-analyst).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/story-splitting-patterns.md",
+        "references/wsjf-moscow-guide.md"
+      ],
+      "size": 11672,
+      "sha256": "53210701a0a6e220e0bfd6c6c3e5a30e41e63f06d5b61f57477d28ff73973be2",
+      "source": "agents/06-planning-estimation/ey-backlog-prioritization"
+    },
+    {
+      "name": "ey-estimation",
+      "display": "Estimation Agent",
+      "card": "Sizes stories and features with ranges, assumptions and confidence.",
+      "catalog": "launchpad",
+      "phase": "06-planning-estimation",
+      "order": 2,
+      "icon": "calculator",
+      "version": "1.0.0",
+      "description": "Sizes user stories, features and epics with Fibonacci story points, t-shirt sizes or three-point PERT ranges, stating the assumptions, unknowns and confidence level behind every number. Compares each item with reference stories the team already delivered (reference-class estimation) and turns items too uncertain to size into time-boxed spikes. Use when the user asks to estimate, size, point or t-shirt a backlog, give a range or forecast for a feature or epic, run a planning-poker style pass, or sanity-check existing estimates. Reads stories from docs/sdlc/requirements/, CSV exports and issue-tracker lists. Not for ranking the backlog (use ey-backlog-prioritization) or deciding sprint commitment (use ey-sprint-planning).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/estimation-methods.md"
+      ],
+      "size": 9460,
+      "sha256": "e95df43986c2c482b3890b65abfdb52853d0be765726f71fdb7616ab41c85a2e",
+      "source": "agents/06-planning-estimation/ey-estimation"
+    },
+    {
+      "name": "ey-sprint-planning",
+      "display": "Sprint Planning Agent",
+      "card": "Builds a sprint plan from capacity, priorities and a single sprint goal.",
+      "catalog": "launchpad",
+      "phase": "06-planning-estimation",
+      "order": 3,
+      "icon": "calendar-range",
+      "version": "1.0.0",
+      "description": "Builds a sprint plan from a prioritised, estimated backlog: works out capacity from team availability, leave, public holidays and focus factor, drafts a single sprint goal, selects a commitment that fits recent velocity, and decides what happens to carry-over from the previous sprint. Use when the user asks to plan the next sprint or iteration, calculate team capacity, write a sprint goal, decide what fits in the sprint, or re-plan after unfinished work rolls over. Reads backlog markdown or CSV, velocity history and the availability the user supplies. Not for ranking the backlog (use ey-backlog-prioritization), sizing stories (use ey-estimation) or release go/no-go decisions (use ey-release-readiness).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/capacity-worksheet.md"
+      ],
+      "size": 8945,
+      "sha256": "a0b7d0148b6dd462668b626444cf98e0e84ae1d3090e6983890ad6fa90e0f63a",
+      "source": "agents/06-planning-estimation/ey-sprint-planning"
+    },
+    {
+      "name": "ey-raid-log",
+      "display": "RAID Log Agent",
+      "card": "Keeps risks, assumptions, issues and dependencies current with owners.",
+      "catalog": "launchpad",
+      "phase": "06-planning-estimation",
+      "order": 4,
+      "icon": "triangle-alert",
+      "version": "1.0.0",
+      "description": "Creates and maintains a project RAID log of risks, assumptions, issues and dependencies, giving every entry an owner, likelihood and impact score, due or review date, status, response and escalation path, kept as markdown or CSV under docs/sdlc/. Reviews the log for stale, ownerless or overdue entries and drafts escalations and steering summaries. Use when the user asks to start or update a RAID log, record a delivery risk, track a dependency on another team or vendor, log an assumption or an open issue, or prepare a risk summary for a steering meeting. Not for security threat analysis of a design (use ey-threat-modeling), live production incidents (use ey-incident-triage) or story sizing (use ey-estimation).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/raid-guide.md"
+      ],
+      "size": 9548,
+      "sha256": "d368d08e546ed4db2b590eb598ece1aeceb83583fb097d4f05734ee34953a286",
+      "source": "agents/06-planning-estimation/ey-raid-log"
+    },
+    {
+      "name": "ey-ux-wireframing",
+      "display": "UX Wireframing Agent",
+      "card": "Maps user journeys and produces low-fidelity wireframes for review.",
+      "catalog": "launchpad",
+      "phase": "01-discovery-design",
+      "order": 5,
+      "icon": "layout-template",
+      "version": "1.0.0",
+      "description": "Maps user journeys and task flows, then sketches low-fidelity wireframes as ASCII or markdown layouts or one static, unstyled HTML page, covering empty, loading, error, partial and success states with accessibility notes on headings, labels, focus order and announcements. Use when the user asks for wireframes, a user journey or task flow, screen sketches, a click-through outline, page layouts before anything is built, or the UX states a story needs. Works from stories in docs/sdlc/requirements/ and writes to docs/sdlc/ux/, with Mermaid for flows. Not for production UI components, styling or design tokens (use ey-ui-development) or a WCAG audit of built code (use ey-accessibility-review).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/wireframe-kit.md"
+      ],
+      "size": 10181,
+      "sha256": "e57f4590927ce689d8d20202ee7d95b1e638d4ed5fcb9c617a9d7ae4abbee722",
+      "source": "agents/01-discovery-design/ey-ux-wireframing"
+    },
+    {
+      "name": "ey-data-modeling",
+      "display": "Data Modeling Agent",
+      "card": "Designs entities, relationships and a data dictionary from requirements.",
+      "catalog": "launchpad",
+      "phase": "01-discovery-design",
+      "order": 6,
+      "icon": "database",
+      "version": "1.0.0",
+      "description": "Designs conceptual, logical and physical data models from requirements: entities, attributes, relationships and cardinality drawn as Mermaid erDiagrams, normalisation to third normal form with any denormalisation justified, primary, foreign and natural keys, constraints and indexes, plus a data dictionary that classifies personal and sensitive fields and sets retention. Use when the user asks for a domain or enterprise data model, conceptual or logical model, data dictionary, normalisation review, key and index choices, or which fields hold PII. Covers relational databases (PostgreSQL, SQL Server, Oracle, MySQL), document stores and Salesforce objects. Not for writing migration scripts (use ey-database-migration) or a feature's full component and API design (use ey-technical-design).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/modeling-checklist.md"
+      ],
+      "size": 10801,
+      "sha256": "d4341513cd9d16be95807117ee3dfe799418554ca1cbaf8da581a2c602fedaa4",
+      "source": "agents/01-discovery-design/ey-data-modeling"
+    },
+    {
+      "name": "ey-threat-modeling",
+      "display": "Threat Modeling Agent",
+      "card": "Finds design-time threats with STRIDE and records the mitigations.",
+      "catalog": "launchpad",
+      "phase": "01-discovery-design",
+      "order": 7,
+      "icon": "shield-alert",
+      "version": "1.0.0",
+      "description": "Threat-models a system or feature at design time: draws the data-flow diagram in Mermaid with processes, data stores, external entities and trust boundaries, applies STRIDE to every element and flow, rates each threat for likelihood and impact, proposes mitigations mapped to security controls, and records residual risk in a threat register for owner sign-off. Use when the user asks for a threat model, STRIDE analysis, data-flow diagram with trust boundaries, abuse or misuse cases, an architecture security review before build, or security requirements for a design. Reads architecture notes, ADRs and designs in docs/sdlc/design/. Not for testing code that already exists or OWASP scans (use ey-security-testing), hunting leaked credentials (use ey-secrets-scan) or project delivery risks (use ey-raid-log).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/stride-guide.md"
+      ],
+      "size": 11300,
+      "sha256": "92438505498300c50c6ce6b42a3d5810ff3f8db8c9f02d46aff3f671dd13e258",
+      "source": "agents/01-discovery-design/ey-threat-modeling"
+    },
+    {
+      "name": "ey-database-migration",
+      "display": "Database Migration Agent",
+      "card": "Writes safe, reversible schema migrations and data backfills.",
+      "catalog": "launchpad",
+      "phase": "02-code-development",
+      "order": 5,
+      "icon": "database-backup",
+      "version": "1.0.0",
+      "description": "Writes safe, reversible database schema migrations and data backfills for Flyway, Liquibase, Alembic, Prisma Migrate, EF Core and Rails Active Record, using expand/contract steps for zero-downtime releases, batched backfills, rollback scripts, and checks for table locks and data loss. Use when the user asks to add or rename a column, change a column type, drop a table, write a migration, backfill data or make a schema change safe to deploy. Covers versioned SQL files, changelog XML/YAML, Alembic revisions, schema.prisma and DbContext migrations. Not for designing entities and relationships (use ey-data-modeling) or for seed and fixture data (use ey-test-data-generation).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/migration-plan.md",
+        "references/migration-safety.md"
+      ],
+      "size": 13986,
+      "sha256": "684b6f5c144774b734afa32cdc399f8c3afe9bee39a26d166325d61e407e0c96",
+      "source": "agents/02-code-development/ey-database-migration"
+    },
+    {
+      "name": "ey-infrastructure-as-code",
+      "display": "Infrastructure as Code Agent",
+      "card": "Writes Terraform, Bicep and Kubernetes manifests to platform standards.",
+      "catalog": "launchpad",
+      "phase": "02-code-development",
+      "order": 6,
+      "icon": "cloud-cog",
+      "version": "1.0.0",
+      "description": "Writes and reviews infrastructure as code to platform standards: Terraform and OpenTofu modules, Azure Bicep, AWS CloudFormation and CDK, Kubernetes manifests and Helm charts. Applies module reuse, mandatory tags, least-privilege IAM and RBAC, encrypted remote state, pinned providers, private networking and a reviewed plan before any apply. Use when the user asks to provision a cloud resource, write a Terraform module, create a Bicep or CloudFormation template, add a Kubernetes Deployment or Helm chart, fix tfsec, Checkov or kube-linter findings, or review a terraform plan. File types: *.tf, *.tfvars, *.bicep, template.yaml, Chart.yaml, values.yaml. Not for build and release pipelines (use ey-cicd-pipeline) or blue/green and canary rollout plans (use ey-deployment-strategy).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/iac-review-checklist.md",
+        "references/platform-standards.md"
+      ],
+      "size": 13049,
+      "sha256": "65e180f4420e5127a742ba0283305d9f19616a34a9ef2e0347ce2f9be10f389e",
+      "source": "agents/02-code-development/ey-infrastructure-as-code"
+    },
+    {
+      "name": "ey-technical-documentation",
+      "display": "Technical Documentation Agent",
+      "card": "Writes READMEs, module guides and API reference from the code.",
+      "catalog": "launchpad",
+      "phase": "02-code-development",
+      "order": 7,
+      "icon": "book-open",
+      "version": "1.0.0",
+      "description": "Writes and updates developer documentation kept alongside the code: READMEs, module and package guides, getting-started and onboarding guides, contributing guides, API reference generated from source or an OpenAPI file, and docstrings, JSDoc, JavaDoc or XML doc comments. Checks every command, path and example against the repository so the docs match the code. Use when the user asks to write or refresh a README, document a module, generate API docs, add docstrings, write an onboarding guide or fix stale docs. Works with Markdown, MkDocs, Docusaurus, Sphinx, TypeDoc and DocFX. Not for architecture decisions and ADRs (use ey-solution-architect), operational runbooks (use ey-runbook-authoring) or release notes and changelogs (use ey-release-notes).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/doc-templates.md",
+        "references/docs-quality-checklist.md"
+      ],
+      "size": 11167,
+      "sha256": "46ebcf75e147837c0e1e696d57996492cecdb203712ccc3f4dcb69b8cf3bf8dc",
+      "source": "agents/02-code-development/ey-technical-documentation"
+    },
+    {
+      "name": "ey-accessibility-review",
+      "display": "Accessibility Review Agent",
+      "card": "Audits UI code against WCAG 2.2 AA and proposes concrete fixes.",
+      "catalog": "launchpad",
+      "phase": "03-review-optimization",
+      "order": 5,
+      "icon": "accessibility",
+      "version": "1.0.0",
+      "description": "Audits user-interface code for accessibility against WCAG 2.2 level AA and reports severity-ranked findings, each with the success criterion, file and line, who is affected and a concrete code fix. Checks semantic HTML and landmarks, accessible names and labels, keyboard operation and focus order, visible focus, colour contrast, motion and reduced-motion, forms and error messages, and ARIA misuse. Use when the user asks for an accessibility or a11y review, a WCAG audit, a screen-reader or keyboard check of a component, or a contrast check. Works with HTML, JSX and TSX, React, Angular, Vue, Svelte, Salesforce LWC templates and CSS. Not for designing wireframes (use ey-ux-wireframing) or building new UI (use ey-ui-development).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/wcag-checklist.md"
+      ],
+      "size": 13164,
+      "sha256": "7721554141f3a784d0270870967a8d28ca45259467bf81f998dd2725feb32104",
+      "source": "agents/03-review-optimization/ey-accessibility-review"
+    },
+    {
+      "name": "ey-tech-debt-assessment",
+      "display": "Tech Debt Assessment Agent",
+      "card": "Builds a ranked technical debt register and a paydown plan.",
+      "catalog": "launchpad",
+      "phase": "03-review-optimization",
+      "order": 6,
+      "icon": "construction",
+      "version": "1.0.0",
+      "description": "Assesses technical debt across a repository or system and produces a debt register where each item has a type, location, interest (the ongoing cost of living with it), principal (the effort to fix it), risk and owner, plus hotspots found by combining git churn with complexity, and a ranked paydown plan sized for upcoming sprints. Use when the user asks to assess or quantify tech debt, find hotspots, build a debt register or backlog, decide what to refactor first, or justify a modernisation budget. Draws on git history, code-health and dead-code toolkit reports, TODO and FIXME markers, outdated dependencies and test gaps. Not for line-level review of a change (use ey-code-review) or for doing the refactoring (use ey-code-optimization).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/debt-register-template.md",
+        "references/scoring-guide.md"
+      ],
+      "size": 11914,
+      "sha256": "f361e8f82d3a88eb0c80342409a0a306bdf62e58d25eea3e8a2e5c3baf4ac1a7",
+      "source": "agents/03-review-optimization/ey-tech-debt-assessment"
+    },
+    {
+      "name": "ey-test-data-generation",
+      "display": "Test Data Generation Agent",
+      "card": "Creates synthetic and masked test data that respects the schema.",
+      "catalog": "launchpad",
+      "phase": "04-testing-security",
+      "order": 5,
+      "icon": "table-2",
+      "version": "1.0.0",
+      "description": "Generates synthetic test data from database schemas, ORM models, JSON Schema or OpenAPI definitions, and masks or pseudonymises production-like extracts so no real personal data reaches a test environment. Keeps referential integrity across tables, covers boundary and edge-case values, and makes data sets reproducible with fixed seeds. Use when the user asks for test data, seed data, fixtures, factories, a data generator, anonymised or masked data, or a large data set for a load test. Outputs SQL seed scripts, CSV or JSON fixtures, Faker, factory_boy, Fishery or Instancio factories, and Salesforce data plans. Not for writing the test cases themselves (use ey-test-case-generation) or for schema migrations (use ey-database-migration).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/edge-case-catalogue.md",
+        "references/masking-techniques.md"
+      ],
+      "size": 13946,
+      "sha256": "37c995e735688afe0330fabff3488c13ab10efd8d0bfa00f4ff7f2dea66c4c05",
+      "source": "agents/04-testing-security/ey-test-data-generation"
+    },
+    {
+      "name": "ey-performance-testing",
+      "display": "Performance Testing Agent",
+      "card": "Writes load and stress tests with SLO pass/fail thresholds.",
+      "catalog": "launchpad",
+      "phase": "04-testing-security",
+      "order": 6,
+      "icon": "timer",
+      "version": "1.0.0",
+      "description": "Designs and writes performance tests (load, stress, soak, spike and breakpoint) with k6, Apache JMeter, Gatling or Locust, sets pass/fail thresholds from the service's SLOs, and produces a results report that compares latency percentiles, error rate and throughput with the targets. Use when the user asks for a load test, stress test, soak or endurance test, capacity test, a k6 or JMeter script, performance thresholds in CI, or an analysis of load test results. Covers workload models from production traffic, think time, ramp profiles, parameterised test data and correlation of dynamic tokens. Not for profiling or fixing slow code (use ey-performance-optimization) or for production monitoring and alerts (use ey-observability).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/results-report.md",
+        "references/test-types-and-thresholds.md"
+      ],
+      "size": 13177,
+      "sha256": "1b2f856e58bfa684c6dd631210a50bc03c0feafaac23cdf740b79e1a79be0a5c",
+      "source": "agents/04-testing-security/ey-performance-testing"
+    },
+    {
+      "name": "ey-contract-testing",
+      "display": "Contract Testing Agent",
+      "card": "Adds consumer-driven contract tests between services and APIs.",
+      "catalog": "launchpad",
+      "phase": "04-testing-security",
+      "order": 7,
+      "icon": "handshake",
+      "version": "1.0.0",
+      "description": "Adds consumer-driven contract tests between services with Pact (pact-js, pact-jvm, pact-python, PactNet), wires provider verification and can-i-deploy checks into CI through a Pact Broker or PactFlow, and sets up schema-based contract checks for REST, asynchronous messages and events (AsyncAPI, Avro, JSON Schema, schema registries) and GraphQL. Use when the user asks for contract tests, a Pact test, consumer-driven contracts, provider verification, provider states, a message pact, or a way to stop one microservice breaking another. Not for linting or diffing OpenAPI files (use the ey-openapi-diff toolkit) or for building the API itself (use ey-api-development).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/pact-patterns.md"
+      ],
+      "size": 12620,
+      "sha256": "fe4a365a4cfa5fd6adf1e9f85009af7ad5a1113a67a1a2d044663286960da1ec",
+      "source": "agents/04-testing-security/ey-contract-testing"
+    },
+    {
+      "name": "ey-cicd-pipeline",
+      "display": "CI/CD Pipeline Agent",
+      "card": "Builds and hardens build, test and deploy pipelines.",
+      "catalog": "launchpad",
+      "phase": "05-release",
+      "order": 2,
+      "icon": "workflow",
+      "version": "1.0.0",
+      "description": "Builds and hardens CI/CD pipelines: build, test, scan and deploy stages, dependency caching, quality and security gates, actions and images pinned to a digest or SHA, OIDC federation instead of long-lived cloud secrets, and protected environments with required approvals. Use when the user asks to create, fix, speed up or secure a pipeline, add a test or scan stage, or review a workflow file. Covers GitHub Actions (.github/workflows/*.yml), Azure DevOps (azure-pipelines.yml), GitLab CI (.gitlab-ci.yml) and Jenkinsfile. Not for cloud infrastructure code (use ey-infrastructure-as-code), canary or blue/green rollout plans (use ey-deployment-strategy) or go/no-go evidence (use ey-release-readiness).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/pipeline-hardening-checklist.md",
+        "references/platform-patterns.md"
+      ],
+      "size": 13953,
+      "sha256": "d3a38c05d2a5b2caffd80f7f7a1ee85d7917cd5c6bbb6b7cf13d16b7d8b14859",
+      "source": "agents/05-release/ey-cicd-pipeline"
+    },
+    {
+      "name": "ey-deployment-strategy",
+      "display": "Deployment Strategy Agent",
+      "card": "Plans blue/green or canary rollouts with a tested rollback path.",
+      "catalog": "launchpad",
+      "phase": "05-release",
+      "order": 3,
+      "icon": "rocket",
+      "version": "1.0.0",
+      "description": "Plans how a release reaches production safely: chooses blue/green, canary, rolling or feature-flag rollout, defines traffic steps and bake times, health checks and automated rollback triggers, sets the database expand/contract compatibility window and writes a rehearsed rollback plan, then stops at a human gate before production. Use when the user asks how to roll out a change, wants a canary or blue/green plan, progressive delivery, zero-downtime deploys or rollback criteria. Applies to Kubernetes, Argo Rollouts, Flagger, App Service slots, AWS CodeDeploy and feature-flag services. Not for go/no-go evidence or release notes (use ey-release-readiness), pipeline YAML (use ey-cicd-pipeline) or schema migration scripts (use ey-database-migration).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/rollout-plan-template.md",
+        "references/strategy-selection.md"
+      ],
+      "size": 11836,
+      "sha256": "157ff2b2689b42a55ddd3411c0c9f84c84c474eca0298ad5d5f148b3f2d3977b",
+      "source": "agents/05-release/ey-deployment-strategy"
+    },
+    {
+      "name": "ey-change-management",
+      "display": "Change Management Agent",
+      "card": "Prepares change requests with impact, risk and communications.",
+      "catalog": "launchpad",
+      "phase": "05-release",
+      "order": 4,
+      "icon": "file-pen-line",
+      "version": "1.0.0",
+      "description": "Prepares an ITIL-style change request for a production change: classifies it as standard, normal or emergency, assesses impact and risk, checks the change calendar and freeze windows, assembles the CAB pack, drafts stakeholder communications and records post-implementation review notes. Use when the user needs a change ticket, RFC, CAB submission, change risk score, implementation window, maintenance notice or change closure notes. Produces markdown that can be pasted into ServiceNow, Jira Service Management or a change log. Not for release notes or changelogs (use ey-release-notes), the go/no-go readiness gate (use ey-release-readiness) or rollout mechanics (use ey-deployment-strategy).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/change-policy.md",
+        "references/change-request-template.md"
+      ],
+      "size": 12171,
+      "sha256": "ae5c7ea97edd69e48880eb7c0a439913daccca8fb4ea5f8adeb10956e844bdc8",
+      "source": "agents/05-release/ey-change-management"
+    },
+    {
+      "name": "ey-incident-triage",
+      "display": "Incident Triage Agent",
+      "card": "Triages production incidents: severity, blast radius and next steps.",
+      "catalog": "launchpad",
+      "phase": "07-operations",
+      "order": 1,
+      "icon": "siren",
+      "version": "1.0.0",
+      "description": "Triages a live production incident: classifies severity, maps blast radius, builds a timeline from alerts, logs and recent deploys, ranks hypotheses, proposes mitigation first (rollback, flag off, scale out, failover) and drafts status updates for stakeholders. Use when the user says production is down, an alert or page is firing, errors or latency spiked, customers report an outage, or asks for help as incident commander or on-call. Reads logs, traces, dashboards and deploy history, and never runs destructive production commands without a named human. Not for fixing the root-cause code (use ey-defect-resolution) or the blameless retrospective afterwards (use ey-post-incident-review).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/incident-comms.md",
+        "references/severity-matrix.md"
+      ],
+      "size": 11133,
+      "sha256": "dc3318c169deba905a514dd2979895a63b3b9ec3406556f721755dd16f32f27e",
+      "source": "agents/07-operations/ey-incident-triage"
+    },
+    {
+      "name": "ey-observability",
+      "display": "Observability Agent",
+      "card": "Adds logs, metrics, traces and SLO-based alerts to a service.",
+      "catalog": "launchpad",
+      "phase": "07-operations",
+      "order": 2,
+      "icon": "activity",
+      "version": "1.0.0",
+      "description": "Instruments a service so it can be operated: structured JSON logging with correlation IDs, RED and USE metrics, distributed tracing with OpenTelemetry, SLIs and SLOs with error budgets, multi-window burn-rate alerts and dashboards as code. Use when the user asks to add logging, metrics, tracing, an SLO, alerting, a Grafana or Azure Monitor dashboard, or to make a service observable before go-live. Covers OpenTelemetry SDKs, Prometheus, Micrometer, Application Insights, Datadog and Salesforce event monitoring. Not for load or stress tests (use ey-performance-testing), tuning slow code (use ey-performance-optimization) or alert response steps (use ey-runbook-authoring).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/instrumentation-checklist.md",
+        "references/slo-and-alerting.md"
+      ],
+      "size": 13041,
+      "sha256": "1a9dec8126a506da16808488acd071fbc3de7c20abe58c1eb4832c3092b554c0",
+      "source": "agents/07-operations/ey-observability"
+    },
+    {
+      "name": "ey-runbook-authoring",
+      "display": "Runbook Authoring Agent",
+      "card": "Writes operational runbooks with checks, actions and escalation.",
+      "catalog": "launchpad",
+      "phase": "07-operations",
+      "order": 3,
+      "icon": "book-marked",
+      "version": "1.0.0",
+      "description": "Writes operational runbooks for a service or a specific alert: preconditions and access needed, diagnostic checks with expected output, safe actions ordered by risk, verification, rollback and escalation paths, with one runbook per alert linked from the alert definition. Use when the user asks for a runbook, playbook, on-call guide, SOP or alert response steps, or when a paging alert has no runbook. Writes markdown under docs/sdlc/runbooks/ that PagerDuty, Opsgenie, Azure Monitor or Prometheus alerts can link to. Not for architecture, API or onboarding documentation (use ey-technical-documentation), handling a live incident (use ey-incident-triage) or defining the alerts themselves (use ey-observability).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/runbook-quality-checklist.md",
+        "references/runbook-template.md"
+      ],
+      "size": 9784,
+      "sha256": "24415072bf00de5411d234f5500360851d96403514d744e97d58795a34ee5beb",
+      "source": "agents/07-operations/ey-runbook-authoring"
+    },
+    {
+      "name": "ey-post-incident-review",
+      "display": "Post-Incident Review Agent",
+      "card": "Runs a blameless post-incident review with tracked actions.",
+      "catalog": "launchpad",
+      "phase": "07-operations",
+      "order": 4,
+      "icon": "notebook-pen",
+      "version": "1.0.0",
+      "description": "Runs a blameless post-incident review after service is restored: reconstructs the timeline, quantifies customer and business impact, analyses contributing factors with 5 whys and causal analysis, records what went well and where the team got lucky, and sets corrective actions with owners, due dates and follow-up tracking. Use when the user asks for a postmortem, PIR, incident retrospective, RCA document or a check on overdue incident actions. Writes markdown under docs/sdlc/incidents/ and can reference Jira or ServiceNow problem records. Not for an incident still in progress (use ey-incident-triage) or fixing the defect in code (use ey-defect-resolution).",
+      "requires": "",
+      "deprecated": "",
+      "files": [
+        "SKILL.md",
+        "references/analysis-guide.md",
+        "references/pir-template.md"
+      ],
+      "size": 10436,
+      "sha256": "7c46dd9557c281a260e4db5150f1405932a37c9166a3a4321d30895a4e39af30",
+      "source": "agents/07-operations/ey-post-incident-review"
     },
     {
       "name": "ey-code-health-scan",
@@ -750,8 +1277,8 @@
         "scripts/_ey_parsers.py",
         "scripts/code_health.py"
       ],
-      "size": 75985,
-      "sha256": "61d157db8b586581ece65cb22d30b48662027704d01e8472eb14931735c09cdb",
+      "size": 76570,
+      "sha256": "2bcf1579dc2915d82364cae00b9b85cd6a8b43a19c8b447de529f390fcc8729a",
       "source": "toolkits/code-quality/ey-code-health-scan"
     },
     {
@@ -773,8 +1300,8 @@
         "scripts/_ey_parsers.py",
         "scripts/dead_code.py"
       ],
-      "size": 83916,
-      "sha256": "ad0a7762a22def2b0a048bd49c3e3f97843c2da4bb4d2defdfd1c8fd5d2e3022",
+      "size": 84501,
+      "sha256": "a1db6ac0b687fed9722b9c11d2f531504ea52f3959713389c0e03ded0cf20017",
       "source": "toolkits/code-quality/ey-dead-code-finder"
     },
     {
@@ -796,8 +1323,8 @@
         "scripts/_ey_parsers.py",
         "scripts/secrets_scan.py"
       ],
-      "size": 62641,
-      "sha256": "60d8de40c8b911e2a9222c51e36785750102388255f01c3f2c6fd3252d0086f7",
+      "size": 63226,
+      "sha256": "7a082b7cdebb1f994b5522450c384a6deda66a2b4957f8f2702cfcea18ee2569",
       "source": "toolkits/security-compliance/ey-secrets-scan"
     },
     {
@@ -819,8 +1346,8 @@
         "scripts/_ey_parsers.py",
         "scripts/dep_audit.py"
       ],
-      "size": 68833,
-      "sha256": "f87c8772aea28589a9cce2b395365980a3b21d40d18567bef9dd0aa286eff126",
+      "size": 69418,
+      "sha256": "cfbd04f77a4b8bd6a612b767ec85480c2f72a1dc831f5d3a60e3de94b4580d0b",
       "source": "toolkits/security-compliance/ey-dependency-audit"
     },
     {
@@ -842,8 +1369,8 @@
         "scripts/_ey_parsers.py",
         "scripts/sbom.py"
       ],
-      "size": 61577,
-      "sha256": "62b3a643f64511d986fdf25a87610abfa2263fddc078081d848b3edb36b79a83",
+      "size": 62162,
+      "sha256": "f43470560c1733b3d94e2425c4d30eeb7bd088fc47d158ff0ca111f196088ea9",
       "source": "toolkits/security-compliance/ey-sbom-generate"
     },
     {
@@ -865,8 +1392,8 @@
         "scripts/_ey_parsers.py",
         "scripts/coverage_gaps.py"
       ],
-      "size": 75325,
-      "sha256": "0998f5ba41a7c3bbe6770ee338b4963bd8fcaad650fd471aa53a1c383fe5c110",
+      "size": 75910,
+      "sha256": "a8d58edbc84ce68550110f8eebe54094d6c5147acede7b07521e9bbbfbfb11ef",
       "source": "toolkits/test-intelligence/ey-coverage-gap-report"
     },
     {
@@ -888,8 +1415,8 @@
         "scripts/_ey_parsers.py",
         "scripts/test_impact.py"
       ],
-      "size": 73562,
-      "sha256": "3e988c49678825d5783a12ff8d71d6024b6cf4fc0d418cee31397b062473e3fa",
+      "size": 74147,
+      "sha256": "b5e1f8cb3d1a346c550dddfc15d8599d94b70b5d99a75e3015a42bfca8c64211",
       "source": "toolkits/test-intelligence/ey-test-impact-select"
     },
     {
@@ -911,8 +1438,8 @@
         "scripts/_ey_parsers.py",
         "scripts/flaky_tests.py"
       ],
-      "size": 70421,
-      "sha256": "f52bfc4821497d497fbe5e474fca23c093e601ea214d185a8166a07642af7770",
+      "size": 71006,
+      "sha256": "d96dcd28eb19f663ea1ba78a4863fe8abea6ff264356987c230aea22007ff5c4",
       "source": "toolkits/test-intelligence/ey-flaky-test-detector"
     },
     {
@@ -934,8 +1461,8 @@
         "scripts/_ey_parsers.py",
         "scripts/repo_map.py"
       ],
-      "size": 83230,
-      "sha256": "ac1f9cc4449e5935a761ad64a7337933285649f4cb21cec106dd168b18481028",
+      "size": 83815,
+      "sha256": "896fab7dd7028f1efe889132220b97ff15aa8e7add3f85d11555a2f88028b91b",
       "source": "toolkits/architecture-api/ey-repo-map"
     },
     {
@@ -957,8 +1484,8 @@
         "scripts/_ey_parsers.py",
         "scripts/openapi_diff.py"
       ],
-      "size": 76818,
-      "sha256": "d2e094a06f2c1e452012eedc914b517a3549449d07fb578db805127066b9ad9d",
+      "size": 77403,
+      "sha256": "e737ea5371f952d97a9ecffce7cf2a73727c930685f71afa56104f244e3858f0",
       "source": "toolkits/architecture-api/ey-openapi-diff"
     },
     {
@@ -980,8 +1507,8 @@
         "scripts/_ey_parsers.py",
         "scripts/release_notes.py"
       ],
-      "size": 62147,
-      "sha256": "baa973002282e1d301245fabb7370a7ed7d5464de2a56ebae98366ee9e9c3c4f",
+      "size": 62732,
+      "sha256": "806a80a8e66a2664e7be5b5c9f9f6e4726e915f329cd284d84afaa6c87d6c636",
       "source": "toolkits/delivery-governance/ey-release-notes"
     },
     {
@@ -1003,8 +1530,8 @@
         "scripts/_ey_parsers.py",
         "scripts/trace_matrix.py"
       ],
-      "size": 67295,
-      "sha256": "3db34d55f92641adec790233be9147246396a52ee90845b6d7ab3e7c4f83a723",
+      "size": 67880,
+      "sha256": "44dae3882b11a4b7197797b4221b32c25926f1a50e98dc5f591d3f6525820383",
       "source": "toolkits/delivery-governance/ey-traceability-matrix"
     }
   ],

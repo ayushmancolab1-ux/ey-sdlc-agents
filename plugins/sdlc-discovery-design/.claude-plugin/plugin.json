@@ -1,7 +1,7 @@
 {
   "name": "sdlc-discovery-design",
   "version": "2026.12.1",
-  "description": "Requirements, architecture, technical design and scaffolding agents.",
+  "description": "Requirements, architecture, design, UX, data modelling, threat modelling and scaffolding agents.",
   "author": {
     "name": "EY SDLC Agents maintainers"
   },

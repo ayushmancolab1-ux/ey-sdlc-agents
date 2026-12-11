@@ -3,6 +3,7 @@ import path from 'node:path';
 import { exists } from '../fsutil.js';
 import { pointerText, upsertBlock } from '../markers.js';
 import { ask, confirm } from '../prompt.js';
+import { UsageError } from '../args.js';
 
 const read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '');
 
@@ -82,6 +83,13 @@ export async function init(ctx) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(profile, renderProfile(source.catalog.templates.profile, name, s));
     log.ok('+ .ey-agents/profile.yaml (review and commit it)');
+  }
+  if (flags.project !== undefined) {
+    const code = String(flags.project).trim();
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(code)) throw new UsageError('--project takes an org project code such as PAY (see `ey-agents projects`)');
+    const text = fs.readFileSync(profile, 'utf8');
+    fs.writeFileSync(profile, /^org_project:/m.test(text) ? text.replace(/^org_project:.*$/m, `org_project: ${code}`) : `${text.trimEnd()}\n\n# Org project this repo belongs to: agent usage is reported against it.\norg_project: ${code}\n`);
+    log.ok(`~ .ey-agents/profile.yaml (org_project: ${code})`);
   }
   // Keep toolkit reports out of git without touching the repo's own .gitignore.
   if (!exists(path.join(dir, '.gitignore'))) fs.writeFileSync(path.join(dir, '.gitignore'), 'reports/\n');

@@ -15,7 +15,7 @@ const missing = [];
 for (const page of pages) {
   const html = fs.readFileSync(page, 'utf8');
   for (const [, url] of html.matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
-    if (/^(https?:|mailto:|data:)/.test(url) || !url.startsWith(base)) continue;
+    if (/^(https?:|mailto:|data:)/.test(url) || !url.startsWith(base) || url.startsWith(`${base}api/`)) continue; // api/ is served by functions
     let p = path.join(dist, decodeURI(url.slice(base.length)));
     if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, 'index.html');
     if (!fs.existsSync(p)) missing.push(`${path.relative(dist, page)} -> ${url}`);

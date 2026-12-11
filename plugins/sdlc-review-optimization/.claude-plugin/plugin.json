@@ -1,7 +1,7 @@
 {
   "name": "sdlc-review-optimization",
   "version": "2026.12.1",
-  "description": "Review, refactoring, performance and dependency-impact agents.",
+  "description": "Review, refactoring, performance, dependency, accessibility and tech-debt agents.",
   "author": {
     "name": "EY SDLC Agents maintainers"
   },

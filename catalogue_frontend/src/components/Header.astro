@@ -10,8 +10,10 @@ import { BRAND, R, u, repoUrl } from '../lib/data';
       <span class="product">{R.brand.product}</span>
     </a>
     <nav aria-label="Main">
-      <a href={u('dashboard')}>Dashboard</a>
       <a href={u('install')}>Install guide</a>
+      <a href={u('dashboard/')} id="nav-dashboard" hidden>Dashboard</a>
+      <a href={u('account/')} id="nav-account" hidden>Account</a>
+      <a href={u('signin/')} id="nav-signin">Sign in</a>
       <a href={repoUrl} rel="noopener">GitHub</a>
     </nav>
   </div>

@@ -1,6 +1,6 @@
 # Working in ey-sdlc-agents
 
-This repo distributes the **SDLC Agent Launchpad** (18 instruction skills) and the **Agent Accelerator Toolkits** (12 script-backed skills) as portable Agent Skills (agentskills.io `SKILL.md`). The full specification is in `planning/`. When this file and the planning pack disagree, `planning/` wins.
+This repo distributes the **SDLC Agent Launchpad** (40 instruction skills in 8 domains) and the **Agent Accelerator Toolkits** (12 script-backed skills) as portable Agent Skills (agentskills.io `SKILL.md`). The full specification is in `planning/`. When this file and the planning pack disagree, `planning/` wins.
 
 ## Layout: source vs generated
 | Path | Kind | Rule |
@@ -13,6 +13,7 @@ This repo distributes the **SDLC Agent Launchpad** (18 instruction skills) and t
 | `skills/`, `plugins/`, `.claude-plugin/` | GENERATED, committed | **Never hand-edit.** Rebuild with `npm run build` |
 | `toolkits/**/scripts/_ey_*.py`, `ey-coding-standards/references/packs/`, `ey:project-context` marker blocks | GENERATED (vendored) | Edit the `shared/` original, then run `tools/sync.py` |
 | `dist/`, `catalogue_frontend/public/downloads/`, `catalogue_frontend/src/data/` | GENERATED, gitignored | |
+| `api/` | SOURCE | Vercel functions (Neon Postgres) for sign-in, laptop linking, usage events and persona dashboards. Tests run on PGlite: `tests/api/`. Local: `DEMO_PASSWORD=… node tools/dev-server.mjs` |
 
 ## Skill authoring rules (enforced by `tools/validate.py`)
 - `name` equals the folder name (`ey-` prefix; lowercase letters, digits and hyphens; at most 64 characters) and is unique across the repo.

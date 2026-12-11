@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Sign in" description="Sign in to download agents, link your laptop and see usage dashboards.">
+  <div class="wrap auth-page">
+    <div class="auth-card">
+      <h1 class="section-title">Sign in</h1>
+      <p class="section-sub">Sign in to download agents, link your laptop and open your dashboards.</p>
+      <form id="signin" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <p id="signin-error" class="form-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+      <details class="demo-accounts">
+        <summary>Demo accounts</summary>
+        <p>IT: <code>it.admin</code> · Project managers: <code>alex.rivera</code>, <code>chidi.okafor</code> · Project leads: <code>wei.chen</code>, <code>priya.patel</code> · Developer: <code>sam.taylor</code>. The password is the demo password set for this site.</p>
+      </details>
+    </div>
+  </div>
+  <script>
+    import { base } from '../scripts/cockpit/ui';
+    const form = document.getElementById('signin') as HTMLFormElement;
+    const err = document.getElementById('signin-error')!;
+    const next = new URLSearchParams(location.search).get('next') ?? '';
+    const safeNext = /^\/(?!\/)/.test(next) ? next : `${base()}dashboard/`;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      const fd = new FormData(form);
+      const btn = form.querySelector('button')!;
+      btn.disabled = true;
+      try {
+        const r = await fetch(`${base()}api/auth?action=login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: fd.get('username'), password: fd.get('password') }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) location.href = safeNext;
+        else err.textContent = j.error ?? 'Sign-in failed.';
+      } catch {
+        err.textContent = 'Sign-in is not available on this host.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</Base>

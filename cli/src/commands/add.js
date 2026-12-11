@@ -6,10 +6,12 @@ import { confirm } from '../prompt.js';
 import { resolveSkills } from '../registry.js';
 import { invocation, plan, toolById } from '../targets.js';
 import { skillDest, findPython, selectTools } from '../context.js';
+import { orgProject, requireLogin, sendEvents } from '../account.js';
 
 export async function add(ctx) {
   const { flags, names, source, log } = ctx;
   if (!names.length) throw new UsageError('add: name at least one skill or bundle:<id> (see `ey-agents list`)');
+  const creds = requireLogin(ctx);
   const skills = resolveSkills(source.catalog, names);
   const tools = await selectTools(ctx);
   const layout = flags.layout ?? 'dedupe';
@@ -22,6 +24,7 @@ export async function add(ctx) {
   const lockFile = lockPath(ctx.cwd, flags.global);
   const lock = readLock(lockFile, { catalog: source.catalog, global: Boolean(flags.global), onDrop: log.warn });
   let installed = 0;
+  const events = [];
   let kept = 0;
   for (const { dir, tools: ids } of p.dirs) {
     for (const s of skills) {
@@ -52,10 +55,12 @@ export async function add(ctx) {
       copyDir(src, dest);
       recordInstall(lock, s, dir, ids, ctx.sourceInfo);
       installed++;
+      for (const tool of ids) events.push({ kind: 'install', skill: s.name, version: s.version, tool, project: flags.global ? null : orgProject(ctx.cwd), source: 'cli' });
       log.ok(`+ ${dir}/${s.name} (v${s.version}) for ${ids.map((i) => toolById(source.catalog, i).label).join(', ')}`);
     }
   }
   writeLock(lockFile, lock);
+  await sendEvents(ctx, creds, events);
   log.info(`${installed} installed, ${kept} kept. Lock: ${path.relative(ctx.cwd, lockFile) || lockFile}`);
   const first = skills[0];
   for (const id of new Set(p.dirs.flatMap((d) => d.tools))) {

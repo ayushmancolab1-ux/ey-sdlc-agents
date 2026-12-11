@@ -1,5 +1,5 @@
 // Minimal argv parser: `<command> [positionals] [--flag value | --flag=value | --bool]`.
-const BOOL = new Set(['global', 'yes', 'force', 'help', 'version', 'markers', 'json', 'dry-run']);
+const BOOL = new Set(['global', 'yes', 'force', 'help', 'version', 'markers', 'json', 'dry-run', 'no-browser', 'no-hooks']);
 
 export function parseArgs(argv) {
   const out = { command: null, names: [], flags: {} };

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { npx } from '../lib/data';
+---
+<Base title="Account" description="Your linked laptops and projects.">
+  <div class="wrap cockpit">
+    <h1 class="section-title">Account</h1>
+    <p class="section-sub" id="acct-who">Loading...</p>
+    <div class="grid-2">
+      <section class="panel"><h2>Linked laptops</h2><ul class="device-list" id="devices"><li>Loading...</li></ul>
+        <p class="note">Link another with <code>{`${npx} login`}</code>. Revoking stops that laptop reporting usage.</p></section>
+      <section class="panel"><h2>Your projects</h2><ul class="chips" id="acct-projects"></ul>
+        <p class="note">Agents report usage against the project in <code>.ey-agents/profile.yaml</code> (<code>org_project</code>).</p></section>
+    </div>
+    <button class="btn" id="signout" type="button">Sign out</button>
+  </div>
+  <script>
+    import { ago, base, getJson, h, me } from '../scripts/cockpit/ui';
+    void (async () => {
+      const data = await me();
+      if (!data) return;
+      document.getElementById('acct-who')!.textContent = `${data.user.display_name} (${data.user.username}) · ${data.user.title ?? data.user.role}`;
+      const pl = document.getElementById('acct-projects')!;
+      pl.replaceChildren(...(data.projects.length ? data.projects.map((p: any) => h('li', undefined, `${p.code} · ${p.name}`)) : [h('li', undefined, 'No projects yet')]));
+      const list = document.getElementById('devices')!;
+      const load = async () => {
+        const { data: d } = await getJson('api/auth?action=devices');
+        list.replaceChildren(...(d.devices?.length ? d.devices.map((dev: any) => {
+          const li = h('li');
+          const btn = h('button', 'btn btn-small', 'Revoke') as HTMLButtonElement;
+          btn.type = 'button';
+          btn.setAttribute('aria-label', `Revoke ${dev.label}`);
+          btn.addEventListener('click', async () => {
+            await fetch(`${base()}api/auth?action=revoke`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: dev.id }) });
+            await load();
+          });
+          li.append(h('span', 'dev-name', dev.label ?? 'Laptop'), h('span', 'note', `linked ${ago(dev.created_at)} · last used ${ago(dev.last_used)}`), btn);
+          return li;
+        }) : [h('li', undefined, 'No laptops linked yet.')]));
+      };
+      await load();
+      document.getElementById('signout')!.addEventListener('click', async () => {
+        await fetch(`${base()}api/auth?action=logout`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+        location.href = base();
+      });
+    })();
+  </script>
+</Base>

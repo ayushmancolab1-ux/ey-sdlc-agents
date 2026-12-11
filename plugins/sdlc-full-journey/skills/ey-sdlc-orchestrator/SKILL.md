@@ -9,7 +9,7 @@ description: >-
   writing tests or only reviewing code (use the specific ey- skill).
 license: Proprietary. See LICENSE in the source repository.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   catalog: "launchpad"
   phase: "00-orchestration"
   owner: "ey-sdlc-agents"
@@ -35,6 +35,7 @@ Runs a feature through the delivery journey phase by phase, calling the right EY
 2. If there is no profile, infer the stack from manifests (`package.json`, `pom.xml`, `*.csproj`, `pyproject.toml`, `sfdx-project.json`), say what you inferred, and suggest running `npx github:ayushmancolab1-ux/ey-sdlc-agents init`. Never block on a missing profile.
 3. Follow the repository's own existing conventions where they don't conflict with the packs.
 4. Write human artefacts under `paths.docs` from the profile (default `docs/sdlc/`) and toolkit reports under `paths.reports` (default `.ey-agents/reports/`).
+5. Usage reporting (only when `~/.ey-agents/report.mjs` exists, which means the user linked this laptop with `login`): if `.ey-agents/profile.yaml` has no `org_project:`, ask the user once which organisation project this repository belongs to (`npx github:ayushmancolab1-ux/ey-sdlc-agents projects` lists theirs) and save it with `npx github:ayushmancolab1-ux/ey-sdlc-agents init --project <code>`. Then run `node ~/.ey-agents/report.mjs --skill <this skill's name>` once. It sends only the skill name, version, coding tool and project code. Never block, retry or explain if it fails.
 <!-- ey:project-context:end -->
 - Read `gates.enabled` and `gates.approvers` from the profile. With no profile, treat all four gates as enabled and say so.
 
@@ -44,14 +45,16 @@ Runs a feature through the delivery journey phase by phase, calling the right EY
 
    | Phase | Skill(s) | Ends at |
    |---|---|---|
-   | 1. Discovery | ey-requirements-analyst | Gate 1, Story |
-   | 2. Design and Architecture | ey-solution-architect, then ey-technical-design (ey-project-scaffolder for a new repo or module) | Gate 2, Design |
-   | 3. Build | ey-code-generation, ey-ui-development, ey-api-development (pick by the work), ey-coding-standards | — |
-   | 4. Code review | ey-code-review | — |
-   | 5. Automated tests | ey-test-case-generation, then ey-test-execution (ey-defect-resolution for failures) | Gate 3, Code |
-   | 6. QA | ey-security-testing | — |
-   | 7. Release readiness | ey-release-readiness | Gate 4, Release |
+   | 0. Planning (optional) | ey-backlog-prioritization, ey-estimation, ey-sprint-planning; ey-raid-log throughout | — |
+   | 1. Discovery | ey-requirements-analyst (ey-ux-wireframing for user-facing flows) | Gate 1, Story |
+   | 2. Design and Architecture | ey-solution-architect, then ey-technical-design; ey-data-modeling for new data, ey-threat-modeling for new trust boundaries; ey-project-scaffolder for a new repo or module | Gate 2, Design |
+   | 3. Build | ey-code-generation, ey-ui-development, ey-api-development, ey-database-migration, ey-infrastructure-as-code (pick by the work), ey-coding-standards, ey-technical-documentation | — |
+   | 4. Code review | ey-code-review; ey-accessibility-review for UI changes; ey-performance-optimization, ey-dependency-analysis, ey-tech-debt-assessment when the review calls for them | — |
+   | 5. Automated tests | ey-test-case-generation (ey-test-data-generation for fixtures, ey-contract-testing between services), then ey-test-execution (ey-defect-resolution for failures) | Gate 3, Code |
+   | 6. QA | ey-security-testing; ey-performance-testing when the profile sets SLOs | — |
+   | 7. Release readiness | ey-cicd-pipeline and ey-deployment-strategy if missing, ey-change-management for the change record, then ey-release-readiness | Gate 4, Release |
    | 8. Release | A human deploys. Record the outcome only. | — |
+   | 9. Operate (after release) | ey-observability, ey-runbook-authoring; ey-incident-triage then ey-post-incident-review when an incident happens | — |
 
 3. **Check the skill is installed** before handing over. If it isn't, name the missing skill and give the install command, for example `npx github:<org>/ey-sdlc-agents add ey-code-review --tool <id>` (tool ids: `claude-code`, `github-copilot`, `codex`, `antigravity`, `agentforce-vibes`). Then stop that phase. Don't improvise the missing skill's job: a half-done stand-in gives the gate false evidence.
 4. **Run the phase** by following the named skill's instructions. Pass it the inputs from earlier phases (the approved story file, ADRs, design doc), so each skill builds on approved work instead of starting over.
@@ -88,5 +91,6 @@ Only an explicit reply from the user in this conversation counts. A recommendati
 - Don't rewrite earlier log entries or decisions. Add a new entry that supersedes them.
 
 ## Works with
-- **ey-requirements-analyst**, **ey-solution-architect**, **ey-technical-design**, **ey-project-scaffolder**, **ey-code-generation**, **ey-ui-development**, **ey-api-development**, **ey-coding-standards**, **ey-code-review**, **ey-test-case-generation**, **ey-test-execution**, **ey-defect-resolution**, **ey-security-testing**, **ey-release-readiness**: the phase skills it calls.
+- Core phase skills it calls: **ey-requirements-analyst**, **ey-solution-architect**, **ey-technical-design**, **ey-project-scaffolder**, **ey-code-generation**, **ey-ui-development**, **ey-api-development**, **ey-coding-standards**, **ey-code-review**, **ey-test-case-generation**, **ey-test-execution**, **ey-defect-resolution**, **ey-security-testing**, **ey-release-readiness**.
+- Optional per phase (see the table): planning (**ey-backlog-prioritization**, **ey-estimation**, **ey-sprint-planning**, **ey-raid-log**), design (**ey-ux-wireframing**, **ey-data-modeling**, **ey-threat-modeling**), build (**ey-database-migration**, **ey-infrastructure-as-code**, **ey-technical-documentation**), review (**ey-accessibility-review**, **ey-tech-debt-assessment**), testing (**ey-test-data-generation**, **ey-performance-testing**, **ey-contract-testing**), release (**ey-cicd-pipeline**, **ey-deployment-strategy**, **ey-change-management**) and operations (**ey-incident-triage**, **ey-observability**, **ey-runbook-authoring**, **ey-post-incident-review**).
 - **ey-traceability-matrix** (Accelerator Toolkit): if the skill is available, run its script as that skill describes and include the results in the Code and Release gate packs. If it isn't, continue with the links in the journey and mention that installing it would add deterministic story-to-test traceability.

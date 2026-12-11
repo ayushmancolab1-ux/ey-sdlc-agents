@@ -4,20 +4,23 @@ import { bundle } from './commands/bundle.js';
 import { doctor } from './commands/doctor.js';
 import { init } from './commands/init.js';
 import { listCmd } from './commands/list.js';
+import { login, logout, projects, whoami } from './commands/login.js';
 import { remove } from './commands/remove.js';
 import { update } from './commands/update.js';
 import { makeLogger } from './context.js';
 import { lockPath, readLock } from './lockfile.js';
 import { resolveSource } from './source.js';
 
-const COMMANDS = { add, remove, list: listCmd, update, init, doctor, bundle };
+const COMMANDS = { add, remove, list: listCmd, update, init, doctor, bundle, login, logout, whoami, projects };
 
 export const HELP = `ey-agents: install EY SDLC agent skills into your coding agent
 
 Usage: npx github:<org>/ey-sdlc-agents <command> [options]
 
 Commands
-  init                          create .ey-agents/profile.yaml (detected defaults with --yes); --markers adds a
+  login [--label <name>] [--no-browser] [--no-hooks]   link this laptop to your account (code confirmed on the website)
+  logout | whoami | projects [--json]
+  init [--project <code>]       create .ey-agents/profile.yaml (detected defaults with --yes); --markers adds a
                                 pointer block to AGENTS.md / CLAUDE.md / .github/copilot-instructions.md
   list [--catalog launchpad|toolkit] [--phase 03] [--kit <id>] [--json]
   add <skill...|bundle:<id>> --tool <ids> [--global] [--layout dedupe|per-tool] [--ref <tag>] [--yes] [--force]
@@ -29,7 +32,10 @@ Commands
 Tools: claude-code, github-copilot, codex, antigravity, agentforce-vibes (aliases: claude, copilot, vibes)
 Dedupe: claude-code+github-copilot writes .claude/skills only; codex+antigravity(+copilot) write .agents/skills once.
 Safety: never overwrites a locally modified skill without asking (--force to skip the question); edits only skill
-folders and .ey-agents/ (marker blocks only with --markers or after you confirm). No telemetry.
+folders and .ey-agents/ (marker blocks only with --markers or after you confirm).
+Usage reporting: add/update need a signed-in laptop. Installs and agent invocations report your user, the org
+project (org_project in .ey-agents/profile.yaml), the agent, its version and the coding tool. Never code, prompts
+or file contents. logout removes the token and the usage hooks.
 `;
 
 export async function main(argv, { cwd = process.cwd() } = {}) {

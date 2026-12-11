@@ -1,0 +1,14 @@
+{
+  "name": "sdlc-operations",
+  "version": "2026.12.1",
+  "description": "Incident triage, observability, runbooks and post-incident review agents.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

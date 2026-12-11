@@ -1,4 +1,4 @@
-// The only client script: copy buttons for commands and agent instructions.
+// Site-wide script: copy buttons, back arrow, pager, dock, and the signed-in state in the header.
 const live = () => document.getElementById('live');
 
 // Local builds have no SITE_URL, so absolute download links in agent instructions use this page's origin.
@@ -81,3 +81,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
     });
   });
 }
+
+// Header: show Dashboard and the person's name when signed in. Hosts without the API keep "Sign in".
+void (async () => {
+  const signin = document.getElementById('nav-signin');
+  if (!signin) return;
+  try {
+    const r = await fetch(`${document.documentElement.dataset.base ?? '/'}api/auth?action=me`, { credentials: 'same-origin' });
+    const user = r.ok ? (await r.json()).user : null;
+    if (!user) return;
+    signin.hidden = true;
+    const account = document.getElementById('nav-account')!;
+    account.textContent = user.display_name;
+    account.hidden = false;
+    document.getElementById('nav-dashboard')!.hidden = !user.personas.length;
+  } catch { /* static host */ }
+})();

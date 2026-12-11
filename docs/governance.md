@@ -20,4 +20,4 @@ Agents never approve gates or deploy. The orchestrator records only explicit app
 Packs bannered `REPLACE WITH EY OFFICIAL` are placeholders. Replacing them with the official EY guidelines is tracked as a release blocker for any client-facing use.
 
 ## Data and privacy
-No secrets, client names or personal data in the repository; the validator scans for secret patterns. No telemetry in the CLI, scripts or site. The site loads no third-party scripts, fonts or trackers.
+No secrets, client names or personal data in the repository; the validator scans for secret patterns. Usage reporting covers signed-in downloads, installs and agent use only, as described in [usage-reporting.md](usage-reporting.md); toolkit scripts stay offline. The site loads no third-party scripts, fonts or trackers.

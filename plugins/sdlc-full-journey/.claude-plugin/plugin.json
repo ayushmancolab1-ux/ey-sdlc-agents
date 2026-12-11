@@ -1,7 +1,7 @@
 {
   "name": "sdlc-full-journey",
   "version": "2026.12.1",
-  "description": "All 18 Launchpad agents, from discovery to release, with gated orchestration.",
+  "description": "All 40 Launchpad agents, from planning to operations, with gated orchestration.",
   "author": {
     "name": "EY SDLC Agents maintainers"
   },

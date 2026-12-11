@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Link a laptop" description="Confirm the code shown by ey-agents login to link your laptop.">
+  <div class="wrap auth-page">
+    <div class="auth-card">
+      <h1 class="section-title">Link a laptop</h1>
+      <p class="section-sub">Confirm the code your terminal shows after <code>ey-agents login</code>. Agent usage from that laptop is then reported under your name.</p>
+      <form id="link" novalidate>
+        <label for="code">Code from your terminal</label>
+        <input id="code" name="code" autocomplete="off" placeholder="XXXX-XXXX" required />
+        <label for="label">Laptop name</label>
+        <input id="label" name="label" autocomplete="off" placeholder="Work MacBook" />
+        <p id="link-error" class="form-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Link this laptop</button>
+      </form>
+      <p id="link-done" class="form-ok" role="status" hidden></p>
+    </div>
+  </div>
+  <script>
+    import { base, me } from '../scripts/cockpit/ui';
+    void (async () => {
+      const data = await me();
+      if (!data) return;
+      const form = document.getElementById('link') as HTMLFormElement;
+      const code = document.getElementById('code') as HTMLInputElement;
+      const err = document.getElementById('link-error')!;
+      const done = document.getElementById('link-done')!;
+      code.value = new URLSearchParams(location.search).get('code') ?? '';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        err.textContent = '';
+        const fd = new FormData(form);
+        const r = await fetch(`${base()}api/device?action=approve`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user_code: fd.get('code'), label: fd.get('label') }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) { err.textContent = j.error ?? 'Could not link the laptop.'; return; }
+        form.hidden = true;
+        done.hidden = false;
+        done.textContent = `${j.linked} is linked to ${data.user.display_name}. Go back to your terminal: it finishes on its own.`;
+      });
+    })();
+  </script>
+</Base>

@@ -3,6 +3,8 @@ import path from 'node:path';
 import { exists, treeSha } from '../fsutil.js';
 import { lockPath, readLock } from '../lockfile.js';
 import { expandDir, findPython } from '../context.js';
+import { orgProject, readCreds } from '../account.js';
+import { hookState } from '../hooks.js';
 
 // Checks: profile, lock vs disk, duplicate skills visible to one tool, Python for toolkits.
 export async function doctor(ctx) {
@@ -47,6 +49,14 @@ export async function doctor(ctx) {
     const py = findPython();
     if (py) log.ok(`python: ${py.cmd.join(' ')} (${py.version})`);
     else problems.push('toolkit skills are installed but Python 3.10+ was not found (python3 / py -3)');
+  }
+  const creds = readCreds();
+  if (creds) log.ok(`signed in: ${creds.user?.username ?? 'yes'} (${creds.api}); usage hooks: ${hookState().join(', ') || 'none'}`);
+  else log.warn('not signed in: add/update will ask you to run login');
+  if (exists(profile)) {
+    const code = orgProject(cwd);
+    if (code) log.ok(`org project: ${code}`);
+    else log.warn('no org_project in .ey-agents/profile.yaml: run `init --project <code>` so usage is reported against your project');
   }
   problems.forEach((p) => log.error(p));
   log.info(problems.length ? `${problems.length} problem(s) found` : 'doctor: all good');

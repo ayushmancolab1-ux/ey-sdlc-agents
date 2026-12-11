@@ -56,7 +56,7 @@ export function run(args, { cwd, home, src, env = {} }) {
   const r = spawnSync(process.execPath, [BIN, ...args], {
     cwd,
     encoding: 'utf8',
-    env: { ...process.env, HOME: home, USERPROFILE: home, ...(src ? { EY_AGENTS_SOURCE: src } : {}), ...env },
+    env: { ...process.env, HOME: home, USERPROFILE: home, EY_AGENTS_REQUIRE_LOGIN: '0', ...(src ? { EY_AGENTS_SOURCE: src } : {}), ...env },
     timeout: 60_000,
   });
   return { code: r.status, out: r.stdout, err: r.stderr };

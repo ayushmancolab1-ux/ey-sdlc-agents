@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { R, u } from '../lib/data';
+interface Props { title: string; persona: string; intro: string }
+const { title, persona, intro } = Astro.props;
+const tools = Object.fromEntries(R.tools.map((t) => [t.id, t.label]));
+const tabs = [
+  { id: 'it', label: 'IT', href: 'dashboard/it/' },
+  { id: 'portfolio', label: 'Project Manager', href: 'dashboard/portfolio/' },
+  { id: 'project', label: 'Project Lead', href: 'dashboard/project/' },
+];
+---
+<Base title={`${title} · Agent Review Cockpit`} description={intro}>
+  <div class="wrap cockpit">
+    <div class="cockpit-top">
+      <div>
+        <p class="eyebrow">Agent Review Cockpit · Demo Org</p>
+        <h1 class="section-title">{title}</h1>
+        <p class="section-sub">{intro}</p>
+      </div>
+      <p class="who" id="who" aria-live="polite"></p>
+    </div>
+    <nav class="persona-tabs" aria-label="Dashboards">
+      {tabs.map((t) => <a href={u(t.href)} data-persona={t.id} hidden aria-current={t.id === persona ? 'page' : undefined}>{t.label}</a>)}
+      {persona === 'project' && <label class="picker" hidden>Project <select id="project-picker"></select></label>}
+    </nav>
+    <div id="cockpit-body" class="cockpit-body" aria-busy="true">
+      <p class="empty-note">Loading usage data...</p>
+    </div>
+    <script type="application/json" id="tool-labels" set:html={JSON.stringify(tools)} />
+  </div>
+  <slot />
+</Base>

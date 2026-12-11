@@ -31,6 +31,6 @@ Use `--layout per-tool` to write every tool's own folder.
 **Safety:**
 - `.ey-agents/lock.json` records each install's sha256. `add`, `update` and `remove` never overwrite or delete a locally modified skill unless you confirm or pass `--force`.
 - The CLI edits only skill folders and `.ey-agents/`. It changes `AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md` only with `--markers` or after you confirm.
-- No telemetry.
+- `add` and `update` need a linked laptop (`login`). Installs and agent use are reported with your user, org project, agent, version and coding assistant; never code or prompts. `logout` removes the token and the usage hooks. See [docs/usage-reporting.md](../docs/usage-reporting.md).
 
 The tool map comes from `catalog.yaml`, through the generated `cli/catalog.json`. To develop or test against another checkout, set `EY_AGENTS_SOURCE=<path to a built repo>`.

@@ -32,7 +32,13 @@
     "drift": "node tools/py.mjs tools/check_drift.py",
     "test": "npm run test:py && npm run test:cli",
     "test:py": "node tools/py.mjs -m pytest",
-    "test:cli": "node --test tests/cli/targets.test.js tests/cli/cli.test.js tests/site/md.test.js",
+    "test:cli": "node --test tests/cli/targets.test.js tests/cli/cli.test.js tests/cli/login.test.js tests/api/api.test.js tests/site/md.test.js",
     "site:dev": "npm run dev --workspace catalogue_frontend"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
   }
 }

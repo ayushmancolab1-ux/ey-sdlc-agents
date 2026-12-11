@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Agent Review Cockpit" description="Agent usage dashboards for IT, project managers and project leads.">
+  <div class="wrap cockpit"><h1 class="section-title">Agent Review Cockpit</h1><p class="empty-note" id="route-note">Opening your dashboard...</p></div>
+  <script>
+    import { base, me } from '../../scripts/cockpit/ui';
+    void (async () => {
+      const data = await me();
+      if (!data) return;
+      const first = data.user.personas[0];
+      if (first) location.replace(`${base()}dashboard/${first}/`);
+      else document.getElementById('route-note')!.textContent = 'Dashboards are for IT, project managers and project leads. Your laptops and projects are on your Account page.';
+    })();
+  </script>
+</Base>

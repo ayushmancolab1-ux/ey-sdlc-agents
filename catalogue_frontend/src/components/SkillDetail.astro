@@ -66,7 +66,7 @@ const agentPrompt = tool ? [
       <div class="options">
         <div class="option">
           <h3>1. Download the zip</h3>
-          <a class="btn btn-primary" href={zip} download><Icon name="download" size={18} /> Download {s.name}.zip</a>
+          <a class="btn btn-primary" href={u(`api/download?skill=${s.name}&tool=${tool.id}`)} data-zip={zip}><Icon name="download" size={18} /> Download {s.name}.zip</a>
           <p>Unzip it at your repository root. It creates <code>{tool.project}/{s.name}/</code>{isToolkit && ' (scripts need Python 3.10+)'}.</p>
         </div>
         <div class="option">

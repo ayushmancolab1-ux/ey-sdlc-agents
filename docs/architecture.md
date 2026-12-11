@@ -37,4 +37,4 @@ The tool map lives in `catalog.yaml` (`tools[].project/global/reads_*`) and is s
 - Toolkit scripts are read-only on source and offline (except `ey-dependency-audit`, which has `--offline`). Report writes derived from a scanned repo (`paths.*` in its profile, fixed file names) are confined to the repository and refuse symlinks that point out (`inside_repo`).
 - The CLI treats a repository's `.ey-agents/lock.json` as untrusted: only catalogue skills folders and plain skill names are honoured, and project-scope writes refuse symlinked folders.
 - XML is parsed with `safe_xml_fromstring` (no DTD entities). Subprocesses use `shell=False` with timeouts.
-- No telemetry anywhere.
+- Usage reporting (opt-in by signing in): the site's `api/` functions on Vercel with Neon Postgres store download, install and invoke events; the CLI's `login` links a laptop with a device code, and `~/.ey-agents/report.mjs` sends events from coding-assistant hooks or the agents' own step. Details: [usage-reporting.md](usage-reporting.md).

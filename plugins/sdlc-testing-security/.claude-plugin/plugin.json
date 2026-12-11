@@ -1,7 +1,7 @@
 {
   "name": "sdlc-testing-security",
   "version": "2026.12.1",
-  "description": "Test generation, execution, defect resolution and security testing agents.",
+  "description": "Test generation, execution, defects, security, test data, performance and contract testing agents.",
   "author": {
     "name": "EY SDLC Agents maintainers"
   },

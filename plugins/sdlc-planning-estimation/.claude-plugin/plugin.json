@@ -1,0 +1,14 @@
+{
+  "name": "sdlc-planning-estimation",
+  "version": "2026.12.1",
+  "description": "Backlog prioritisation, estimation, sprint planning and RAID log agents.",
+  "author": {
+    "name": "EY SDLC Agents maintainers"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "sdlc",
+    "agent-skills",
+    "ey"
+  ]
+}

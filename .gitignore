@@ -27,3 +27,4 @@ htmlcov/
 .ey-agents/reports/
 
 .DS_Store
+.playwright-mcp/

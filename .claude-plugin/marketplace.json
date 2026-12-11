@@ -11,42 +11,56 @@
     {
       "name": "sdlc-full-journey",
       "source": "./plugins/sdlc-full-journey",
-      "description": "All 18 Launchpad agents, from discovery to release, with gated orchestration.",
+      "description": "All 40 Launchpad agents, from planning to operations, with gated orchestration.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "sdlc-planning-estimation",
+      "source": "./plugins/sdlc-planning-estimation",
+      "description": "Backlog prioritisation, estimation, sprint planning and RAID log agents.",
       "version": "2026.12.1",
       "category": "development"
     },
     {
       "name": "sdlc-discovery-design",
       "source": "./plugins/sdlc-discovery-design",
-      "description": "Requirements, architecture, technical design and scaffolding agents.",
+      "description": "Requirements, architecture, design, UX, data modelling, threat modelling and scaffolding agents.",
       "version": "2026.12.1",
       "category": "development"
     },
     {
       "name": "sdlc-code-development",
       "source": "./plugins/sdlc-code-development",
-      "description": "Code, UI, API and coding-standards agents.",
+      "description": "Code, UI, API, standards, database migration, infrastructure and documentation agents.",
       "version": "2026.12.1",
       "category": "development"
     },
     {
       "name": "sdlc-review-optimization",
       "source": "./plugins/sdlc-review-optimization",
-      "description": "Review, refactoring, performance and dependency-impact agents.",
+      "description": "Review, refactoring, performance, dependency, accessibility and tech-debt agents.",
       "version": "2026.12.1",
       "category": "development"
     },
     {
       "name": "sdlc-testing-security",
       "source": "./plugins/sdlc-testing-security",
-      "description": "Test generation, execution, defect resolution and security testing agents.",
+      "description": "Test generation, execution, defects, security, test data, performance and contract testing agents.",
       "version": "2026.12.1",
       "category": "development"
     },
     {
       "name": "sdlc-release",
       "source": "./plugins/sdlc-release",
-      "description": "Release readiness agent: gate evidence and go/no-go.",
+      "description": "Release readiness, CI/CD, deployment strategy and change management agents.",
+      "version": "2026.12.1",
+      "category": "development"
+    },
+    {
+      "name": "sdlc-operations",
+      "source": "./plugins/sdlc-operations",
+      "description": "Incident triage, observability, runbooks and post-incident review agents.",
       "version": "2026.12.1",
       "category": "development"
     },

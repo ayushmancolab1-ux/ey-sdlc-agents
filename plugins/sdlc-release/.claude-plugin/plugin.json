@@ -1,7 +1,7 @@
 {
   "name": "sdlc-release",
   "version": "2026.12.1",
-  "description": "Release readiness agent: gate evidence and go/no-go.",
+  "description": "Release readiness, CI/CD, deployment strategy and change management agents.",
   "author": {
     "name": "EY SDLC Agents maintainers"
   },

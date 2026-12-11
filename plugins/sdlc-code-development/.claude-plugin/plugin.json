@@ -1,7 +1,7 @@
 {
   "name": "sdlc-code-development",
   "version": "2026.12.1",
-  "description": "Code, UI, API and coding-standards agents.",
+  "description": "Code, UI, API, standards, database migration, infrastructure and documentation agents.",
   "author": {
     "name": "EY SDLC Agents maintainers"
   },

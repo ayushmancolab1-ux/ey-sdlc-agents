@@ -3,5 +3,10 @@
   "framework": null,
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "catalogue_frontend/dist"
+  "outputDirectory": "catalogue_frontend/dist",
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "cli/catalog.json"
+    }
+  }
 }
