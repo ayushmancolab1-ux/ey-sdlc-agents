@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import BackLink from '../components/BackLink.astro';
 import { npx } from '../lib/data';
 ---
 <Base title="Account" description="Your linked laptops and projects.">
   <div class="wrap cockpit">
-    <h1 class="section-title">Account</h1>
+    <BackLink label="Agent library" history={false} />
+    <h1 class="section-title" style="margin-top:16px">Account</h1>
     <p class="section-sub" id="acct-who">Loading...</p>
     <div class="grid-2">
       <section class="panel"><h2>Linked laptops</h2><ul class="device-list" id="devices"><li>Loading...</li></ul>

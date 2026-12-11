@@ -221,7 +221,7 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 
 
 /* Agent Review Cockpit: persona dashboards */
-.cockpit-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 28px; }
+.cockpit-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 16px; }
 .eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ey-grey-700); margin: 0 0 6px; }
 .who { font-size: .9rem; color: var(--ey-grey-700); margin: 0 0 20px; text-align: right; min-height: 1.4em; }
 .cockpit-body { min-height: 60vh; }

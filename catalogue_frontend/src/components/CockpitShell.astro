@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BackLink from './BackLink.astro';
 import { R, u } from '../lib/data';
 interface Props { title: string; persona: string; intro: string }
 const { title, persona, intro } = Astro.props;
@@ -13,6 +14,7 @@ const current = tabs.find((t) => t.id === persona)!;
 ---
 <Base title={`${title} · Agent Review Cockpit`} description={intro}>
   <div class="wrap cockpit">
+    <BackLink label="Agent library" history={false} />
     <div class="cockpit-top">
       <div>
         <p class="eyebrow">Agent Review Cockpit · Demo Org</p>
