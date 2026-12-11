@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { UsageError } from './args.js';
 
 export const home = () => path.join(os.homedir(), '.ey-agents');
 export const credsPath = () => path.join(home(), 'credentials.json');
@@ -20,14 +19,6 @@ export function writeCreds(c) {
   fs.mkdirSync(home(), { recursive: true });
   fs.writeFileSync(credsPath(), `${JSON.stringify(c, null, 2)}\n`, { mode: 0o600 });
   fs.chmodSync(credsPath(), 0o600); // the file may already exist with looser permissions
-}
-
-// Installs are attributed to a signed-in person. EY_AGENTS_REQUIRE_LOGIN=0 turns this off (tests, offline CI).
-export function requireLogin(ctx) {
-  if (process.env.EY_AGENTS_REQUIRE_LOGIN === '0') return readCreds();
-  const c = readCreds();
-  if (!c) throw new UsageError(`sign in first: npx github:${ctx.source.catalog.repo.github} login`);
-  return c;
 }
 
 export function orgProject(cwd) {

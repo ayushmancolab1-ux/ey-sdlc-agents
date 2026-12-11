@@ -24,11 +24,12 @@ const isToolkit = s.catalog === 'toolkit';
 const agentPrompt = tool ? [
   `Install the "${s.display}" skill (${s.name}) for ${tool.label} in this repository.`,
   `1. From the repository root, run: ${cmd}`,
-  `   (needs Node 18+ and git access to github.com/${R.repo.github}).`,
+  `   (needs Node 18+ and git access to github.com/${R.repo.github}). It links this laptop and sets the project on first use:`,
+  `   - If it prints a sign-in link and a code, show me both, wait until I say I have confirmed it, then run the same command again.`,
+  `   - If it asks which org project this repository is for, show me the list, ask me to pick one, then run it again with --project <code>.`,
   `2. If that command can't run, download ${zipUrl} and unzip it at the repository root so the skill ends up in ${tool.project}/${s.name}/.`,
   `3. Check that ${tool.project}/${s.name}/SKILL.md exists${isToolkit ? ' and that Python 3.10+ is available (python3 --version, or py -3 --version on Windows)' : ''}.`,
-  `4. If .ey-agents/profile.yaml does not exist, run: ${npx} init --yes`,
-  `5. Tell me what you installed and how to use it${tool.invoke ? ` (invoke it with ${invoke(tool, s.name)})` : ' (it triggers from its description)'}.`,
+  `4. Tell me what you installed and how to use it${tool.invoke ? ` (invoke it with ${invoke(tool, s.name)})` : ' (it triggers from its description)'}.`,
   `Don't change any other files.`,
 ].join('\n') : '';
 ---

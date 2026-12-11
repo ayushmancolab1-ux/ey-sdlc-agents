@@ -12,7 +12,8 @@ The catalogue records who installs and uses which agent, in which coding assista
 **Never recorded:** code, prompts, file contents, file paths, repository names, branch names, commit messages or command output.
 
 ## How a laptop is linked
-1. Run `npx github:<org>/ey-sdlc-agents login`. It shows a code and opens `<site>/link`.
+`add` links the laptop and sets the org project the first time it runs; `login` does only the linking.
+1. Run `npx github:<org>/ey-sdlc-agents add <skill> --tool <id>` (or `login`). It shows a code and opens `<site>/link`. Run by a coding agent (no terminal), it prints the link and code and stops; after you confirm, the agent runs the same command again.
 2. Confirm the code on the website while signed in. The password is only ever typed on the website.
 3. The laptop gets a revocable token in `~/.ey-agents/credentials.json` (owner-only permissions) and the reporter `~/.ey-agents/report.mjs`.
 4. With your confirmation, `login` adds usage hooks to Claude Code (`~/.claude/settings.json`), GitHub Copilot (`~/.copilot/hooks/ey-agents.json`) and Antigravity (`~/.gemini/config/hooks.json`), only for the tools that are installed. Existing settings are kept; only entries that call `.ey-agents/report.mjs` are ever added or removed.

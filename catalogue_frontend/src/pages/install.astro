@@ -19,7 +19,7 @@ const VERIFY: Record<string, string> = {
     <p>Skills are plain folders with a <code>SKILL.md</code>. Install them with the CLI (Node 18+, uses your own git credentials) or unzip a download at your repository root. Toolkit skills also need <strong>Python 3.10+</strong> (<code>python3</code>, or <code>py -3</code> on Windows).</p>
     <h2>1. Set up the project profile (once per repository)</h2>
     <Cmd initial={`${npx} init`} />
-    <p>Creates <code>.ey-agents/profile.yaml</code> with your stack, standards packs, gates and output paths. Every agent reads it. Add <code>--markers</code> to add a short pointer block to <code>AGENTS.md</code>, <code>CLAUDE.md</code> and <code>.github/copilot-instructions.md</code>.</p>
+    <p><code>add</code> does this for you on first use (and links your laptop and org project). Run it yourself to review the profile first. It creates <code>.ey-agents/profile.yaml</code> with your stack, standards packs, gates and output paths. Every agent reads it. Add <code>--markers</code> to add a short pointer block to <code>AGENTS.md</code>, <code>CLAUDE.md</code> and <code>.github/copilot-instructions.md</code>.</p>
     <h2>2. Install for your coding agent</h2>
     <table class="simple">
       <thead><tr><th>Tool</th><th>Project folder</th><th>Global folder (<code>--global</code>)</th><th>Also reads</th></tr></thead>

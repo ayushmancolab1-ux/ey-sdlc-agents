@@ -3,11 +3,11 @@ import { copyDir, diffDirs, exists, removeDir, treeSha } from '../fsutil.js';
 import { lockPath, readLock, recordInstall, writeLock } from '../lockfile.js';
 import { confirm } from '../prompt.js';
 import { skillDest } from '../context.js';
-import { requireLogin } from '../account.js';
+import { ensureLogin } from './login.js';
 
 export async function update(ctx) {
   const { flags, names, source, log } = ctx;
-  requireLogin(ctx);
+  await ensureLogin(ctx);
   const lockFile = lockPath(ctx.cwd, flags.global);
   const lock = readLock(lockFile, { catalog: source.catalog, global: Boolean(flags.global), onDrop: log.warn });
   const targets = names.length ? names : Object.keys(lock.skills);

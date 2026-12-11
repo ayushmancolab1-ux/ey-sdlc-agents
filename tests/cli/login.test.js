@@ -9,7 +9,7 @@ import { detect, projectInfo } from '../../cli/src/report.mjs';
 import { BIN, makeProject, run, tmp } from './helpers.js';
 
 // A stand-in for the usage API: device flow approves on the second poll, events are collected.
-function stubApi() {
+function stubApi({ projects = [{ code: 'PAY', name: 'Payments Modernisation' }], approveOnPoll = 2 } = {}) {
   const events = [];
   let polls = 0;
   const server = http.createServer((req, res) => {
@@ -18,7 +18,8 @@ function stubApi() {
     req.on('end', () => {
       const send = (status, data) => res.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(data));
       if (req.url.startsWith('/api/device?action=start')) return send(200, { device_code: 'dev', user_code: 'BCDF-GHJK', verification_uri: 'http://x/link', interval: 0.05, expires_in: 30 });
-      if (req.url.startsWith('/api/device?action=poll')) return send(200, ++polls < 2 ? { status: 'pending' } : { status: 'approved', token: ['tok', 'en', '-', 'x'].join(''), user: { username: 'aditya.rao', display_name: 'Aditya Rao', role: 'developer' } });
+      if (req.url.startsWith('/api/projects')) return send(200, { projects });
+      if (req.url.startsWith('/api/device?action=poll')) return send(200, ++polls < approveOnPoll ? { status: 'pending' } : { status: 'approved', token: ['tok', 'en', '-', 'x'].join(''), user: { username: 'aditya.rao', display_name: 'Aditya Rao', role: 'developer' } });
       if (req.url.startsWith('/api/events')) { events.push(...JSON.parse(body).events); return send(200, { accepted: 1 }); }
       return send(404, {});
     });
@@ -107,11 +108,44 @@ test('login (device flow) saves a private token and the reporter; add then repor
   }
 });
 
-test('add refuses to install until the laptop is signed in', () => {
-  const home = tmp('ey-home-');
-  const r = run(['add', 'ey-code-review', '--tool', 'claude-code', '--yes'], { cwd: makeProject(), home, env: { EY_AGENTS_REQUIRE_LOGIN: '' } });
-  assert.equal(r.code, 2);
-  assert.match(r.err, /sign in first/);
+test('add on a fresh laptop (coding agent, no terminal): prints the code, stops, then finishes on the next run', async () => {
+  const api = await stubApi({ approveOnPoll: 1 });
+  try {
+    const home = tmp('ey-home-');
+    const cwd = makeProject();
+    const env = { EY_AGENTS_API: api.url, EY_AGENTS_REQUIRE_LOGIN: '' };
+    const first = await runAsync(['add', 'ey-code-review', '--tool', 'claude-code', '--yes', '--no-hooks'], { cwd, home, env });
+    assert.equal(first.code, 2, first.out);
+    assert.match(first.out, /BCDF-GHJK/);
+    assert.match(first.out, /run the same command again/);
+    assert.ok(!fs.existsSync(path.join(cwd, '.claude', 'skills', 'ey-code-review')));
+    const second = await runAsync(['add', 'ey-code-review', '--tool', 'claude-code', '--yes', '--no-hooks'], { cwd, home, env });
+    assert.equal(second.code, 0, second.out);
+    assert.match(fs.readFileSync(path.join(cwd, '.ey-agents', 'profile.yaml'), 'utf8'), /^org_project: PAY$/m); // the only project, chosen automatically
+    assert.deepEqual(api.events.map((e) => [e.kind, e.skill, e.project]), [['install', 'ey-code-review', 'PAY']]);
+  } finally {
+    api.server.close();
+  }
+});
+
+test('add with several projects and no --project lists them for the coding agent to ask about', async () => {
+  const api = await stubApi({ projects: [{ code: 'PAY', name: 'Payments' }, { code: 'CRM', name: 'Customer 360' }] });
+  try {
+    const home = tmp('ey-home-');
+    fs.mkdirSync(path.join(home, '.ey-agents'));
+    fs.writeFileSync(path.join(home, '.ey-agents', 'credentials.json'), JSON.stringify({ api: api.url, token: 'x'.repeat(8), user: { username: 'u' } }));
+    const cwd = makeProject();
+    const env = { EY_AGENTS_API: api.url, EY_AGENTS_REQUIRE_LOGIN: '' };
+    const r = await runAsync(['add', 'ey-code-review', '--tool', 'claude-code', '--yes'], { cwd, home, env });
+    assert.equal(r.code, 2);
+    assert.match(r.out, /--project <code>/);
+    assert.match(r.out, /CRM\s+Customer 360/);
+    const ok = await runAsync(['add', 'ey-code-review', '--tool', 'claude-code', '--yes', '--project', 'CRM'], { cwd, home, env });
+    assert.equal(ok.code, 0, ok.out);
+    assert.deepEqual(api.events.map((e) => e.project), ['CRM']);
+  } finally {
+    api.server.close();
+  }
 });
 
 test('reporter queues events when offline and flushes them on the next run; always exits 0', async () => {

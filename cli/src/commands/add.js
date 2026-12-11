@@ -6,12 +6,13 @@ import { confirm } from '../prompt.js';
 import { resolveSkills } from '../registry.js';
 import { invocation, plan, toolById } from '../targets.js';
 import { skillDest, findPython, selectTools } from '../context.js';
-import { orgProject, requireLogin, sendEvents } from '../account.js';
+import { sendEvents } from '../account.js';
+import { ensureLogin } from './login.js';
+import { ensureProject } from '../setup.js';
 
 export async function add(ctx) {
   const { flags, names, source, log } = ctx;
   if (!names.length) throw new UsageError('add: name at least one skill or bundle:<id> (see `ey-agents list`)');
-  const creds = requireLogin(ctx);
   const skills = resolveSkills(source.catalog, names);
   const tools = await selectTools(ctx);
   const layout = flags.layout ?? 'dedupe';
@@ -20,6 +21,8 @@ export async function add(ctx) {
   p.skipped.forEach((s) => log.warn(`skip ${s.tool}: ${s.reason}`));
   p.notes.forEach((n) => log.info(n));
   if (!p.dirs.length) throw new UsageError('nothing to install for the chosen tools');
+  const creds = await ensureLogin(ctx);
+  const project = await ensureProject(ctx, creds);
 
   const lockFile = lockPath(ctx.cwd, flags.global);
   const lock = readLock(lockFile, { catalog: source.catalog, global: Boolean(flags.global), onDrop: log.warn });
@@ -55,7 +58,7 @@ export async function add(ctx) {
       copyDir(src, dest);
       recordInstall(lock, s, dir, ids, ctx.sourceInfo);
       installed++;
-      for (const tool of ids) events.push({ kind: 'install', skill: s.name, version: s.version, tool, project: flags.global ? null : orgProject(ctx.cwd), source: 'cli' });
+      for (const tool of ids) events.push({ kind: 'install', skill: s.name, version: s.version, tool, project, source: 'cli' });
       log.ok(`+ ${dir}/${s.name} (v${s.version}) for ${ids.map((i) => toolById(source.catalog, i).label).join(', ')}`);
     }
   }

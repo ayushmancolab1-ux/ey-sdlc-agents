@@ -75,7 +75,7 @@ export async function init(ctx) {
   const dir = path.join(cwd, '.ey-agents');
   const profile = path.join(dir, 'profile.yaml');
   if (exists(profile) && !flags.force) {
-    log.info('.ey-agents/profile.yaml already exists (use --force to regenerate)');
+    if (flags.project === undefined) log.info('.ey-agents/profile.yaml already exists (use --force to regenerate)');
   } else {
     const s = detectStack(cwd);
     log.info(`detected: languages ${s.languages.join(', ') || 'none'}; frameworks ${s.frameworks.join(', ') || 'none'}; packs ${s.packs.join(', ')}`);

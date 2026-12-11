@@ -23,7 +23,8 @@ Commands
   init [--project <code>]       create .ey-agents/profile.yaml (detected defaults with --yes); --markers adds a
                                 pointer block to AGENTS.md / CLAUDE.md / .github/copilot-instructions.md
   list [--catalog launchpad|toolkit] [--phase 03] [--kit <id>] [--json]
-  add <skill...|bundle:<id>> --tool <ids> [--global] [--layout dedupe|per-tool] [--ref <tag>] [--yes] [--force]
+  add <skill...|bundle:<id>> --tool <ids> [--project <code>] [--global] [--layout dedupe|per-tool] [--ref <tag>] [--yes] [--force]
+                                links the laptop and sets the org project first if that was not done yet
   remove <skill...> [--tool <ids>] [--global] [--force]
   update [<skill...>] [--dry-run] [--yes] [--force]
   doctor                        check paths, duplicate skills, Python for toolkits, profile
