@@ -18,7 +18,7 @@ function stubApi() {
     req.on('end', () => {
       const send = (status, data) => res.writeHead(status, { 'content-type': 'application/json' }).end(JSON.stringify(data));
       if (req.url.startsWith('/api/device?action=start')) return send(200, { device_code: 'dev', user_code: 'BCDF-GHJK', verification_uri: 'http://x/link', interval: 0.05, expires_in: 30 });
-      if (req.url.startsWith('/api/device?action=poll')) return send(200, ++polls < 2 ? { status: 'pending' } : { status: 'approved', token: ['tok', 'en', '-', 'x'].join(''), user: { username: 'sam.taylor', display_name: 'Sam Taylor', role: 'developer' } });
+      if (req.url.startsWith('/api/device?action=poll')) return send(200, ++polls < 2 ? { status: 'pending' } : { status: 'approved', token: ['tok', 'en', '-', 'x'].join(''), user: { username: 'aditya.rao', display_name: 'Aditya Rao', role: 'developer' } });
       if (req.url.startsWith('/api/events')) { events.push(...JSON.parse(body).events); return send(200, { accepted: 1 }); }
       return send(404, {});
     });

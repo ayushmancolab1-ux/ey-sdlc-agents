@@ -38,8 +38,8 @@ test('login: wrong password is refused, right one sets an HttpOnly cookie, repea
   assert.equal(ok.status, 200);
   assert.equal(ok.data.user.role, 'it_admin');
   assert.deepEqual(ok.data.user.personas, ['it', 'portfolio', 'project']);
-  for (let i = 0; i < 8; i++) await signIn('noah.kim', 'bad', '10.9.9.9');
-  assert.equal((await signIn('noah.kim', PW, '10.9.9.9')).status, 429);
+  for (let i = 0; i < 8; i++) await signIn('karthik.s', 'bad', '10.9.9.9');
+  assert.equal((await signIn('karthik.s', PW, '10.9.9.9')).status, 429);
   // rotating the client IP does not get round the per-username cap...
   assert.equal((await signIn('ravi.iyer', PW, '10.7.7.7')).status, 200);
   for (let i = 0; i < 30; i++) await signIn('ravi.iyer', 'bad', `10.8.0.${i}`);
@@ -62,7 +62,7 @@ test('login rejects non-JSON bodies (CSRF guard)', async () => {
 });
 
 test('device flow: approve on the site, poll once for a token, codes are single use', async () => {
-  const { cookie } = await signIn('sam.taylor');
+  const { cookie } = await signIn('aditya.rao');
   const { token, device_code } = await deviceToken(cookie);
   assert.ok(token && token.length > 30);
   const again = await device.POST(req('/api/device?action=poll', { method: 'POST', body: { device_code } }));
@@ -76,7 +76,7 @@ test('device flow: approve on the site, poll once for a token, codes are single 
 });
 
 test('events: validated against the catalogue, deduped, project only when the user is a member', async () => {
-  const { cookie } = await signIn('sam.taylor');
+  const { cookie } = await signIn('aditya.rao');
   const { token } = await deviceToken(cookie);
   const send = async (e) => (await events.POST(req('/api/events', { method: 'POST', body: { events: e }, token }))).json();
   assert.deepEqual(await send([{ kind: 'invoke', skill: 'ey-not-real', tool: 'claude-code', source: 'hook' }]), { accepted: 0, deduped: 0, rejected: 1 });
@@ -85,7 +85,7 @@ test('events: validated against the catalogue, deduped, project only when the us
   assert.deepEqual(first, { accepted: 1, deduped: 1, rejected: 0 });
   await send([{ kind: 'install', skill: 'ey-code-review', tool: 'codex', project: 'DATA', source: 'cli' }]); // sam is not in DATA
   const rows = await q(`select p.code from events e join users u on u.id = e.user_id left join projects p on p.id = e.project_id
-    where u.username = 'sam.taylor' and e.ts > now() - interval '1 minute' order by e.id`);
+    where u.username = 'aditya.rao' and e.ts > now() - interval '1 minute' order by e.id`);
   assert.deepEqual(rows.map((r) => r.code), ['PAY', null]);
   assert.equal((await events.POST(req('/api/events', { method: 'POST', body: {} }))).status, 401);
 });
@@ -94,14 +94,14 @@ test('stats: each persona sees only what its role allows', async () => {
   const get = async (user, view) => (await stats.GET(req(`/api/stats?view=${view}`, { cookie: (await signIn(user)).cookie }))).status;
   assert.equal(await get('it.admin', 'it'), 200);
   assert.equal(await get('it.admin', 'project&code=RISK'), 200);
-  assert.equal(await get('alex.rivera', 'portfolio'), 200);
-  assert.equal(await get('alex.rivera', 'it'), 403);
-  assert.equal(await get('alex.rivera', 'project&code=RISK'), 403); // another PM's project
-  assert.equal(await get('wei.chen', 'project&code=PAY'), 200);
-  assert.equal(await get('wei.chen', 'project&code=CRM'), 403);
-  assert.equal(await get('wei.chen', 'portfolio'), 403);
-  assert.equal(await get('noah.kim', 'project&code=PAY'), 403);
-  const pm = await (await stats.GET(req('/api/stats?view=portfolio', { cookie: (await signIn('alex.rivera')).cookie }))).json();
+  assert.equal(await get('arjun.sharma', 'portfolio'), 200);
+  assert.equal(await get('arjun.sharma', 'it'), 403);
+  assert.equal(await get('arjun.sharma', 'project&code=RISK'), 403); // another PM's project
+  assert.equal(await get('vikram.nair', 'project&code=PAY'), 200);
+  assert.equal(await get('vikram.nair', 'project&code=CRM'), 403);
+  assert.equal(await get('vikram.nair', 'portfolio'), 403);
+  assert.equal(await get('karthik.s', 'project&code=PAY'), 403);
+  const pm = await (await stats.GET(req('/api/stats?view=portfolio', { cookie: (await signIn('arjun.sharma')).cookie }))).json();
   assert.deepEqual(pm.projects.map((p) => p.code), ['CRM', 'MOB', 'PAY']);
   assert.equal(pm.projects[0].spark.length, 30);
   const it = await (await stats.GET(req('/api/stats?view=it&days=90', { cookie: (await signIn('it.admin')).cookie }))).json();
@@ -118,16 +118,16 @@ test('download: signed-out users go to sign-in; signed-in downloads are recorded
   const out = await download.GET(req('/api/download?skill=ey-code-review&tool=claude-code'));
   assert.equal(out.status, 302);
   assert.match(out.headers.get('location'), /^\/signin\/\?next=/);
-  const { cookie } = await signIn('hana.sato');
+  const { cookie } = await signIn('pooja.desai');
   const r = await download.GET(req('/api/download?skill=ey-code-review&tool=claude-code', { cookie }));
   assert.equal(r.headers.get('location'), '/downloads/skill/claude-code/ey-code-review.zip');
-  const n = await q(`select count(*)::int as n from events e join users u on u.id = e.user_id where u.username = 'hana.sato' and e.kind = 'download' and e.ts > now() - interval '1 minute'`);
+  const n = await q(`select count(*)::int as n from events e join users u on u.id = e.user_id where u.username = 'pooja.desai' and e.kind = 'download' and e.ts > now() - interval '1 minute'`);
   assert.equal(n[0].n, 1);
   assert.equal((await download.GET(req('/api/download?skill=../etc&tool=claude-code', { cookie }))).status, 400);
 });
 
 test('projects: a developer sees only their own projects', async () => {
-  const { cookie } = await signIn('sam.taylor');
+  const { cookie } = await signIn('aditya.rao');
   const r = await (await projects.GET(req('/api/projects', { cookie }))).json();
   assert.deepEqual(r.projects.map((p) => p.code), ['PAY']);
 });
