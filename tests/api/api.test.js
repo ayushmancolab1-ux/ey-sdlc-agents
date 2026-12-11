@@ -40,9 +40,12 @@ test('login: wrong password is refused, right one sets an HttpOnly cookie, repea
   assert.deepEqual(ok.data.user.personas, ['it', 'portfolio', 'project']);
   for (let i = 0; i < 8; i++) await signIn('noah.kim', 'bad', '10.9.9.9');
   assert.equal((await signIn('noah.kim', PW, '10.9.9.9')).status, 429);
-  // rotating the client IP does not get round the per-username cap
+  // rotating the client IP does not get round the per-username cap...
+  assert.equal((await signIn('ravi.iyer', PW, '10.7.7.7')).status, 200);
   for (let i = 0; i < 30; i++) await signIn('ravi.iyer', 'bad', `10.8.0.${i}`);
   assert.equal((await signIn('ravi.iyer', PW, '10.8.1.1')).status, 429);
+  // ...but it cannot lock the owner out of a place they signed in from before
+  assert.equal((await signIn('ravi.iyer', PW, '10.7.7.7')).status, 200);
   const me = await (await auth.GET(req('/api/auth?action=me', { cookie: ok.cookie }))).json();
   assert.equal(me.user.username, 'it.admin');
   assert.equal(me.projects.length, 5);
