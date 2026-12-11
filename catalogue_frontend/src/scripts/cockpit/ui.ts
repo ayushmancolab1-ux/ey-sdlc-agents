@@ -110,7 +110,7 @@ export function bars(rows: { label: string; value: number; note?: string }[]) {
 }
 
 // Grid heatmap: rows x columns of counts, shaded on the EY yellow scale.
-export function heatmap(cols: string[], rows: { label: string; values: number[] }[], colLabel = (c: string) => c) {
+export function heatmap(cols: string[], rows: { label: string; values: number[] }[], colLabel = (c: string) => c, unit = 'uses') {
   const max = Math.max(1, ...rows.flatMap((r) => r.values));
   const table = h('table', 'heat');
   const head = h('tr');
@@ -130,7 +130,24 @@ export function heatmap(cols: string[], rows: { label: string; values: number[] 
   }
   table.append(tbody);
   const wrap = h('div', 'table-wrap'); wrap.append(table);
-  return wrap;
+  // Key: the count range behind each shade (cells are bucketed by quarter of the busiest cell).
+  const key = h('div', 'heat-key');
+  key.append(h('span', 'heat-key-title', unit));
+  const step = (k: number) => {
+    const lo = k === 1 ? 1 : Math.ceil(((k - 1) * max) / 4);
+    const hi = k === 4 ? max : Math.ceil((k * max) / 4) - 1;
+    return lo > hi ? null : lo === hi ? n(lo) : `${n(lo)}–${n(hi)}`;
+  };
+  const swatch = (lv: number, text: string) => {
+    const item = h('span', 'heat-key-item');
+    item.append(h('span', `heat-sw lv${lv}`), document.createTextNode(text));
+    key.append(item);
+  };
+  swatch(0, 'None');
+  for (let k = 1; k <= 4; k++) { const t = step(k); if (t) swatch(k, t); }
+  const box = h('div');
+  box.append(wrap, key);
+  return box;
 }
 
 export function table(headers: { label: string; num?: boolean }[], rows: (string | number | Node)[][]) {

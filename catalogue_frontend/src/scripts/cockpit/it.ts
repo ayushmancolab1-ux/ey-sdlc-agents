@@ -30,7 +30,7 @@ void (async () => {
       );
       const heat = panel('Usage by SDLC domain, last 12 weeks',
         heatmap(d.heatmap.weeks, d.heatmap.rows.map((r: any) => ({ label: r.domain, values: r.values })),
-          (w) => new Date(`${w}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })));
+          (w) => new Date(`${w}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), 'Uses per week'));
       const week = Date.now() - 7 * 864e5;
       const rows = d.agents.map((a: any) => [a.display, a.domain, a.invokes, a.users, a.projects, a.installs,
         a.outdated ? badge(`${a.outdated} behind`, 'warn') : '–', ago(a.last_used),

@@ -374,3 +374,13 @@ table.simple th, table.simple td { text-align: left; border-bottom: 1px solid va
 }
 @media (max-width: 640px) { .persona-menu { width: min(300px, calc(100vw - 40px)); } }
 .cockpit-controls .picker { order: -1; }
+
+.heat-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 14px; font-size: .82rem; color: var(--ey-grey-700); }
+.heat-key-title { font-weight: 700; color: var(--ey-charcoal); }
+.heat-key-item { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.heat-sw { width: 22px; height: 14px; border-radius: 4px; border: 1px solid rgba(46,46,56,.08); }
+.heat-sw.lv0 { background: var(--ey-grey-50); }
+.heat-sw.lv1 { background: #fff8c2; }
+.heat-sw.lv2 { background: #fff07a; }
+.heat-sw.lv3 { background: var(--ey-yellow); }
+.heat-sw.lv4 { background: var(--ey-charcoal); }

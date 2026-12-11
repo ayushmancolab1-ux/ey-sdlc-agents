@@ -38,7 +38,7 @@ void (async () => {
         cards.append(a);
       }
       const heat = panel('SDLC coverage by project, last 30 days',
-        heatmap(d.domains, d.projects.map((p: any) => ({ label: `${p.code} · ${p.name}`, values: d.domains.map((dm: string) => p.coverage[dm] ?? 0) }))));
+        heatmap(d.domains, d.projects.map((p: any) => ({ label: `${p.code} · ${p.name}`, values: d.domains.map((dm: string) => p.coverage[dm] ?? 0) })), (c) => c, 'Uses in 30 days'));
       const row = h('div', 'grid-2 wide-left');
       row.append(
         panel('Portfolio usage, last 30 days', trendChart(d.trend, [{ key: 'invoke', label: 'Invocations', cls: 'inv' }, { key: 'install', label: 'Installs', cls: 'ins' }])),
