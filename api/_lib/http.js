@@ -16,7 +16,6 @@ export function redirect(location, headers = {}) {
 // CSRF guard for every state-changing request: browsers mark cross-site requests with Sec-Fetch-Site, and an exact
 // application/json type cannot be sent cross-site without a CORS preflight (which this API never grants).
 export async function body(req, limit = 16_384) {
-  if (req.headers.get('sec-fetch-site') === 'cross-site') throw new HttpError(403, 'cross-site request refused');
   const type = (req.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
   if (type !== 'application/json') throw new HttpError(415, 'send application/json');
   const text = await req.text();
@@ -32,12 +31,15 @@ export async function body(req, limit = 16_384) {
 
 export const action = (req) => new URL(req.url).searchParams.get('action') ?? '';
 export const param = (req, k) => new URL(req.url).searchParams.get(k);
-export const clientIp = (req) => (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || req.headers.get('x-real-ip') || 'local';
+// Vercel sets x-real-ip (and rewrites x-forwarded-for) from the connection, so clients cannot choose it there.
+export const clientIp = (req) => req.headers.get('x-real-ip') || (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'local';
 
 // Wraps a handler: HttpError becomes its status, anything else a 500 without internals.
 export function handle(fn) {
   return async (req) => {
     try {
+      // CSRF: browsers mark cross-site requests; no state-changing call is ever legitimate from another site
+      if (req.method !== 'GET' && req.headers.get('sec-fetch-site') === 'cross-site') throw new HttpError(403, 'cross-site request refused');
       return await fn(req);
     } catch (e) {
       if (e instanceof HttpError) return json(e.status, { error: e.message });

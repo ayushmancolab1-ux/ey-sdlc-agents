@@ -3,6 +3,7 @@ import { one, q } from './_lib/db.js';
 import { action, body, clientIp, handle, HttpError, json } from './_lib/http.js';
 
 const MAX_FAILS = 8; // per username + IP in 15 minutes
+const MAX_USER_FAILS = 30; // per username from any IP in 15 minutes: stops IP rotation, bounds lockout abuse
 
 async function myProjects(u) {
   const rows = await q(
@@ -38,14 +39,16 @@ export const POST = handle(async (req) => {
     const { username, password } = await body(req, 2048);
     if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) throw new HttpError(400, 'username and password are required');
     const key = sha256(`${username.toLowerCase()}|${clientIp(req)}`);
-    const fails = await one(`select count(*)::int as n from login_attempts where key = $1 and ts > now() - interval '15 minutes'`, [key]);
-    if (fails.n >= MAX_FAILS) throw new HttpError(429, 'too many attempts; wait 15 minutes');
+    const userKey = sha256(`user|${username.toLowerCase()}`);
+    const fails = await one(`select count(*) filter (where key = $1)::int as ip, count(*) filter (where key = $2)::int as total
+      from login_attempts where key in ($1, $2) and ts > now() - interval '15 minutes'`, [key, userKey]);
+    if (fails.ip >= MAX_FAILS || fails.total >= MAX_USER_FAILS) throw new HttpError(429, 'too many attempts; wait 15 minutes');
     const u = await one('select * from users where lower(username) = lower($1)', [username]);
     if (!u || !(await verifyPassword(password, u.password_hash))) {
-      await q('insert into login_attempts (key) values ($1)', [key]);
+      await q('insert into login_attempts (key) values ($1), ($2)', [key, userKey]);
       throw new HttpError(401, 'wrong username or password');
     }
-    await q('delete from login_attempts where key = $1', [key]);
+    await q('delete from login_attempts where key in ($1, $2)', [key, userKey]);
     const token = await createSession(u.id, 'web', 'browser');
     return json(200, { user: publicUser(u) }, { 'set-cookie': sessionCookie(token) });
   }
