@@ -5,10 +5,11 @@ interface Props { title: string; persona: string; intro: string }
 const { title, persona, intro } = Astro.props;
 const tools = Object.fromEntries(R.tools.map((t) => [t.id, t.label]));
 const tabs = [
-  { id: 'it', label: 'IT', href: 'dashboard/it/' },
-  { id: 'portfolio', label: 'Project Manager', href: 'dashboard/portfolio/' },
-  { id: 'project', label: 'Project Lead', href: 'dashboard/project/' },
+  { id: 'it', label: 'IT', desc: 'Every agent, person and coding assistant in the org', href: 'dashboard/it/' },
+  { id: 'portfolio', label: 'Project Manager', desc: 'Adoption and coverage across your projects', href: 'dashboard/portfolio/' },
+  { id: 'project', label: 'Project Lead', desc: 'Your team and the agents it uses', href: 'dashboard/project/' },
 ];
+const current = tabs.find((t) => t.id === persona)!;
 ---
 <Base title={`${title} · Agent Review Cockpit`} description={intro}>
   <div class="wrap cockpit">
@@ -20,10 +21,25 @@ const tabs = [
       </div>
       <p class="who" id="who" aria-live="polite"></p>
     </div>
-    <nav class="persona-tabs" aria-label="Dashboards">
-      {tabs.map((t) => <a href={u(t.href)} data-persona={t.id} hidden aria-current={t.id === persona ? 'page' : undefined}>{t.label}</a>)}
-      {persona === 'project' && <label class="picker" hidden>Project <select id="project-picker"></select></label>}
-    </nav>
+    <div class="cockpit-bar">
+      <div class="persona" id="persona">
+        <button class="persona-trigger" id="persona-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="persona-menu">
+          <span class="persona-k">View as</span>
+          <span class="persona-v">{current.label}</span>
+          <svg class="persona-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <div class="persona-menu" id="persona-menu" role="menu" aria-label="Dashboards" data-open="false">
+          {tabs.map((t) => (
+            <a role="menuitem" href={u(t.href)} data-persona={t.id} hidden aria-current={t.id === persona ? 'page' : undefined} tabindex="-1">
+              <span class="pm-label">{t.label}</span>
+              <span class="pm-desc">{t.desc}</span>
+              <svg class="pm-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            </a>
+          ))}
+        </div>
+      </div>
+      {persona === 'project' && <label class="picker" hidden><span>Project</span> <select id="project-picker"></select></label>}
+    </div>
     <div id="cockpit-body" class="cockpit-body" aria-busy="true">
       <p class="empty-note">Loading usage data...</p>
     </div>
