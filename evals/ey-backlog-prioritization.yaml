@@ -1,0 +1,32 @@
+skill: ey-backlog-prioritization
+should_trigger:
+  - "prioritise the backlog in docs/sdlc/requirements/ using WSJF and explain each rank"
+  - "MoSCoW these 25 stories for the MVP, we go live on 30 June"
+  - "what should the team build next? here's the backlog export"
+  - "the regulator moved the deadline forward, please re-order the backlog"
+  - "STORY-12 is way too big to rank, split it into smaller stories"
+  - "score these features on cost of delay and job size and give me the order"
+should_not_trigger:
+  - "estimate these stories in story points"                                          # ey-estimation
+  - "work out what we can commit to in sprint 9 given two people are on leave"        # ey-sprint-planning
+  - "turn this BRD into epics and user stories with acceptance criteria"              # ey-requirements-analyst
+  - "add the vendor API delay as a risk with an owner and escalation"                 # ey-raid-log
+  - "rank the technical debt in this repo and propose a paydown plan"                  # ey-tech-debt-assessment
+  - "rank the security threats in our architecture using STRIDE"                      # ey-threat-modeling
+scenarios:
+  - name: wsjf-with-dependencies
+    repo: tests/sample-repos/java-spring
+    prompt: "Prioritise these items with WSJF: credit limit approval, audit trail, customer search, PDF statements. Audit trail must exist before credit limit approval goes live."
+    checks:
+      - "Shows a WSJF table with value, time criticality, risk reduction, job size and the computed score"
+      - "Gives a one-sentence rationale for every rank"
+      - "Places audit trail above credit limit approval and states the dependency move"
+      - "Marks inferred scores as assumptions"
+      - "Asks the product owner to approve the order instead of declaring it final"
+  - name: split-oversized-story
+    repo: tests/sample-repos/ts-react
+    prompt: "This story is too big: 'As a customer I can manage my profile, addresses, payment methods and notification preferences.' Split it and then MoSCoW the slices for a first release."
+    checks:
+      - "Splits by user-visible capability, not by frontend/backend layer"
+      - "Keeps the parent ID with suffixes on the slices"
+      - "Assigns MoSCoW buckets with a reason for each Must"

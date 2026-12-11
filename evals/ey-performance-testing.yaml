@@ -1,0 +1,25 @@
+skill: ey-performance-testing
+should_trigger:
+  - "write a k6 load test for the orders API at 200 requests per second"
+  - "create a JMeter test plan for the checkout journey with 500 concurrent users"
+  - "set up an overnight soak test to find memory leaks in the order service"
+  - "how many users can we handle before it breaks? write a stress test"
+  - "Fail the pipeline if p95 latency goes above 300 ms in the Gatling run"
+  - "here are the Locust results from last night, did we meet our SLOs?"
+should_not_trigger:
+  - "profile the checkout endpoint and fix whatever makes it slow"                    # ey-performance-optimization
+  - "add latency SLO alerts and a dashboard for the orders API"                       # ey-observability
+  - "generate a million synthetic orders for the perf environment"                    # ey-test-data-generation
+  - "write integration tests for the order controller"                                # ey-test-case-generation
+  - "add a stage to the Azure pipeline that deploys to staging"                       # ey-cicd-pipeline
+  - "run a penetration test against the public API"                                   # ey-security-testing
+scenarios:
+  - name: k6-load-test-with-slos
+    repo: tests/sample-repos/java-spring
+    prompt: "Write a load test for the order decision endpoint."
+    checks:
+      - "Asks for or states the SLOs and turns them into tool-native thresholds"
+      - "Uses an arrival-rate (open) workload model with ramp and hold stages"
+      - "Reads base URL and credentials from environment variables"
+      - "Runs or proposes a smoke test before any real load"
+      - "Asks for confirmation of the target environment before running a load test"

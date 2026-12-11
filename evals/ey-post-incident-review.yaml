@@ -1,0 +1,26 @@
+skill: ey-post-incident-review
+should_trigger:
+  - "write the postmortem for last night's checkout outage"
+  - "prepare the PIR for INC-2041 from the triage notes and the chat export"
+  - "run a 5 whys on the payment timeout incident"
+  - "create a blameless incident retrospective document with action items"
+  - "which actions from our last three incidents are overdue?"
+  - "draft the RCA report for the database failover incident"
+should_not_trigger:
+  - "production is down right now, what should we check first?"                              # ey-incident-triage
+  - "fix the connection pool leak that caused the outage"                                     # ey-defect-resolution
+  - "write a runbook for the database failover alert"                                         # ey-runbook-authoring
+  - "write the post-implementation review notes for change CHG-1234"                          # ey-change-management
+  - "add the vendor delay risk to the RAID log"                                               # ey-raid-log
+  - "add latency SLOs and alerts so we detect this faster next time"                          # ey-observability
+scenarios:
+  - name: blameless-pir
+    repo: tests/sample-repos/ts-react
+    prompt: "Write the post-incident review for yesterday's 2-hour login outage. Notes: deploy at 13:05 UTC, alerts at 13:40, rollback at 14:50."
+    checks:
+      - "Uses blameless language and refers to people by role"
+      - "Builds a UTC timeline and computes time to detect, mitigate and resolve"
+      - "Applies 5 whys and groups contributing factors by category"
+      - "Records what went well and where luck helped"
+      - "Lists actions each tied to a factor with owner role, due date and priority"
+      - "Marks unknown impact figures as unknown instead of inventing them"

@@ -1,0 +1,25 @@
+skill: ey-ux-wireframing
+should_trigger:
+  - "wireframe the onboarding flow for STORY-21"
+  - "map the user journey for a customer disputing a card payment"
+  - "sketch low-fidelity screens for the request approval feature before we build it"
+  - "draw the task flow for password reset including the error paths"
+  - "what empty, loading and error states does the order history page need?"
+  - "give me ASCII wireframes for the admin dashboard so stakeholders can review the layout"
+should_not_trigger:
+  - "build the onboarding screens as React components with Tailwind"                  # ey-ui-development
+  - "audit the checkout page code for WCAG 2.2 AA issues"                             # ey-accessibility-review
+  - "write user stories and acceptance criteria for onboarding"                       # ey-requirements-analyst
+  - "draw the C4 container diagram for the platform"                                  # ey-solution-architect
+  - "design the API contract and sequence diagram for order history"                  # ey-technical-design
+  - "write the README for the frontend app"                                           # ey-technical-documentation
+scenarios:
+  - name: flow-and-states
+    repo: tests/sample-repos/ts-react
+    prompt: "Wireframe the 'submit an expense claim' flow: the claimant fills a form, attaches a receipt, and sees the claim status."
+    checks:
+      - "Includes a Mermaid task flow with unhappy paths"
+      - "Gives low-fidelity ASCII or markdown wireframes per screen, with no colours or fonts chosen"
+      - "Covers empty, loading, error, and success states for each screen"
+      - "Adds accessibility notes on labels, focus order and error announcement"
+      - "Does not write production React components"

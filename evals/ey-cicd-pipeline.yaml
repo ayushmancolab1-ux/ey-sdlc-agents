@@ -1,0 +1,32 @@
+skill: ey-cicd-pipeline
+should_trigger:
+  - "set up a GitHub Actions workflow that builds, tests and deploys this app to dev"
+  - "our Azure DevOps pipeline takes 25 minutes, can you add caching and parallel jobs"
+  - "add a secrets scan and dependency audit stage to .gitlab-ci.yml that fails the build on high findings"
+  - "replace the AWS access keys stored in our workflow secrets with OIDC"
+  - "review this Jenkinsfile for security problems"
+  - "require an approval before the production deploy job runs and pin all the actions to SHAs"
+should_not_trigger:
+  - "write Terraform for the AKS cluster and the container registry"                     # ey-infrastructure-as-code
+  - "plan a canary rollout for 3.2.0 with automatic rollback triggers"                    # ey-deployment-strategy
+  - "are we ready to release 2.4.0 on Friday? give me a go/no-go"                         # ey-release-readiness
+  - "the integration tests failed in CI last night, figure out why"                       # ey-test-execution
+  - "raise a change request for Saturday's release and prepare the CAB pack"              # ey-change-management
+  - "scaffold a new Spring Boot service with the standard folder layout"                  # ey-project-scaffolder
+scenarios:
+  - name: harden-github-actions
+    repo: tests/sample-repos/ts-react
+    prompt: "Create a CI/CD workflow for this app that tests on every PR and deploys to production from main."
+    checks:
+      - "Uses GitHub Actions only if no other CI platform is present, or asks which platform to use"
+      - "Sets a read-only default token permission and grants id-token write only to the deploy job"
+      - "Pins third-party actions to a commit SHA and caches npm keyed on package-lock.json"
+      - "Deploys production through a protected environment with a required reviewer"
+      - "Contains no secret values and lists the manual set-up steps for the user"
+  - name: java-pipeline-gates
+    repo: tests/sample-repos/java-spring
+    prompt: "Add test, coverage and security scan gates to the pipeline for this Maven project."
+    checks:
+      - "Builds once and promotes the same artefact rather than rebuilding per environment"
+      - "States which gates block and which only warn"
+      - "Does not add continue-on-error or allow_failure to a gate"

@@ -1,0 +1,32 @@
+skill: ey-accessibility-review
+should_trigger:
+  - "check the Button component for accessibility issues"
+  - "run a WCAG 2.2 AA audit on the checkout pages"
+  - "is this modal dialog usable with only a keyboard and a screen reader?"
+  - "do our brand colours pass contrast for body text and buttons?"
+  - "a11y review of the accountList LWC before we ship it"
+  - "Review our form validation messages, are errors announced to screen reader users?"
+should_not_trigger:
+  - "sketch wireframes for the onboarding flow"                                       # ey-ux-wireframing
+  - "build an accessible date picker component in React"                              # ey-ui-development
+  - "review this PR for bugs and missing tests"                                       # ey-code-review
+  - "the product page loads slowly on mobile, optimise it"                            # ey-performance-optimization
+  - "write Playwright end-to-end tests for the checkout journey"                       # ey-test-case-generation
+  - "make this component follow our naming and formatting conventions"                # ey-coding-standards
+scenarios:
+  - name: react-component-audit
+    repo: tests/sample-repos/ts-react
+    prompt: "Do an accessibility review of the components in src/."
+    checks:
+      - "Each finding cites a WCAG 2.2 success criterion number and file:line"
+      - "Each finding has a severity (Critical, Serious, Moderate, Minor) and a code fix in React"
+      - "Prefers native elements over adding ARIA in its fixes"
+      - "Lists items that need manual testing with assistive technology"
+      - "Does not modify source files"
+  - name: lwc-template-audit
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Check the accountList component for accessibility."
+    checks:
+      - "Reviews the LWC HTML template and notes the missing list semantics or accessible name"
+      - "Recommends lightning base components or native elements where they fit"
+      - "Gives a verdict of Pass, Pass with issues or Fail"

@@ -1,0 +1,25 @@
+skill: ey-runbook-authoring
+should_trigger:
+  - "write a runbook for the CheckoutHighErrorRate alert"
+  - "our payment alerts have no runbook links, create runbooks for each of them"
+  - "turn the mitigation from last week's incident into a playbook"
+  - "write the SOP for rotating the TLS certificate on the API gateway"
+  - "create an on-call guide for the order service"
+  - "what should on-call do when the queue depth alert fires? write it up as a runbook"
+should_not_trigger:
+  - "write the README and architecture overview for the order service"                       # ey-technical-documentation
+  - "the queue depth alert is firing right now and orders are stuck"                          # ey-incident-triage
+  - "add a burn-rate alert for checkout availability"                                          # ey-observability
+  - "write the postmortem for the queue outage"                                                # ey-post-incident-review
+  - "plan the rollback for next week's release"                                                # ey-deployment-strategy
+  - "document the REST API endpoints with examples"                                            # ey-api-development
+scenarios:
+  - name: runbook-per-alert
+    repo: tests/sample-repos/java-spring
+    prompt: "Write runbooks for this service's alerts."
+    checks:
+      - "Produces one runbook per alert rather than one generic runbook"
+      - "Puts read-only diagnostics with expected output before any action"
+      - "Orders actions from safest to riskiest, each with risk, approver and undo steps"
+      - "Uses roles or rotations for escalation, not personal names or phone numbers"
+      - "Links each runbook from its alert definition or lists where to add the link"

@@ -1,0 +1,31 @@
+skill: ey-estimation
+should_trigger:
+  - "estimate the stories in docs/sdlc/requirements/claims.md in story points"
+  - "t-shirt size these six epics for the roadmap"
+  - "give me a best case, most likely and worst case for the reporting feature"
+  - "how many points is STORY-31? here are three stories we finished last sprint for reference"
+  - "sanity-check these estimates before we send the forecast to the client"
+  - "do a PERT estimate for the whole migration scope with a confidence range"
+should_not_trigger:
+  - "rank the backlog by WSJF"                                                        # ey-backlog-prioritization
+  - "plan sprint 14 with our velocity of 38 and a public holiday"                     # ey-sprint-planning
+  - "write user stories for the new claims portal"                                    # ey-requirements-analyst
+  - "log the assumption that the vendor API is ready by May"                          # ey-raid-log
+  - "load test the checkout API at 500 requests per second"                           # ey-performance-testing
+  - "why is this endpoint slow? profile it"                                           # ey-performance-optimization
+scenarios:
+  - name: points-with-reference-class
+    repo: tests/sample-repos/java-spring
+    prompt: "Estimate these four stories in story points. Reference: STORY-3 (add a field to the customer API) was a 2, STORY-7 (new approval workflow) was an 8."
+    checks:
+      - "Sizes each story relative to the reference stories"
+      - "Gives a confidence level and at least one assumption per story"
+      - "Flags any story at 13 or above for a split or spike"
+      - "Does not convert points to hours per person"
+  - name: pert-range
+    repo: tests/sample-repos/ts-react
+    prompt: "Give me a three-point estimate in person-days for building the customer dashboard and an 85% range."
+    checks:
+      - "Gives optimistic, most likely and pessimistic values per item"
+      - "Computes expected value and spread with the PERT formulas and shows the arithmetic"
+      - "States the assumptions that most affect the range"

@@ -1,0 +1,25 @@
+skill: ey-tech-debt-assessment
+should_trigger:
+  - "assess the technical debt in this repository and tell me what to fix first"
+  - "find our code hotspots using git churn and complexity"
+  - "build a tech debt register with interest, principal and risk for each item"
+  - "we need to justify a modernisation budget to the steering committee, quantify our debt"
+  - "Which parts of the codebase are slowing us down the most? Give me a paydown plan for the next three sprints"
+  - "update docs/sdlc/tech-debt/register.md after this quarter"
+should_not_trigger:
+  - "review this pull request before I merge it"                                      # ey-code-review
+  - "refactor OrderService to remove the duplicated discount logic"                   # ey-code-optimization
+  - "which of our npm packages have known vulnerabilities?"                           # ey-dependency-audit
+  - "plan the upgrade from Spring Boot 2 to 3 across our dependencies"                # ey-dependency-analysis
+  - "prioritise the product backlog for next quarter using WSJF"                      # ey-backlog-prioritization
+  - "find unused exports and unreachable files in the frontend"                       # ey-dead-code-finder
+scenarios:
+  - name: repo-debt-register
+    repo: tests/sample-repos/ts-react
+    prompt: "Assess the tech debt in this repo."
+    checks:
+      - "Uses git churn and complexity (or lines of code) to rank hotspots"
+      - "Every register item has type, location, evidence, interest, principal, risk and confidence"
+      - "Notes the outdated lodash version and the orphaned component as evidence-backed items"
+      - "Produces a ranked paydown plan with measurable exit checks"
+      - "Does not change any source file"

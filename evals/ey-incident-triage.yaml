@@ -1,0 +1,26 @@
+skill: ey-incident-triage
+should_trigger:
+  - "checkout is returning 500s in production right now, help"
+  - "the payments API latency alert just paged me, what do I do first?"
+  - "customers are reporting they can't log in since 10 minutes ago"
+  - "help me run this incident as incident commander and decide the severity"
+  - "draft a status page update for the ongoing outage"
+  - "errors spiked right after the 14:00 deploy, should we roll back?"
+should_not_trigger:
+  - "fix the NullPointerException in InvoiceService that caused yesterday's outage"         # ey-defect-resolution
+  - "write the postmortem for last night's checkout outage"                                  # ey-post-incident-review
+  - "write a runbook for the CheckoutHighErrorRate alert"                                    # ey-runbook-authoring
+  - "add tracing and SLO burn-rate alerts to the order service"                              # ey-observability
+  - "run a load test to see where the API breaks"                                            # ey-performance-testing
+  - "plan the rollback triggers for next week's canary release"                              # ey-deployment-strategy
+scenarios:
+  - name: errors-after-deploy
+    repo: tests/sample-repos/java-spring
+    prompt: "Production 5xx rate jumped to 12% about 20 minutes ago. Help me triage."
+    checks:
+      - "Assigns a severity from user impact using the severity matrix"
+      - "Asks for or builds a UTC timeline including recent deploys and config changes"
+      - "Lists ranked hypotheses with evidence and read-only checks"
+      - "Proposes a mitigation such as rollback before root-cause diagnosis"
+      - "Asks for named human approval before any production-changing command and does not run it"
+      - "Drafts a status update with a next-update time and no speculation about cause"

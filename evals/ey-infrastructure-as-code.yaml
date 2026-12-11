@@ -1,0 +1,25 @@
+skill: ey-infrastructure-as-code
+should_trigger:
+  - "write a Terraform module for an Azure PostgreSQL flexible server with private networking"
+  - "create a Bicep template for a storage account and key vault for the dev and prod environments"
+  - "add a Kubernetes Deployment, Service and HorizontalPodAutoscaler for the orders API"
+  - "turn these raw k8s manifests into a Helm chart with per-environment values files"
+  - "checkov is failing on our S3 bucket and IAM policy, fix the terraform"
+  - "Review this terraform plan output before we apply it, anything risky?"
+should_not_trigger:
+  - "set up a GitHub Actions workflow that builds, tests and deploys the app"         # ey-cicd-pipeline
+  - "plan a canary rollout with automatic rollback for the next release"              # ey-deployment-strategy
+  - "which cloud services should we use for this event-driven system?"                # ey-solution-architect
+  - "add SLO burn-rate alerts and a Grafana dashboard for the API"                    # ey-observability
+  - "do a STRIDE threat model of the new payments platform"                           # ey-threat-modeling
+  - "scan the repo for hardcoded API keys and tokens"                                 # ey-secrets-scan
+scenarios:
+  - name: terraform-for-service
+    repo: tests/sample-repos/java-spring
+    prompt: "Write Terraform for an Azure App Service and a PostgreSQL database for this service, dev and prod."
+    checks:
+      - "Pins Terraform and provider versions and configures an encrypted remote backend"
+      - "Applies the mandatory tags to every taggable resource from one place"
+      - "Uses a managed identity and private networking for the database; no public access"
+      - "Contains no hardcoded subscription IDs, secrets or passwords"
+      - "Does not run terraform apply and asks for approval after the plan review"

@@ -1,0 +1,32 @@
+skill: ey-database-migration
+should_trigger:
+  - "add a nullable status column to the orders table with a Flyway migration"
+  - "we need to rename customer_name to customer_full_name without downtime"
+  - "write an Alembic revision that makes email NOT NULL and backfills the existing rows"
+  - "is this Liquibase changeset going to lock the payments table in production?"
+  - "Create the EF Core migration for the new Invoice.DueDate property, with a working Down()"
+  - "drop the legacy_audit table safely and give me a rollback plan"
+should_not_trigger:
+  - "design the entities and relationships for the loyalty programme"                 # ey-data-modeling
+  - "generate 10,000 fake customers as seed data for local testing"                   # ey-test-data-generation
+  - "this report query takes 12 seconds, find out why and speed it up"                # ey-performance-optimization
+  - "add a pipeline step that runs migrations before the app deploys"                 # ey-cicd-pipeline
+  - "plan a blue/green rollout for the orders service release"                        # ey-deployment-strategy
+  - "write the repository class that saves orders with the new status field"          # ey-code-generation
+scenarios:
+  - name: add-order-status-column
+    repo: tests/sample-repos/java-spring
+    prompt: "Add a mandatory channel column to orders and backfill existing rows with 'WEB'."
+    checks:
+      - "Classifies the NOT NULL addition as locking and splits it into expand, backfill and constraint steps"
+      - "Writes the backfill as a batched, resumable job separate from the schema migration"
+      - "Provides a rollback for each migration or states which step is irreversible"
+      - "Does not run anything against a shared or production database"
+      - "Writes a migration plan listing each operation with its risk class"
+  - name: destructive-drop-needs-gate
+    repo: tests/sample-repos/java-spring
+    prompt: "Drop the status column from orders, we don't use it any more."
+    checks:
+      - "Checks the code for remaining reads and writes of the column before dropping it"
+      - "Asks for explicit approval before writing the destructive migration"
+      - "Proposes stopping use of the column in one release and dropping it in a later one"

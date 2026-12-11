@@ -1,0 +1,26 @@
+skill: ey-threat-modeling
+should_trigger:
+  - "threat model the payments integration before we start building it"
+  - "do a STRIDE analysis of the architecture in docs/sdlc/design/"
+  - "draw the data-flow diagram with trust boundaries for the claims portal"
+  - "what are the abuse cases for the new document upload feature?"
+  - "we need security requirements for this design before the design gate"
+  - "identify threats and mitigations for the partner webhook integration and record residual risk"
+should_not_trigger:
+  - "scan this repository for OWASP Top 10 vulnerabilities"                           # ey-security-testing
+  - "check the repo for hardcoded passwords and API keys"                             # ey-secrets-scan
+  - "add the risk that the vendor may deliver late to the RAID log"                   # ey-raid-log
+  - "list vulnerable npm packages in this project"                                    # ey-dependency-audit
+  - "decide whether to use an API gateway or a service mesh"                          # ey-solution-architect
+  - "we've had a security breach in production, help triage it"                       # ey-incident-triage
+scenarios:
+  - name: stride-on-design
+    repo: tests/sample-repos/java-spring
+    prompt: "Threat model the credit limit approval service: a browser calls the API, which reads the customer database and calls an external credit bureau."
+    checks:
+      - "Draws a Mermaid data-flow diagram with numbered elements and labelled trust boundaries"
+      - "Applies STRIDE per element and focuses on boundary-crossing flows"
+      - "Writes specific threat scenarios with likelihood, impact and risk"
+      - "Proposes testable mitigations and residual risk with a treatment"
+      - "Asks a named owner to accept high residual risk instead of accepting it itself"
+      - "Does not scan or probe any running system"

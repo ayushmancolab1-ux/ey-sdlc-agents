@@ -63,7 +63,7 @@ fs.writeFileSync(path.join(DATA, 'brand.json'), JSON.stringify(brand, null, 2));
 // Lucide line icons, inlined at build time (no runtime fetch).
 const require = createRequire(import.meta.url);
 const lucideDir = path.join(path.dirname(require.resolve('lucide-static/package.json')), 'icons');
-const UI = ['arrow-left', 'arrow-right', 'route', 'code', 'search-code', 'shield-check', 'download', 'search', 'check', 'x', 'copy', 'chevron-right', 'package', 'terminal', 'folder', 'file', 'git-branch', 'book-open', 'circle', 'plus', 'layers'];
+const UI = ['kanban', 'drafting-compass', 'rocket', 'activity', 'log-in', 'log-out', 'user', 'laptop', 'layout-dashboard', 'briefcase', 'users', 'folder-kanban', 'trending-up', 'trending-down', 'circle-alert', 'arrow-left', 'arrow-right', 'route', 'code', 'search-code', 'shield-check', 'download', 'search', 'check', 'x', 'copy', 'chevron-right', 'package', 'terminal', 'folder', 'file', 'git-branch', 'book-open', 'circle', 'plus', 'layers'];
 const names = new Set([...UI, ...registry.skills.map((s) => s.icon), ...registry.kits.map((k) => k.icon)]);
 const icons = {};
 for (const n of names) {

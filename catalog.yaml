@@ -12,6 +12,7 @@ brand:
 repo:
   github: "ayushmancolab1-ux/ey-sdlc-agents"
   default_branch: main
+  site_url: "https://ey-sdlc-agents.vercel.app"   # catalogue + usage API (override with EY_AGENTS_API)
 license: "Proprietary. See LICENSE in the source repository."
 
 tools:   # drives the site picker, CLI targets (cli/src/targets.js reads cli/catalog.json) and zip layouts
@@ -62,6 +63,10 @@ phases:
     title: "Orchestration"
     short: "ORCHESTRATION"
     outcome: "Predictable delivery with a human approval at every gate"
+  - id: "06-planning-estimation"
+    title: "Planning & Estimation"
+    short: "PLANNING & ESTIMATION"
+    outcome: "Prioritised, sized and sequenced work with risks visible before commitment"
   - id: "01-discovery-design"
     title: "Discovery & Design"
     short: "DISCOVERY & DESIGN"
@@ -82,6 +87,10 @@ phases:
     title: "Release"
     short: "RELEASE"
     outcome: "Confident, reversible releases backed by complete gate evidence"
+  - id: "07-operations"
+    title: "Operations & Maintenance"
+    short: "OPERATIONS"
+    outcome: "Faster recovery, clearer signals and fewer repeat incidents in production"
 
 kits:
   - { id: code-quality,        title: "Code Quality",          icon: scan-search,   explainer: "Deterministic metrics for complexity, duplication and dead code." }
@@ -111,6 +120,29 @@ skills:
   - { name: ey-security-testing,         display: "Security Testing Agent",         phase: "04-testing-security",    order: 4, icon: shield,           card: "Detects vulnerabilities and recommends secure fixes." }
   - { name: ey-release-readiness,        display: "Release Readiness Agent",        phase: "05-release",             order: 1, icon: rocket,           card: "Checks release gates, compiles release notes and the rollback plan." }
 
+  # ---- added 2026-12-11: exhaustive per-domain agents ----
+  - { name: ey-backlog-prioritization,   display: "Backlog Prioritization Agent",   phase: "06-planning-estimation", order: 1, icon: list-ordered,     card: "Orders and splits the backlog with WSJF or MoSCoW and clear rationale." }
+  - { name: ey-estimation,               display: "Estimation Agent",               phase: "06-planning-estimation", order: 2, icon: calculator,       card: "Sizes stories and features with ranges, assumptions and confidence." }
+  - { name: ey-sprint-planning,          display: "Sprint Planning Agent",          phase: "06-planning-estimation", order: 3, icon: calendar-range,   card: "Builds a sprint plan from capacity, priorities and a single sprint goal." }
+  - { name: ey-raid-log,                 display: "RAID Log Agent",                 phase: "06-planning-estimation", order: 4, icon: triangle-alert,   card: "Keeps risks, assumptions, issues and dependencies current with owners." }
+  - { name: ey-ux-wireframing,           display: "UX Wireframing Agent",           phase: "01-discovery-design",    order: 5, icon: layout-template,  card: "Maps user journeys and produces low-fidelity wireframes for review." }
+  - { name: ey-data-modeling,            display: "Data Modeling Agent",            phase: "01-discovery-design",    order: 6, icon: database,         card: "Designs entities, relationships and a data dictionary from requirements." }
+  - { name: ey-threat-modeling,          display: "Threat Modeling Agent",          phase: "01-discovery-design",    order: 7, icon: shield-alert,     card: "Finds design-time threats with STRIDE and records the mitigations." }
+  - { name: ey-database-migration,       display: "Database Migration Agent",       phase: "02-code-development",    order: 5, icon: database-backup,  card: "Writes safe, reversible schema migrations and data backfills." }
+  - { name: ey-infrastructure-as-code,   display: "Infrastructure as Code Agent",   phase: "02-code-development",    order: 6, icon: cloud-cog,        card: "Writes Terraform, Bicep and Kubernetes manifests to platform standards." }
+  - { name: ey-technical-documentation,  display: "Technical Documentation Agent",  phase: "02-code-development",    order: 7, icon: book-open,        card: "Writes READMEs, module guides and API reference from the code." }
+  - { name: ey-accessibility-review,     display: "Accessibility Review Agent",     phase: "03-review-optimization", order: 5, icon: accessibility,    card: "Audits UI code against WCAG 2.2 AA and proposes concrete fixes." }
+  - { name: ey-tech-debt-assessment,     display: "Tech Debt Assessment Agent",     phase: "03-review-optimization", order: 6, icon: construction,     card: "Builds a ranked technical debt register and a paydown plan." }
+  - { name: ey-test-data-generation,     display: "Test Data Generation Agent",     phase: "04-testing-security",    order: 5, icon: table-2,          card: "Creates synthetic and masked test data that respects the schema." }
+  - { name: ey-performance-testing,      display: "Performance Testing Agent",      phase: "04-testing-security",    order: 6, icon: timer,            card: "Writes load and stress tests with SLO pass/fail thresholds." }
+  - { name: ey-contract-testing,         display: "Contract Testing Agent",         phase: "04-testing-security",    order: 7, icon: handshake,        card: "Adds consumer-driven contract tests between services and APIs." }
+  - { name: ey-cicd-pipeline,            display: "CI/CD Pipeline Agent",           phase: "05-release",             order: 2, icon: workflow,         card: "Builds and hardens build, test and deploy pipelines." }
+  - { name: ey-deployment-strategy,      display: "Deployment Strategy Agent",      phase: "05-release",             order: 3, icon: rocket,           card: "Plans blue/green or canary rollouts with a tested rollback path." }
+  - { name: ey-change-management,        display: "Change Management Agent",        phase: "05-release",             order: 4, icon: file-pen-line,    card: "Prepares change requests with impact, risk and communications." }
+  - { name: ey-incident-triage,          display: "Incident Triage Agent",          phase: "07-operations",          order: 1, icon: siren,            card: "Triages production incidents: severity, blast radius and next steps." }
+  - { name: ey-observability,            display: "Observability Agent",            phase: "07-operations",          order: 2, icon: activity,         card: "Adds logs, metrics, traces and SLO-based alerts to a service." }
+  - { name: ey-runbook-authoring,        display: "Runbook Authoring Agent",        phase: "07-operations",          order: 3, icon: book-marked,      card: "Writes operational runbooks with checks, actions and escalation." }
+  - { name: ey-post-incident-review,     display: "Post-Incident Review Agent",     phase: "07-operations",          order: 4, icon: notebook-pen,     card: "Runs a blameless post-incident review with tracked actions." }
   # ---- Agent Accelerator Toolkits (toolkits/<kit>/<name>/) ----
   - { name: ey-code-health-scan,      display: "Code Health Scanner",                 kit: code-quality,        order: 1, icon: activity,       card: "Measures complexity, size and duplication, then ranks maintainability hotspots." }
   - { name: ey-dead-code-finder,      display: "Dead Code Finder",                    kit: code-quality,        order: 2, icon: trash-2,        card: "Finds unused functions, exports, files and imports with a confidence level." }
@@ -128,12 +160,14 @@ skills:
 # Bundles: `select` picks by catalog/phase/kit; `skills` adds explicit names.
 # Each bundle becomes a Claude plugin, a site bundle and a zip per tool.
 bundles:
-  - { id: sdlc-full-journey,        title: "Full SDLC Journey",          description: "All 18 Launchpad agents, from discovery to release, with gated orchestration.", select: { catalog: launchpad } }
-  - { id: sdlc-discovery-design,    title: "Discovery & Design",         description: "Requirements, architecture, technical design and scaffolding agents.", select: { phase: "01-discovery-design" }, suggests: [architecture-api] }
-  - { id: sdlc-code-development,    title: "Code Development",           description: "Code, UI, API and coding-standards agents.", select: { phase: "02-code-development" }, suggests: [architecture-api] }
-  - { id: sdlc-review-optimization, title: "Code Review & Optimization", description: "Review, refactoring, performance and dependency-impact agents.", select: { phase: "03-review-optimization" }, suggests: [code-quality, architecture-api] }
-  - { id: sdlc-testing-security,    title: "Testing & Security",         description: "Test generation, execution, defect resolution and security testing agents.", select: { phase: "04-testing-security" }, suggests: [security-compliance, test-intelligence] }
-  - { id: sdlc-release,             title: "Release",                    description: "Release readiness agent: gate evidence and go/no-go.", select: { phase: "05-release" }, suggests: [delivery-governance] }
+  - { id: sdlc-full-journey,        title: "Full SDLC Journey",          description: "All 40 Launchpad agents, from planning to operations, with gated orchestration.", select: { catalog: launchpad } }
+  - { id: sdlc-planning-estimation, title: "Planning & Estimation",      description: "Backlog prioritisation, estimation, sprint planning and RAID log agents.", select: { phase: "06-planning-estimation" } }
+  - { id: sdlc-discovery-design,    title: "Discovery & Design",         description: "Requirements, architecture, design, UX, data modelling, threat modelling and scaffolding agents.", select: { phase: "01-discovery-design" }, suggests: [architecture-api] }
+  - { id: sdlc-code-development,    title: "Code Development",           description: "Code, UI, API, standards, database migration, infrastructure and documentation agents.", select: { phase: "02-code-development" }, suggests: [architecture-api] }
+  - { id: sdlc-review-optimization, title: "Code Review & Optimization", description: "Review, refactoring, performance, dependency, accessibility and tech-debt agents.", select: { phase: "03-review-optimization" }, suggests: [code-quality, architecture-api] }
+  - { id: sdlc-testing-security,    title: "Testing & Security",         description: "Test generation, execution, defects, security, test data, performance and contract testing agents.", select: { phase: "04-testing-security" }, suggests: [security-compliance, test-intelligence] }
+  - { id: sdlc-release,             title: "Release",                    description: "Release readiness, CI/CD, deployment strategy and change management agents.", select: { phase: "05-release" }, suggests: [delivery-governance] }
+  - { id: sdlc-operations,          title: "Operations & Maintenance",   description: "Incident triage, observability, runbooks and post-incident review agents.", select: { phase: "07-operations" } }
   - { id: toolkit-code-quality,        title: "Code Quality Toolkit",          description: "Code health scan and dead code finder.", select: { kit: code-quality } }
   - { id: toolkit-security-compliance, title: "Security & Compliance Toolkit", description: "Secrets scan, dependency audit and SBOM generator.", select: { kit: security-compliance } }
   - { id: toolkit-test-intelligence,   title: "Test Intelligence Toolkit",     description: "Coverage gaps, test impact selection and flaky test detection.", select: { kit: test-intelligence } }

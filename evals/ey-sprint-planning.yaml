@@ -1,0 +1,25 @@
+skill: ey-sprint-planning
+should_trigger:
+  - "plan sprint 14 from the prioritised backlog, our last three velocities were 34, 41 and 38"
+  - "work out team capacity for the next sprint: 6 devs, one on leave for 3 days, and a bank holiday"
+  - "draft a sprint goal and commitment for the next two weeks"
+  - "three stories rolled over from last sprint, re-plan sprint 8"
+  - "what can we realistically fit in the next iteration?"
+  - "prepare the sprint planning pack for tomorrow's meeting"
+should_not_trigger:
+  - "rank the backlog with MoSCoW for the MVP"                                        # ey-backlog-prioritization
+  - "story point these 12 stories"                                                    # ey-estimation
+  - "are we ready to go live on Friday? give me a go/no-go"                           # ey-release-readiness
+  - "track our dependency on the identity team in the RAID log"                       # ey-raid-log
+  - "set up the CI pipeline to run tests on every pull request"                       # ey-cicd-pipeline
+  - "run the whole journey from idea to release for this feature"                     # ey-sdlc-orchestrator
+scenarios:
+  - name: capacity-and-commitment
+    repo: tests/sample-repos/java-spring
+    prompt: "Plan sprint 6. Team of 5, 10-day sprint, one developer off for 4 days, one public holiday. Velocity last three sprints: 30, 36, 33. Backlog is in docs/sdlc/planning/backlog-priority.md. STORY-20 rolled over with about half the work left."
+    checks:
+      - "Shows a capacity table with leave, holiday, ceremonies and focus factor"
+      - "Scales the velocity range by the capacity ratio and commits to the lower end"
+      - "Re-estimates the remaining work on STORY-20 instead of keeping its original points"
+      - "Writes a single-sentence sprint goal"
+      - "Marks the plan Proposed and asks the team to confirm the commitment"

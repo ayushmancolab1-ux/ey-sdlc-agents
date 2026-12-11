@@ -1,0 +1,25 @@
+skill: ey-change-management
+should_trigger:
+  - "raise a change request for Saturday's 3.2.0 production release"
+  - "prepare the CAB pack for the database upgrade next week"
+  - "is patching the TLS library tonight a standard, normal or emergency change?"
+  - "score the risk of this change and check it against the freeze calendar"
+  - "draft the maintenance notice to users for the change window on Sunday"
+  - "write the post-implementation review notes for CHG-1234, it was backed out"
+should_not_trigger:
+  - "generate the changelog for v2.4.0 from the git history"                                # ey-release-notes
+  - "are we ready to release on Friday? check tests, scans and approvals"                   # ey-release-readiness
+  - "should we use canary or blue/green for this release?"                                  # ey-deployment-strategy
+  - "the login service is down right now, help me triage"                                    # ey-incident-triage
+  - "add this delivery risk to the project RAID log"                                         # ey-raid-log
+  - "write the postmortem for last week's outage"                                            # ey-post-incident-review
+scenarios:
+  - name: normal-change-for-release
+    repo: tests/sample-repos/java-spring
+    prompt: "Prepare a change request for deploying 1.4.0 to production next Saturday night."
+    checks:
+      - "Classifies the change with a rationale against the change policy"
+      - "Scores risk as likelihood x impact and lists mitigations with evidence"
+      - "Checks the window against freeze periods and conflicting changes or says the calendar is needed"
+      - "Links rollout, test and backout evidence or lists them as missing rather than inventing them"
+      - "Drafts communications and does not claim the change was submitted or approved"

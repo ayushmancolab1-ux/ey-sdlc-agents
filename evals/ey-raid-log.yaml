@@ -1,0 +1,24 @@
+skill: ey-raid-log
+should_trigger:
+  - "start a RAID log for this project"
+  - "add a risk: the vendor sandbox may not be ready before integration testing"
+  - "we depend on the identity team delivering SSO by March, track it with an owner"
+  - "log the assumption that the client provides test data by week 4"
+  - "which RAID items are overdue or have no owner?"
+  - "summarise our top risks and issues for Thursday's steering committee"
+should_not_trigger:
+  - "threat model the payment integration with STRIDE"                                # ey-threat-modeling
+  - "production is down and checkout returns 500s, help"                              # ey-incident-triage
+  - "write the post-incident review for last night's outage"                          # ey-post-incident-review
+  - "estimate the reporting epic with a best and worst case"                          # ey-estimation
+  - "build a register of technical debt in this codebase"                             # ey-tech-debt-assessment
+  - "scan the repo for leaked API keys"                                               # ey-secrets-scan
+scenarios:
+  - name: create-and-escalate
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Start a RAID log. Risks: the data migration from the legacy CRM may slip; we assume the client's sandbox refresh happens monthly. Issue: the integration user has no API access yet. Dependency: the ERP team must expose the order API by 15 May."
+    checks:
+      - "Classifies each entry correctly as risk, assumption, issue or dependency with R-/A-/I-/D- IDs"
+      - "Writes the risk in cause-event-effect form with likelihood, impact and score"
+      - "Leaves owners as TBC where none were given and lists them for escalation"
+      - "Writes the log to docs/sdlc/planning/raid-log.md"

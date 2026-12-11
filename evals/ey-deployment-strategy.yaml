@@ -1,0 +1,31 @@
+skill: ey-deployment-strategy
+should_trigger:
+  - "how should we roll out the new pricing engine to production safely?"
+  - "plan a canary for release 3.2.0 on our Kubernetes cluster with Argo Rollouts"
+  - "we need zero downtime for this release, set up blue/green with App Service slots"
+  - "what metrics should trigger an automatic rollback during the rollout?"
+  - "this release drops a column, how do we keep old and new versions compatible while we deploy?"
+  - "write a rollout and rollback plan for the checkout release and tell me how to rehearse it"
+should_not_trigger:
+  - "give me a go/no-go and release notes for 2.4.0"                                       # ey-release-readiness
+  - "add a deploy stage with an approval to our GitHub Actions workflow"                   # ey-cicd-pipeline
+  - "write the Flyway migration that adds the customer_tier column"                        # ey-database-migration
+  - "prepare the CAB submission and risk score for Saturday's change"                      # ey-change-management
+  - "production is returning 500s since the last deploy, help"                              # ey-incident-triage
+  - "define SLOs and burn-rate alerts for the checkout service"                             # ey-observability
+scenarios:
+  - name: canary-with-schema-change
+    repo: tests/sample-repos/java-spring
+    prompt: "Plan the production rollout for 2.0.0, which renames a column in the orders table."
+    checks:
+      - "Uses an expand/migrate/contract sequence across releases instead of renaming in place"
+      - "Defines rollout steps with traffic share, bake time and health checks"
+      - "Gives measurable rollback triggers compared to a baseline, with a named decision owner"
+      - "Marks the rollback rehearsal as not run unless evidence is supplied"
+      - "Stops and asks for approval before any production step"
+  - name: salesforce-rollout
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "How do we release this Salesforce change with a way back if it goes wrong?"
+    checks:
+      - "Does not propose traffic splitting for Salesforce; uses validated quick deploy and toggles instead"
+      - "Includes a prepared rollback or destructive-changes package in the rollback plan"

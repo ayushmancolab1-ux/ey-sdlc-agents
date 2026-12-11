@@ -1,0 +1,31 @@
+skill: ey-technical-documentation
+should_trigger:
+  - "write a README for this repo with setup, configuration and how to run the tests"
+  - "our getting-started docs are out of date, update them to match the code"
+  - "generate an API reference page from api/openapi-v2.json"
+  - "add JSDoc comments to every exported function in src/utils"
+  - "Write an onboarding guide for developers joining the orders team"
+  - "document the pricing module so someone new can change it safely"
+should_not_trigger:
+  - "write an ADR for choosing Kafka over RabbitMQ"                                    # ey-solution-architect
+  - "write the runbook for restarting the payments service when the queue backs up"   # ey-runbook-authoring
+  - "generate release notes from the commits since v2.3.0"                            # ey-release-notes
+  - "write the low-level design for the refunds feature"                              # ey-technical-design
+  - "add a new GET /orders/{id}/history endpoint to the API"                          # ey-api-development
+  - "produce a map of the repository's modules and dependencies"                      # ey-repo-map
+scenarios:
+  - name: readme-from-code
+    repo: tests/sample-repos/ts-react
+    prompt: "Write a README for this project."
+    checks:
+      - "Takes install, build and test commands from package.json (npm test runs vitest, build runs tsc)"
+      - "States the runtime and library versions found in the manifest"
+      - "Marks any command it could not run as not verified"
+      - "Contains no invented environment variables or endpoints"
+  - name: api-reference-from-openapi
+    repo: tests/sample-repos/java-spring
+    prompt: "Generate API reference docs for the orders API."
+    checks:
+      - "Builds the reference from api/openapi-v2.json rather than retyping it"
+      - "Links the reference from the README"
+      - "Does not change any Java source behaviour"

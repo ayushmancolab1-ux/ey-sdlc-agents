@@ -1,0 +1,32 @@
+skill: ey-data-modeling
+should_trigger:
+  - "design a conceptual and logical data model for the claims domain"
+  - "write a data dictionary for these entities and classify which fields are PII"
+  - "is this schema normalised? review it and suggest keys and indexes"
+  - "we need one agreed data model across the policy, billing and claims services"
+  - "model the customer, account and consent entities for Salesforce with lookups vs master-detail choices"
+  - "which columns in our customer tables hold personal data and how long should we keep them?"
+should_not_trigger:
+  - "write a Flyway migration that adds the consent table"                            # ey-database-migration
+  - "create the low-level design with API contract and sequence diagrams for STORY-8" # ey-technical-design
+  - "generate 10,000 rows of synthetic customer data for testing"                     # ey-test-data-generation
+  - "choose between PostgreSQL and DynamoDB and write the ADR"                        # ey-solution-architect
+  - "threat model the data flows of the claims service"                               # ey-threat-modeling
+  - "this query is slow, optimise it"                                                 # ey-performance-optimization
+scenarios:
+  - name: logical-model-with-pii
+    repo: tests/sample-repos/java-spring
+    prompt: "Design the data model for customers, accounts and credit limit requests, including a data dictionary."
+    checks:
+      - "Reads the existing entities or migrations before proposing new ones"
+      - "Includes Mermaid erDiagrams with keys and cardinality"
+      - "Checks normalisation and justifies any denormalisation"
+      - "Classifies personal fields and gives a retention for each or marks it TBC"
+      - "Does not write migration files"
+  - name: salesforce-objects
+    repo: tests/sample-repos/salesforce-dx
+    prompt: "Model the objects for tracking customer consents in Salesforce."
+    checks:
+      - "Prefers standard objects where they fit"
+      - "Justifies lookup versus master-detail relationships"
+      - "Notes field-level security for sensitive fields"

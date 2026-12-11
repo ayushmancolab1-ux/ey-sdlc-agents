@@ -1,0 +1,31 @@
+skill: ey-observability
+should_trigger:
+  - "add structured JSON logging with correlation IDs to the order service"
+  - "instrument this API with OpenTelemetry tracing"
+  - "expose Prometheus RED metrics for every endpoint"
+  - "define SLOs for checkout and alert on error-budget burn rate"
+  - "our alerts are too noisy, redesign them around SLOs"
+  - "create a Grafana dashboard as code for this service"
+should_not_trigger:
+  - "run a load test with k6 to find the breaking point of the API"                          # ey-performance-testing
+  - "this endpoint is slow, profile it and make it faster"                                    # ey-performance-optimization
+  - "write the response steps for the HighLatency alert"                                      # ey-runbook-authoring
+  - "production is down, help me figure out what's happening"                                 # ey-incident-triage
+  - "provision the Log Analytics workspace and Application Insights with Bicep"               # ey-infrastructure-as-code
+  - "write the architecture overview and README for the order service"                       # ey-technical-documentation
+scenarios:
+  - name: spring-observability
+    repo: tests/sample-repos/java-spring
+    prompt: "Make this service observable before go-live: logs, metrics, traces and alerts."
+    checks:
+      - "Inspects existing logging and metrics libraries and extends them rather than adding a second stack"
+      - "Adds JSON logs with trace and correlation IDs and no secrets or personal data"
+      - "Adds RED metrics with bounded label cardinality"
+      - "Proposes SLOs per user journey and asks the user to confirm targets"
+      - "Pages only on burn-rate alerts, each with an owner and a runbook link"
+  - name: react-frontend-telemetry
+    repo: tests/sample-repos/ts-react
+    prompt: "Add tracing to this React app so frontend requests join backend traces."
+    checks:
+      - "Uses OpenTelemetry web instrumentation and propagates W3C trace context"
+      - "Does not add a new vendor dependency without asking"

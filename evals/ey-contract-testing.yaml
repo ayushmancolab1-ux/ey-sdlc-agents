@@ -1,0 +1,31 @@
+skill: ey-contract-testing
+should_trigger:
+  - "add Pact consumer tests between the web app and the orders API"
+  - "set up provider verification for orders-api against the pacts in our broker"
+  - "add can-i-deploy checks to the pipeline before we deploy"
+  - "write a message pact for the OrderPlaced Kafka event"
+  - "The mobile team keeps getting broken by our API changes. Set up consumer-driven contracts so that stops."
+  - "contract test our GraphQL client operations against the provider schema"
+should_not_trigger:
+  - "diff openapi-v1.json and openapi-v2.json and list the breaking changes"          # ey-openapi-diff
+  - "build a new POST /orders endpoint with validation"                               # ey-api-development
+  - "write integration tests for the order controller using MockMvc"                  # ey-test-case-generation
+  - "run the test suite and report what failed"                                       # ey-test-execution
+  - "write a GitHub Actions workflow to build and publish the Docker image"           # ey-cicd-pipeline
+  - "load test the orders API at peak traffic"                                        # ey-performance-testing
+scenarios:
+  - name: provider-verification-java
+    repo: tests/sample-repos/java-spring
+    prompt: "Set up Pact provider verification for this orders service."
+    checks:
+      - "Implements a state handler for each provider state using local test data"
+      - "Fetches pacts from a broker using consumer version selectors, with URL and token from environment variables"
+      - "Adds can-i-deploy and record-deployment steps for CI"
+      - "Contains no broker token or credentials in code"
+  - name: consumer-pact-react
+    repo: tests/sample-repos/ts-react
+    prompt: "Add a Pact consumer test for how this app calls the orders API."
+    checks:
+      - "Drives the app's real client code against the Pact mock server"
+      - "Uses matchers rather than literal values and covers an error response"
+      - "Includes only fields the consumer reads"
